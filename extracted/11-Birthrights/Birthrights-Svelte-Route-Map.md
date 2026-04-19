@@ -36,7 +36,6 @@
 - romans-6-3/ → Slide 10
 - romans-10-17/ → Slide 23
 - satans-seed/ → CustomShowProvider (Slides 7, 9, 10, 11)
-- satans-seed/Content3 (re-exports seed-war/Content)
 - seed-war/ → Slide 7 (Content.svelte, also aggregated by satans-seed)
 - sin-of-esau/ → Slide 22
 

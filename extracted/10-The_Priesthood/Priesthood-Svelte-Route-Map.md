@@ -18,7 +18,7 @@
 - hebrews-9-8/ → Slide 6
 - jeremiah-33-14/ → Slide 7
 - jeremiah-33-17/ → CustomShowProvider (Slides 17, 16)
-- jeremiah-33-17-18/ → Slide 17
+- jeremiah-33-17-18 CustomShowProvider (offices-joined)/ → Slide 17
 - levitical-lineage/ → Slide 5
 - luke-1-30/ → Slide 15
 - luke-1-30-36/ → Slide 16
