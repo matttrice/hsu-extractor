@@ -218,13 +218,16 @@ def emu_to_px(emu):
     return round(emu / EMU_PER_PIXEL)
 
 def scale_to_target(value, source_width, target_width=TARGET_CANVAS_WIDTH):
-    """Scale a coordinate value from source slide dimensions to target canvas dimensions.
-    
+    """Scale a length value (width-only). Use for fonts and standalone scalars.
+
+    For positions/sizes that need aspect-aware mapping to the target 16:9 canvas,
+    use ``apply_canvas_to_layout`` instead.
+
     Args:
         value: The coordinate value to scale (can be None)
         source_width: The width of the source PowerPoint slide in pixels
         target_width: The target canvas width (default: 960)
-    
+
     Returns:
         Scaled value rounded to whole number, or None if value is None
     """
@@ -234,6 +237,204 @@ def scale_to_target(value, source_width, target_width=TARGET_CANVAS_WIDTH):
         return round(value)
     scale_factor = target_width / source_width
     return round(value * scale_factor)
+
+
+def get_canvas_transform(slide_width, slide_height):
+    """Compute uniform-fit (contain) transform from source slide to target canvas.
+
+    Returns a tuple ``(scale, offset_x, offset_y)`` in pixel space.
+    Source aspect is preserved; the slide is centered horizontally and
+    vertically inside the target canvas (letterboxed/pillarboxed as needed).
+    """
+    if not slide_width or not slide_height:
+        return (1.0, 0.0, 0.0)
+    sx = TARGET_CANVAS_WIDTH / slide_width
+    sy = TARGET_CANVAS_HEIGHT / slide_height
+    scale = min(sx, sy)
+    offset_x = (TARGET_CANVAS_WIDTH - slide_width * scale) / 2.0
+    offset_y = (TARGET_CANVAS_HEIGHT - slide_height * scale) / 2.0
+    return (scale, offset_x, offset_y)
+
+
+def apply_canvas_to_layout(x, y, w, h, slide_width, slide_height=None):
+    """Apply uniform-fit + centering transform to a (x, y, w, h) layout in pixels.
+
+    Returns a tuple of rounded integers ``(x', y', w', h')`` in target canvas space.
+    If ``slide_height`` is omitted, falls back to width-only scaling for backward
+    compatibility.
+    """
+    if slide_height is None:
+        # Backward-compatible: width-only scaling
+        return (
+            scale_to_target(x, slide_width) if x is not None else None,
+            scale_to_target(y, slide_width) if y is not None else None,
+            scale_to_target(w, slide_width) if w is not None else None,
+            scale_to_target(h, slide_width) if h is not None else None,
+        )
+    scale, ox, oy = get_canvas_transform(slide_width, slide_height)
+    return (
+        round(x * scale + ox) if x is not None else None,
+        round(y * scale + oy) if y is not None else None,
+        round(w * scale) if w is not None else None,
+        round(h * scale) if h is not None else None,
+    )
+
+
+# ----------------------------------------------------------------------------
+# Group transform composition
+#
+# In PowerPoint, shapes inside a <p:grpSp> use the group's child coordinate
+# space (a:chOff / a:chExt) rather than slide-absolute EMU. Their child xfrm
+# off/ext values must be mapped through the group's outer xfrm (a:off, a:ext)
+# to obtain slide-absolute EMU positions.
+#
+# build_group_transforms walks the slide XML once and returns a dict
+# ``{shape_id: (off_x_emu, off_y_emu, sx, sy)}`` describing the affine
+# transform from the shape's local xfrm space to slide-absolute EMU space.
+# Top-level shapes get an identity transform (0, 0, 1.0, 1.0). Nested groups
+# compose with their parents.
+# ----------------------------------------------------------------------------
+
+def _read_xfrm_emu(elem):
+    """Read off/ext (and chOff/chExt for groups) from a:xfrm child of *elem*.
+
+    Returns ``(off_x, off_y, ext_cx, ext_cy, ch_off_x, ch_off_y, ch_ext_cx, ch_ext_cy)``
+    in EMU. Missing values default to 0 (off) or matching ext (chExt).
+    """
+    if elem is None:
+        return (0, 0, 0, 0, 0, 0, 0, 0)
+    off_x = off_y = 0
+    ext_cx = ext_cy = 0
+    ch_off_x = ch_off_y = 0
+    ch_ext_cx = ch_ext_cy = 0
+    off = elem.find('a:off', NAMESPACES)
+    if off is not None:
+        off_x = int(off.get('x', 0))
+        off_y = int(off.get('y', 0))
+    ext = elem.find('a:ext', NAMESPACES)
+    if ext is not None:
+        ext_cx = int(ext.get('cx', 0))
+        ext_cy = int(ext.get('cy', 0))
+    ch_off = elem.find('a:chOff', NAMESPACES)
+    if ch_off is not None:
+        ch_off_x = int(ch_off.get('x', 0))
+        ch_off_y = int(ch_off.get('y', 0))
+    ch_ext = elem.find('a:chExt', NAMESPACES)
+    if ch_ext is not None:
+        ch_ext_cx = int(ch_ext.get('cx', 0))
+        ch_ext_cy = int(ch_ext.get('cy', 0))
+    return (off_x, off_y, ext_cx, ext_cy, ch_off_x, ch_off_y, ch_ext_cx, ch_ext_cy)
+
+
+def build_group_transforms(slide_xml):
+    """Build a ``{shape_id: (off_x_emu, off_y_emu, sx, sy)}`` map for a slide.
+
+    Each transform converts a shape's *raw local* EMU coords to slide-absolute
+    EMU coords:
+
+        abs_x = off_x + sx * raw_x
+        abs_y = off_y + sy * raw_y
+        abs_w = sx * raw_w
+        abs_h = sy * raw_h
+
+    Top-level shapes get an identity transform. Nested groups compose with
+    their parents. Pictures (p:pic) and shapes (p:sp, p:cxnSp) inside groups
+    are all mapped.
+    """
+    transforms = {}
+    try:
+        root = ET.fromstring(slide_xml)
+    except Exception:
+        return transforms
+
+    SP_TAGS = {
+        '{http://schemas.openxmlformats.org/presentationml/2006/main}sp',
+        '{http://schemas.openxmlformats.org/presentationml/2006/main}cxnSp',
+        '{http://schemas.openxmlformats.org/presentationml/2006/main}pic',
+        '{http://schemas.openxmlformats.org/presentationml/2006/main}graphicFrame',
+    }
+    GRP_TAG = '{http://schemas.openxmlformats.org/presentationml/2006/main}grpSp'
+
+    def shape_id(elem):
+        nvSpPr = (
+            elem.find('p:nvSpPr', NAMESPACES)
+            or elem.find('p:nvCxnSpPr', NAMESPACES)
+            or elem.find('p:nvPicPr', NAMESPACES)
+            or elem.find('p:nvGrpSpPr', NAMESPACES)
+            or elem.find('p:nvGraphicFramePr', NAMESPACES)
+        )
+        if nvSpPr is None:
+            return None
+        cNvPr = nvSpPr.find('p:cNvPr', NAMESPACES)
+        if cNvPr is None:
+            return None
+        return cNvPr.get('id')
+
+    def walk(parent_elem, parent_xform):
+        for child in parent_elem:
+            if child.tag == GRP_TAG:
+                grpSpPr = child.find('p:grpSpPr', NAMESPACES)
+                xfrm = grpSpPr.find('a:xfrm', NAMESPACES) if grpSpPr is not None else None
+                gid = shape_id(child)
+                if xfrm is None:
+                    # No xfrm => treat as identity wrapper; just descend
+                    if gid:
+                        transforms[gid] = parent_xform
+                    walk(child, parent_xform)
+                    continue
+                (off_x, off_y, ext_cx, ext_cy,
+                 ch_off_x, ch_off_y, ch_ext_cx, ch_ext_cy) = _read_xfrm_emu(xfrm)
+                # Avoid div-by-zero; default chExt to ext if missing
+                if not ch_ext_cx:
+                    ch_ext_cx = ext_cx if ext_cx else 1
+                if not ch_ext_cy:
+                    ch_ext_cy = ext_cy if ext_cy else 1
+                # Local-to-parent transform (group's own coords)
+                local_sx = ext_cx / ch_ext_cx if ch_ext_cx else 1.0
+                local_sy = ext_cy / ch_ext_cy if ch_ext_cy else 1.0
+                local_off_x = off_x - ch_off_x * local_sx
+                local_off_y = off_y - ch_off_y * local_sy
+                # Compose with parent transform
+                p_off_x, p_off_y, p_sx, p_sy = parent_xform
+                composed = (
+                    p_off_x + p_sx * local_off_x,
+                    p_off_y + p_sy * local_off_y,
+                    p_sx * local_sx,
+                    p_sy * local_sy,
+                )
+                # Group itself (when displayed via parent) uses parent xform
+                if gid:
+                    transforms[gid] = parent_xform
+                walk(child, composed)
+            elif child.tag in SP_TAGS:
+                sid = shape_id(child)
+                if sid:
+                    transforms[sid] = parent_xform
+                # graphicFrame may contain nested content; not recursed here
+            else:
+                # spTree or other container: descend
+                walk(child, parent_xform)
+
+    spTree = root.find('.//p:spTree', NAMESPACES)
+    if spTree is not None:
+        walk(spTree, (0.0, 0.0, 1.0, 1.0))
+    return transforms
+
+
+def apply_group_transform_to_emu(x_emu, y_emu, w_emu, h_emu, group_xform):
+    """Apply a group transform tuple to raw local EMU coords.
+
+    Returns slide-absolute ``(x_emu, y_emu, w_emu, h_emu)`` as floats.
+    """
+    if not group_xform:
+        return (x_emu, y_emu, w_emu, h_emu)
+    off_x, off_y, sx, sy = group_xform
+    return (
+        off_x + sx * x_emu,
+        off_y + sy * y_emu,
+        sx * w_emu,
+        sy * h_emu,
+    )
 
 
 def should_force_font_wrap(text, layout=None, font_size=None):
@@ -307,13 +508,17 @@ def enumerate_shapes_recursive(shapes, z_index_start=0, parent_group_id=None):
             yield (z_idx, shape, parent_group_id)
             z_idx += 1
 
-def extract_layout_from_xml(shape_elem, slide_width=None):
+def extract_layout_from_xml(shape_elem, slide_width=None, slide_height=None, group_xform=None):
     """Extract layout from shape XML element.
-    
+
     Args:
         shape_elem: XML element (p:sp or p:cxnSp)
-        slide_width: Source slide width for auto-scaling
-    
+        slide_width: Source slide width in pixels for canvas mapping
+        slide_height: Source slide height in pixels for canvas mapping
+        group_xform: Optional ``(off_x_emu, off_y_emu, sx, sy)`` from
+            ``build_group_transforms`` to convert child-coord EMU to slide-
+            absolute EMU before pixel/canvas mapping.
+
     Returns:
         Layout dict with coordinates scaled to target canvas
     """
@@ -321,33 +526,40 @@ def extract_layout_from_xml(shape_elem, slide_width=None):
         spPr = shape_elem.find('p:spPr', NAMESPACES)
         if spPr is None:
             return None
-        
+
         xfrm = spPr.find('a:xfrm', NAMESPACES)
         if xfrm is None:
             return None
-        
-        # Get offset (position)
+
         off = xfrm.find('a:off', NAMESPACES)
-        # Get extents (size)
         ext = xfrm.find('a:ext', NAMESPACES)
-        
         if off is None or ext is None:
             return None
-        
-        # Extract EMU values and convert to pixels
-        x = emu_to_px(int(off.get('x', 0)))
-        y = emu_to_px(int(off.get('y', 0)))
-        width = emu_to_px(int(ext.get('cx', 0)))
-        height = emu_to_px(int(ext.get('cy', 0)))
-        rotation = int(xfrm.get('rot', 0)) / 60000  # Convert from 1/60000 degrees
-        
-        # Scale to target canvas
+
+        # Raw local EMU values
+        x_emu = int(off.get('x', 0))
+        y_emu = int(off.get('y', 0))
+        w_emu = int(ext.get('cx', 0))
+        h_emu = int(ext.get('cy', 0))
+        rotation = int(xfrm.get('rot', 0)) / 60000
+
+        # Apply group transform → slide-absolute EMU
+        x_emu, y_emu, w_emu, h_emu = apply_group_transform_to_emu(
+            x_emu, y_emu, w_emu, h_emu, group_xform
+        )
+
+        # EMU → pixels (in source slide space)
+        x = x_emu / EMU_PER_PIXEL
+        y = y_emu / EMU_PER_PIXEL
+        width = w_emu / EMU_PER_PIXEL
+        height = h_emu / EMU_PER_PIXEL
+
+        # Scale to target canvas (uniform fit + centering when height supplied)
         if slide_width is not None:
-            x = scale_to_target(x, slide_width)
-            y = scale_to_target(y, slide_width)
-            width = scale_to_target(width, slide_width)
-            height = scale_to_target(height, slide_width)
-        
+            x, y, width, height = apply_canvas_to_layout(
+                x, y, width, height, slide_width, slide_height
+            )
+
         return {
             'x': x,
             'y': y,
@@ -355,7 +567,7 @@ def extract_layout_from_xml(shape_elem, slide_width=None):
             'height': height,
             'rotation': rotation
         }
-    except:
+    except Exception:
         return None
 
 def extract_font_from_xml(shape_elem, layout=None):
@@ -508,7 +720,8 @@ def extract_font_from_xml(shape_elem, layout=None):
     except:
         return None
 
-def extract_visual_data_from_xml(shape_elem, z_index, slide_width=None):
+def extract_visual_data_from_xml(shape_elem, z_index, slide_width=None,
+                                  slide_height=None, group_xform=None):
     """Extract visual data from shape XML element.
     
     Args:
@@ -528,7 +741,7 @@ def extract_visual_data_from_xml(shape_elem, z_index, slide_width=None):
         visual_data['shape_type'] = 'connector'
     
     # Extract layout
-    layout = extract_layout_from_xml(shape_elem, slide_width)
+    layout = extract_layout_from_xml(shape_elem, slide_width, slide_height, group_xform)
     if layout:
         visual_data['layout'] = layout
     
@@ -542,30 +755,44 @@ def extract_visual_data_from_xml(shape_elem, z_index, slide_width=None):
     
     return visual_data
 
-def extract_shape_layout(shape, slide_width=None):
+def extract_shape_layout(shape, slide_width=None, slide_height=None, group_xform=None):
     """Extract position, size, and rotation from a shape.
-    
+
     Args:
         shape: The pptx shape object
-        slide_width: Source slide width in pixels for auto-scaling (optional)
-    
+        slide_width: Source slide width in pixels for canvas mapping
+        slide_height: Source slide height in pixels for canvas mapping
+        group_xform: Optional group transform ``(off_x_emu, off_y_emu, sx, sy)``
+            from ``build_group_transforms``. Required for shapes nested inside
+            groups, since python-pptx returns local child-coord EMUs for them.
+
     Returns:
         Layout dict with coordinates scaled to target canvas (960×540)
     """
     try:
-        # Extract raw coordinates in source dimensions
-        x = emu_to_px(shape.left)
-        y = emu_to_px(shape.top)
-        width = emu_to_px(shape.width)
-        height = emu_to_px(shape.height)
-        
-        # Auto-scale to target canvas if slide_width provided
+        # Raw local EMU values from python-pptx
+        x_emu = shape.left or 0
+        y_emu = shape.top or 0
+        w_emu = shape.width or 0
+        h_emu = shape.height or 0
+
+        # Apply group transform → slide-absolute EMU
+        x_emu, y_emu, w_emu, h_emu = apply_group_transform_to_emu(
+            x_emu, y_emu, w_emu, h_emu, group_xform
+        )
+
+        # EMU → pixels (source slide space)
+        x = x_emu / EMU_PER_PIXEL
+        y = y_emu / EMU_PER_PIXEL
+        width = w_emu / EMU_PER_PIXEL
+        height = h_emu / EMU_PER_PIXEL
+
+        # Auto-scale to target canvas (uniform fit + centering when height supplied)
         if slide_width is not None:
-            x = scale_to_target(x, slide_width)
-            y = scale_to_target(y, slide_width)  # Use same scale for y
-            width = scale_to_target(width, slide_width)
-            height = scale_to_target(height, slide_width)
-        
+            x, y, width, height = apply_canvas_to_layout(
+                x, y, width, height, slide_width, slide_height
+            )
+
         return {
             'x': x,
             'y': y,
@@ -573,7 +800,7 @@ def extract_shape_layout(shape, slide_width=None):
             'height': height,
             'rotation': shape.rotation if shape.rotation else 0
         }
-    except Exception as e:
+    except Exception:
         return None
 
 def calculate_line_endpoints(layout, slide_width=None):
@@ -856,7 +1083,7 @@ def _extract_line_ends(spPr):
     
     return result if result else None
 
-def extract_font_style(shape, slide_width=None, theme_colors=None, layout=None):
+def extract_font_style(shape, slide_width=None, theme_colors=None, layout=None, slide_height=None):
     """Extract font properties from the first text run in a shape.
     
     Args:
@@ -960,7 +1187,10 @@ def extract_font_style(shape, slide_width=None, theme_colors=None, layout=None):
                         # Apply canvas scale factor (same as coordinate scaling)
                         # This ensures fonts are proportional to the scaled canvas
                         if slide_width is not None:
-                            scale_factor = TARGET_CANVAS_WIDTH / slide_width
+                            if slide_height is not None:
+                                scale_factor, _, _ = get_canvas_transform(slide_width, slide_height)
+                            else:
+                                scale_factor = TARGET_CANVAS_WIDTH / slide_width
                             font_data['font_size'] = round(font_data['font_size'] * scale_factor, 1)
                     # Bold - explicitly check for True (overrides default), False (overrides default), or None (uses default/theme)
                     if font.bold is True:
@@ -1353,20 +1583,27 @@ def parse_slide_links_from_relationships(pptx_path, slide_num):
     return rid_to_slide
 
 
-def parse_pictures_from_slide(slide_xml_content, rid_to_image, slide_width=None, shape_z_indices=None):
+def parse_pictures_from_slide(slide_xml_content, rid_to_image, slide_width=None,
+                              shape_z_indices=None, slide_height=None,
+                              group_transforms=None):
     """Parse all picture elements from slide XML.
-    
+
     Args:
         slide_xml_content: The slide XML content
         rid_to_image: Dict mapping rId to image filenames
-        slide_width: Source slide width for auto-scaling
+        slide_width: Source slide width in pixels for canvas mapping
         shape_z_indices: Optional dict mapping shape ID to z_index
-    
+        slide_height: Source slide height in pixels for canvas mapping
+        group_transforms: Optional dict ``{shape_id: (off_x_emu, off_y_emu, sx, sy)}``
+            from ``build_group_transforms`` to handle pictures nested in groups.
+
     Returns:
         Dict mapping shape ID to picture data
     """
     root = ET.fromstring(slide_xml_content)
     pictures = {}
+    if group_transforms is None:
+        group_transforms = {}
     
     # Find all p:pic elements
     for pic in root.findall('.//p:pic', NAMESPACES):
@@ -1417,19 +1654,29 @@ def parse_pictures_from_slide(slide_xml_content, rid_to_image, slide_width=None,
                 ext = xfrm.find('a:ext', NAMESPACES)
                 
                 if off is not None and ext is not None:
-                    x = emu_to_px(int(off.get('x', 0)))
-                    y = emu_to_px(int(off.get('y', 0)))
-                    width = emu_to_px(int(ext.get('cx', 0)))
-                    height = emu_to_px(int(ext.get('cy', 0)))
+                    x_emu = int(off.get('x', 0))
+                    y_emu = int(off.get('y', 0))
+                    w_emu = int(ext.get('cx', 0))
+                    h_emu = int(ext.get('cy', 0))
                     rotation = int(xfrm.get('rot', 0)) / 60000
-                    
+
+                    # Apply group transform (slide-absolute EMU)
+                    group_xform = group_transforms.get(shape_id)
+                    x_emu, y_emu, w_emu, h_emu = apply_group_transform_to_emu(
+                        x_emu, y_emu, w_emu, h_emu, group_xform
+                    )
+
+                    x = x_emu / EMU_PER_PIXEL
+                    y = y_emu / EMU_PER_PIXEL
+                    width = w_emu / EMU_PER_PIXEL
+                    height = h_emu / EMU_PER_PIXEL
+
                     # Scale to target canvas
                     if slide_width is not None:
-                        x = scale_to_target(x, slide_width)
-                        y = scale_to_target(y, slide_width)
-                        width = scale_to_target(width, slide_width)
-                        height = scale_to_target(height, slide_width)
-                    
+                        x, y, width, height = apply_canvas_to_layout(
+                            x, y, width, height, slide_width, slide_height
+                        )
+
                     layout = {
                         'x': x,
                         'y': y,
@@ -1472,7 +1719,9 @@ def parse_pictures_from_slide(slide_xml_content, rid_to_image, slide_width=None,
     return pictures
 
 
-def extract_shape_visual_data(shape, z_index, slide_xml_content=None, shape_id=None, slide_width=None, theme_colors=None):
+def extract_shape_visual_data(shape, z_index, slide_xml_content=None, shape_id=None,
+                              slide_width=None, theme_colors=None,
+                              slide_height=None, group_xform=None):
     """Extract all visual data for a shape.
     
     Args:
@@ -1489,7 +1738,7 @@ def extract_shape_visual_data(shape, z_index, slide_xml_content=None, shape_id=N
     }
     
     # Layout (position, size, rotation) - auto-scaled to target canvas
-    layout = extract_shape_layout(shape, slide_width)
+    layout = extract_shape_layout(shape, slide_width, slide_height, group_xform)
     if layout:
         visual_data['layout'] = layout
     
@@ -1504,7 +1753,7 @@ def extract_shape_visual_data(shape, z_index, slide_xml_content=None, shape_id=N
         visual_data['line'] = line
     
     # Font properties
-    font = extract_font_style(shape, slide_width, theme_colors, layout)
+    font = extract_font_style(shape, slide_width, theme_colors, layout, slide_height)
     if font:
         visual_data['font'] = font
     
@@ -2106,7 +2355,7 @@ def parse_custom_shows(pptx_path):
     return custom_shows, custom_show_slide_nums
 
 
-def process_linked_slide(slide_num, prs, zf, slide_width, theme_colors, file_path, custom_shows=None):
+def process_linked_slide(slide_num, prs, zf, slide_width, theme_colors, file_path, custom_shows=None, slide_height=None):
     """Process a single linked slide (from custom show or hlinksldjump) and return its content.
     
     Args:
@@ -2143,11 +2392,12 @@ def process_linked_slide(slide_num, prs, zf, slide_width, theme_colors, file_pat
     
     # Get all pictures from this slide
     rid_to_image = parse_slide_relationships(file_path, slide_num)
-    pictures = parse_pictures_from_slide(slide_xml, rid_to_image, slide_width, shape_z_indices)
-    
+    group_transforms = build_group_transforms(slide_xml)
+    pictures = parse_pictures_from_slide(slide_xml, rid_to_image, slide_width, shape_z_indices, slide_height, group_transforms)
+
     # Get slide hyperlink relationships (for resolving hlinksldjump)
     rid_to_target_slide = parse_slide_links_from_relationships(file_path, slide_num)
-    
+
     # Build animation sequence
     animation_sequence = []
     sequence_num = 1
@@ -2178,7 +2428,7 @@ def process_linked_slide(slide_num, prs, zf, slide_width, theme_colors, file_pat
                     # Add visual data
                     if child_id in pptx_shapes_by_id:
                         pptx_shape, z_idx, grp_id = pptx_shapes_by_id[child_id]
-                        visual = extract_shape_visual_data(pptx_shape, z_idx, slide_xml, child_id, slide_width, theme_colors)
+                        visual = extract_shape_visual_data(pptx_shape, z_idx, slide_xml, child_id, slide_width, theme_colors, slide_height, group_transforms.get(child_id))
                         if visual:
                             for key, value in visual.items():
                                 if key == 'font' and not has_text:
@@ -2221,7 +2471,7 @@ def process_linked_slide(slide_num, prs, zf, slide_width, theme_colors, file_pat
             # Add visual data
             if shape_id in pptx_shapes_by_id:
                 pptx_shape, z_idx, grp_id = pptx_shapes_by_id[shape_id]
-                visual = extract_shape_visual_data(pptx_shape, z_idx, slide_xml, shape_id, slide_width, theme_colors)
+                visual = extract_shape_visual_data(pptx_shape, z_idx, slide_xml, shape_id, slide_width, theme_colors, slide_height, group_transforms.get(shape_id))
                 if visual:
                     for key, value in visual.items():
                         if key == 'font' and not has_text:
@@ -2291,7 +2541,7 @@ def process_linked_slide(slide_num, prs, zf, slide_width, theme_colors, file_pat
             # Add visual data
             if shape_id in pptx_shapes_by_id:
                 pptx_shape, z_idx, grp_id = pptx_shapes_by_id[shape_id]
-                visual = extract_shape_visual_data(pptx_shape, z_idx, slide_xml, shape_id, slide_width, theme_colors)
+                visual = extract_shape_visual_data(pptx_shape, z_idx, slide_xml, shape_id, slide_width, theme_colors, slide_height, group_transforms.get(shape_id))
                 if visual:
                     for key, value in visual.items():
                         if key == 'font' and not has_text:
@@ -2374,7 +2624,7 @@ def save_presentation_structure(prs, file_path):
     with zipfile.ZipFile(file_path, 'r') as zf:
         for linked_slide_num in sorted(linked_slide_nums):
             try:
-                slide_content = process_linked_slide(linked_slide_num, prs, zf, slide_width, theme_colors, file_path, custom_shows)
+                slide_content = process_linked_slide(linked_slide_num, prs, zf, slide_width, theme_colors, file_path, custom_shows, slide_height)
                 linked_slides[linked_slide_num] = slide_content
             except Exception as e:
                 print(f"Warning: Could not process linked slide {linked_slide_num}: {e}")
@@ -2383,8 +2633,8 @@ def save_presentation_structure(prs, file_path):
                     'error': str(e)
                 }
     
-    # Calculate scale factor for coordinate conversion
-    scale_factor = TARGET_CANVAS_WIDTH / slide_width if slide_width else 1.0
+    # Calculate scale factor for coordinate conversion (uniform fit + centering)
+    scale_factor, _, _ = get_canvas_transform(slide_width, slide_height)
     
     # Create output folder for images (same name as JSON file)
     script_dir = Path(os.path.dirname(os.path.abspath(__file__)))
@@ -2457,7 +2707,8 @@ def save_presentation_structure(prs, file_path):
                 
                 # Get all pictures from this slide
                 rid_to_image = parse_slide_relationships(file_path, slide_num)
-                pictures = parse_pictures_from_slide(slide_xml, rid_to_image, slide_width, shape_z_indices)
+                group_transforms = build_group_transforms(slide_xml)
+                pictures = parse_pictures_from_slide(slide_xml, rid_to_image, slide_width, shape_z_indices, slide_height, group_transforms)
                 
                 # Get slide link relationships for resolving hlinksldjump
                 rid_to_target_slide = parse_slide_links_from_relationships(file_path, slide_num)
@@ -2493,7 +2744,7 @@ def save_presentation_structure(prs, file_path):
                                 # Add visual data if available (with auto-scaling)
                                 if child_id in pptx_shapes_by_id:
                                     pptx_shape, z_idx, group_id = pptx_shapes_by_id[child_id]
-                                    visual = extract_shape_visual_data(pptx_shape, z_idx, slide_xml, child_id, slide_width, theme_colors)
+                                    visual = extract_shape_visual_data(pptx_shape, z_idx, slide_xml, child_id, slide_width, theme_colors, slide_height, group_transforms.get(child_id))
                                     if visual:
                                         for key, value in visual.items():
                                             # Skip font for shapes without text
@@ -2542,7 +2793,7 @@ def save_presentation_structure(prs, file_path):
                         # Add visual data if available (with auto-scaling)
                         if shape_id in pptx_shapes_by_id:
                             pptx_shape, z_idx, group_id = pptx_shapes_by_id[shape_id]
-                            visual = extract_shape_visual_data(pptx_shape, z_idx, slide_xml, shape_id, slide_width, theme_colors)
+                            visual = extract_shape_visual_data(pptx_shape, z_idx, slide_xml, shape_id, slide_width, theme_colors, slide_height, group_transforms.get(shape_id))
                             if visual:
                                 for key, value in visual.items():
                                     # Skip font for shapes without text
@@ -2621,7 +2872,7 @@ def save_presentation_structure(prs, file_path):
                         # Add visual data if available (with auto-scaling)
                         if shape_id in pptx_shapes_by_id:
                             pptx_shape, z_idx, group_id = pptx_shapes_by_id[shape_id]
-                            visual = extract_shape_visual_data(pptx_shape, z_idx, slide_xml, shape_id, slide_width, theme_colors)
+                            visual = extract_shape_visual_data(pptx_shape, z_idx, slide_xml, shape_id, slide_width, theme_colors, slide_height, group_transforms.get(shape_id))
                             if visual:
                                 for key, value in visual.items():
                                     # Skip font for shapes without text
@@ -2641,7 +2892,7 @@ def save_presentation_structure(prs, file_path):
                                     cNvPr = sp.find('.//p:cNvPr', NAMESPACES)
                                     if cNvPr is not None and cNvPr.get('id') == shape_id:
                                         # Extract visual data from XML
-                                        visual = extract_visual_data_from_xml(sp, 0, slide_width)
+                                        visual = extract_visual_data_from_xml(sp, 0, slide_width, slide_height, group_transforms.get(shape_id))
                                         if visual:
                                             for key, value in visual.items():
                                                 # Skip font for shapes without text
