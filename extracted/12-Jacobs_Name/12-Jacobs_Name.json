@@ -1,0 +1,1506 @@
+{
+  "file_path": "~/repos/hsu-pptx/12-Jacobs_Name.pptx",
+  "file_name": "12-Jacobs_Name.pptx",
+  "total_slides": 1,
+  "total_custom_shows": 4,
+  "total_linked_slides": 7,
+  "source_dimensions": {
+    "width": 1536,
+    "height": 864
+  },
+  "target_canvas": {
+    "width": 960,
+    "height": 540
+  },
+  "scale_factor": 0.625,
+  "images_folder": "12-Jacobs_Name",
+  "custom_shows": {
+    "0": {
+      "name": "Sonship",
+      "id": 0,
+      "slide_numbers": [
+        7,
+        6
+      ]
+    },
+    "1": {
+      "name": "Names",
+      "id": 1,
+      "slide_numbers": [
+        8
+      ]
+    },
+    "2": {
+      "name": "Translation",
+      "id": 2,
+      "slide_numbers": [
+        4,
+        5
+      ]
+    },
+    "3": {
+      "name": "Exodus3.13",
+      "id": 3,
+      "slide_numbers": [
+        3
+      ]
+    }
+  },
+  "linked_slides": {
+    "2": {
+      "slide_number": 2,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Title 3",
+          "static": true,
+          "text": "Genesis 32:24-30",
+          "z_index": 0,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 156,
+            "y": 22,
+            "width": 314,
+            "height": 48,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true
+          }
+        },
+        {
+          "shape_name": "TextBox 4",
+          "static": true,
+          "text": "<sup>24</sup> So Jacob was left alone, and a man wrestled with him till daybreak. <sup>25</sup> When the man saw that he could not overpower him, he touched the socket of Jacob's hip so that his hip was wrenched as he wrestled with the man. <sup>26</sup> Then the man said, \"Let me go, for it is daybreak.\" <br>      But Jacob replied, \"I will not let you go unless you bless me.\"  <sup>27</sup> The man asked him, \"What is your name?\" <br>      \"Jacob,\" he answered. <br> <sup>28</sup> Then the man said, \"Your name will no longer be Jacob, but Israel, because you have struggled with God and with men and have overcome.\" <br> <sup>29</sup> Jacob said, \"Please tell me your name.\" <br>      But he replied, \"Why do you ask my name?\" Then he blessed him there. <br> <sup>30</sup> So Jacob called the place Peniel, saying, \"It is because I saw God face to face, and yet my life was spared.\" <br>",
+          "z_index": 1,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 178,
+            "y": 70,
+            "width": 577,
+            "height": 418,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        }
+      ]
+    },
+    "3": {
+      "slide_number": 3,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Text Box 18",
+          "timing": "click",
+          "text": "<strong>- God's name: I am who I am;</strong>",
+          "z_index": 2,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 255,
+            "y": 190,
+            "width": 409,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 28.0,
+            "bold": true,
+            "color": "#000000"
+          },
+          "hyperlink": {
+            "type": "slide",
+            "slide_number": 3
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "Moses said to God, \"Suppose I go to the Israelites and say to them, 'The God of your fathers has sent me to you,' and they ask me, 'What is his name?' Then what shall I tell them?\" <sup>14 </sup>God said to Moses, \"I AM WHO I AM. This is what you are to say to the Israelites: 'I AM has sent me to you.'\" <sub>(NIV)</sub>",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 161,
+            "y": 78,
+            "width": 663,
+            "height": 93,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "Exodus 3:13-14",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 161,
+            "y": 40,
+            "width": 648,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "align": "left",
+            "bold": true
+          }
+        }
+      ]
+    },
+    "4": {
+      "slide_number": 4,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 7",
+          "static": true,
+          "text": "<strong>Genesis 18:1-2</strong><br>The LORD appeared to Abraham near the great trees of Mamre while he was sitting at the entrance to his tent in the heat of the day. <sup>2</sup> Abraham looked up and saw three men standing nearby. When he saw them, he hurried from the entrance of his tent to meet them and bowed low to the ground. <sub>(NIV)</sub>",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 106,
+            "y": 417,
+            "width": 759,
+            "height": 88,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "color": "#000000"
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Rectangle 8",
+          "static": true,
+          "text": "<strong>Genesis 3:1-4</strong><br>Now the serpent was more crafty than any of the wild animals the LORD God had made. He said to the woman, \"Did God really say, 'You must not eat from any tree in the garden'?\" <sup>2 </sup>The woman said to the serpent, \"We may eat fruit from the trees in the garden, <sup>3</sup> but God did say, 'You must not eat fruit from the tree that is in the middle of the garden, and you must not touch it, or you will die.'\" <sup>4</sup> \"You will not surely die,\" the serpent said to the woman. <sub>(NIV)</sub>",
+          "z_index": 1,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 106,
+            "y": 37,
+            "width": 749,
+            "height": 127,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "color": "#000000"
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Rectangle 9",
+          "static": true,
+          "text": "<strong>Genesis 6:1-4</strong><br>When men began to increase in number on the earth and daughters were born to them, <sup>2</sup> the sons of God saw that the daughters of men were beautiful, and they married any of them they chose. <sup>3</sup> Then the LORD said, \"My Spirit will not contend with man forever, for he is mortal; his days will be a hundred and twenty years.\" <sup>4 </sup>The Nephilim were on the earth in those days -- and also afterward -- when the sons of God went to the daughters of men and had children by them. They were the heroes of old, men of renown. <sub>(NIV)</sub>",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 106,
+            "y": 277,
+            "width": 771,
+            "height": 127,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "color": "#000000"
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 8",
+          "static": true,
+          "text": "Translation",
+          "z_index": 3,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 405,
+            "y": 10,
+            "width": 150,
+            "height": 26,
+            "rotation": 0
+          },
+          "font": {
+            "align": "left",
+            "font_size": 24.0,
+            "bold": true
+          }
+        },
+        {
+          "shape_name": "Rectangle 12",
+          "static": true,
+          "text": "<strong>Genesis 5:21-24</strong><br> When Enoch had lived 65 years, he became the father of Methuselah. <sup>22 </sup>And after he became the father of Methuselah, Enoch walked with God 300 years and had other sons and daughters. <sup>23</sup> Altogether, Enoch lived 365 years. <sup>24</sup> Enoch walked with God; then he was no more, because God took him away. <sub>(NIV)</sub>",
+          "z_index": 4,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 106,
+            "y": 170,
+            "width": 766,
+            "height": 88,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "color": "#000000"
+          },
+          "is_scripture": true
+        }
+      ]
+    },
+    "5": {
+      "slide_number": 5,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 13",
+          "static": true,
+          "text": "As they were walking along and talking together, suddenly a chariot of fire and horses of fire appeared and separated the two of them, and Elijah went up to heaven in a whirlwind. <sup>12</sup> Elisha saw this and cried out, \"My father! My father! The chariots and horsemen of Israel!\" And Elisha saw him no more. Then he took hold of his own clothes and tore them apart. <sub>(NIV)</sub>",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 137,
+            "y": 62,
+            "width": 711,
+            "height": 84,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "color": "#000000"
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Rectangle 14",
+          "static": true,
+          "text": "<strong>Matthew 17:1-2</strong> <br>After six days Jesus took with him Peter, James and John the brother of James, and led them up a high mountain by themselves. <sup>2</sup> There he was transfigured before them. His face shone like the sun, and his clothes became as white as the light. <sub>(NIV)</sub>",
+          "z_index": 1,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 137,
+            "y": 156,
+            "width": 706,
+            "height": 88,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "color": "#000000"
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Rectangle 15",
+          "static": true,
+          "text": "<strong>Luke 24:50-51</strong><br>When he had led them out to the vicinity of Bethany, he lifted up his hands and blessed them. <sup>51</sup> While he was blessing them, he left them and was taken up into heaven. <sub>(NIV)</sub>",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 137,
+            "y": 258,
+            "width": 706,
+            "height": 71,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "color": "#000000"
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 8",
+          "static": true,
+          "text": "2 Kings 2:11-12",
+          "z_index": 3,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 142,
+            "y": 33,
+            "width": 154,
+            "height": 44,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 20.0,
+            "bold": true,
+            "color": "#000000"
+          }
+        },
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "<strong>Acts 22:6</strong><br>\"About noon as I came near Damascus, suddenly a bright light from heaven flashed around me. <sup>7</sup>I fell to the ground and heard a voice say to me, 'Saul! Saul! Why do you persecute me?' <sup>8</sup>\" 'Who are you, Lord?' I asked. 'I am Jesus of Nazareth, whom you are persecuting,' he replied. <sup>9</sup>My companions saw the light, but they did not understand the voice of him who was speaking to me.",
+          "z_index": 4,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 137,
+            "y": 339,
+            "width": 706,
+            "height": 131,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "color": "#000000"
+          },
+          "is_scripture": true
+        }
+      ]
+    },
+    "6": {
+      "slide_number": 6,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Rectangle 8",
+          "timing": "click",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 147,
+            "y": 241,
+            "width": 666,
+            "height": 299,
+            "rotation": 0
+          }
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Rectangle 5",
+          "timing": "with",
+          "text": "What's the easiest way to identify your children?",
+          "z_index": 4,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 182,
+            "y": 251,
+            "width": 410,
+            "height": 28,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 18.0,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 3,
+          "shape_name": "Rectangle 4",
+          "timing": "click",
+          "text": "How do you know the children of God?",
+          "z_index": 3,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 182,
+            "y": 286,
+            "width": 334,
+            "height": 28,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 18.0
+          }
+        },
+        {
+          "sequence": 4,
+          "shape_name": "Rectangle 7",
+          "timing": "click",
+          "text": "<em>Revelation 19:13</em><br>...and <strong>His name is called The Word of God</strong>.",
+          "z_index": 6,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 411,
+            "y": 329,
+            "width": 386,
+            "height": 52,
+            "rotation": 0
+          },
+          "fill": "#FFFFFF",
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "wrap": true,
+            "italic": true,
+            "color": "#000000"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 5,
+          "shape_name": "Rectangle 5",
+          "timing": "click",
+          "text": "To be born into any family is to possess their <em>name</em> and <em>benefits</em>.  <br>Unless born of Christ name - the true \"Word of God\" - which is not just an utterance, you can never take part in His family and inheritance.",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 182,
+            "y": 391,
+            "width": 585,
+            "height": 71,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "wrap": true,
+            "font_size": 18.0
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 4",
+          "static": true,
+          "text": "let it be known to all of you and to all the people of Israel, that by the name of Jesus Christ the Nazarene, whom you crucified, whom God raised from the dead--by this name this man stands here before you in good health. <sup>11</sup> \"He is the STONE WHICH WAS REJECTED by you, THE BUILDERS, but WHICH BECAME THE CHIEF CORNER stone. <sup>12</sup> \"And there is salvation in no one else; for there is no other <strong>name</strong> under heaven that has been given among men by which we must be saved.\"",
+          "z_index": 1,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 150,
+            "y": 70,
+            "width": 660,
+            "height": 127,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 9",
+          "static": true,
+          "text": "Acts 4:10-12",
+          "z_index": 5,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 150,
+            "y": 38,
+            "width": 242,
+            "height": 45,
+            "rotation": 0
+          },
+          "font": {
+            "align": "left",
+            "font_size": 23.3,
+            "bold": true
+          }
+        }
+      ]
+    },
+    "7": {
+      "slide_number": 7,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "Because you are sons, God sent the Spirit of his Son into our hearts, the Spirit <br>who calls out, \"Abba, Father.\" <sup>7</sup> So you are no longer a slave, but a son; and since<br>you are a son, God has made you also an heir. <sub>(NIV)</sub>",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 161,
+            "y": 56,
+            "width": 664,
+            "height": 74,
+            "rotation": 0
+          },
+          "font": {
+            "color": "#000000",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "Galatians 4:6-7",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 156,
+            "y": 22,
+            "width": 468,
+            "height": 47,
+            "rotation": 0
+          },
+          "font": {
+            "align": "left",
+            "font_size": 23.3,
+            "bold": true,
+            "color": "#000000"
+          }
+        },
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "For you did not receive a spirit that makes you a slave again to fear, but <strong>you received the Spirit of sonship</strong>. And by him we cry, \"Abba,  Father.\" <sup>16</sup> The Spirit himself testifies with our spirit that <strong>we are God's children</strong>. <sup>17</sup> Now if we are children, then we are heirs --<strong> heirs of God and co-heirs with Christ</strong>, if indeed we share in his sufferings in order that we may also share in his glory. <sub>(NIV)</sub>",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 156,
+            "y": 167,
+            "width": 648,
+            "height": 107,
+            "rotation": 0
+          },
+          "font": {
+            "color": "#000000",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "<strong>Romans 8:15-17 </strong>",
+          "z_index": 3,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 156,
+            "y": 124,
+            "width": 648,
+            "height": 61,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "font_size": 23.3,
+            "bold": true,
+            "color": "#000000"
+          }
+        },
+        {
+          "shape_name": "Rectangle 5",
+          "static": true,
+          "text": "<strong>Philippians 4:3</strong><br>Yes, and I ask you, loyal yokefellow, help these women who have contended at my side in the cause of the gospel, along with Clement and the rest of my fellow workers, <strong>whose names are in the book of life</strong>. <sub>(NIV)</sub>",
+          "z_index": 4,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 156,
+            "y": 288,
+            "width": 698,
+            "height": 95,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "color": "#000000"
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "TextBox 9",
+          "static": true,
+          "text": "<strong>John 1:12-13</strong><br>Yet to all who received him, to those who believed in his name, he gave the right to become children of God - <sup>13</sup> children born not of natural descent, nor of human decision or a husband's will, but born of God. <sub>(NIV)</sub>",
+          "z_index": 5,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 156,
+            "y": 399,
+            "width": 624,
+            "height": 95,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        }
+      ]
+    },
+    "8": {
+      "slide_number": 8,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 4",
+          "static": true,
+          "text": "<strong>Revelation 2:17 </strong><br>He who has an ear, let him hear what the Spirit says to the churches. To him who overcomes, I will give some of the hidden manna. I will also give him a white stone with a <strong>new name</strong> written on it, known only to him who receives it. <br><br><strong>Revelation 3:5</strong><br>He who overcomes will thus be clothed in white garments; and I will not erase his <strong>name</strong> from the book of life, and I will confess his <strong>name</strong> before My Father and before His angels. <br><br><strong>Revelation 3:12</strong><br>He who overcomes, I will make him a pillar in the temple of My God, and he will not go out from it anymore; and I will write on him the <strong>name of My God</strong>, and the nameof the city of My God, the new Jerusalem, which comes down out of heaven from My God, and My new name. <br><br><strong>Revelation 14:1 </strong> <br>Then I looked, and behold, the Lamb was standing on Mount Zion, and with Him one hundred and forty-four thousand, having <strong>His name</strong> and the <strong>name of His Father</strong> written on their foreheads. <br><br><strong>Revelation 19:13</strong><br>He has a name written on him that no one knows but he himself. <sup>13 </sup>He is dressed in a robe dipped in blood, and <strong>his name is the Word of God</strong>.<br><br><strong>Luke 10:20</strong><br>However, do not rejoice that the spirits submit to you, but rejoice that your names are written in heaven.\"<br>",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 105,
+            "y": 24,
+            "width": 788,
+            "height": 519,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "wrap": true,
+            "color": "#F4F4F4"
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 2",
+          "static": true,
+          "text": "Revelation",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 109,
+            "y": 24,
+            "width": 108,
+            "height": 33,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 20.0,
+            "bold": true
+          }
+        }
+      ]
+    }
+  },
+  "slides": [
+    {
+      "slide_number": 1,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Text Box 6",
+          "text": "<strong>Who was</strong><br><strong>wrestling?</strong>",
+          "timing": "click",
+          "z_index": 10,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 185,
+            "y": 52,
+            "width": 153,
+            "height": 62,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 28.0,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Text Box 5",
+          "text": "Exodus 13:13-14",
+          "timing": "click",
+          "z_index": 0,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 490,
+            "y": 43,
+            "width": 165,
+            "height": 30,
+            "rotation": 0
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 3,
+            "name": "Exodus3.13"
+          }
+        },
+        {
+          "sequence": 3,
+          "shape_name": "Rectangle 32",
+          "timing": "click",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 380,
+            "y": 75,
+            "width": 436,
+            "height": 51,
+            "rotation": 0
+          },
+          "fill": "#969696"
+        },
+        {
+          "sequence": 4,
+          "shape_name": "Text Box 7",
+          "text": "<strong>Jacob</strong>",
+          "timing": "with",
+          "z_index": 11,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 619,
+            "y": 73,
+            "width": 106,
+            "height": 45,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 32.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 5,
+          "shape_name": "Text Box 8",
+          "text": "<strong>vs</strong>",
+          "timing": "with",
+          "z_index": 12,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 567,
+            "y": 73,
+            "width": 48,
+            "height": 45,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 32.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 6,
+          "shape_name": "Text Box 9",
+          "text": "<strong>God</strong>",
+          "timing": "with",
+          "z_index": 13,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 483,
+            "y": 73,
+            "width": 77,
+            "height": 45,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 32.0,
+            "bold": true,
+            "color": "#000000"
+          }
+        },
+        {
+          "sequence": 7,
+          "shape_name": "Rectangle 20",
+          "timing": "click",
+          "z_index": 3,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 154,
+            "y": 119,
+            "width": 662,
+            "height": 190,
+            "rotation": 0
+          },
+          "fill": "#969696"
+        },
+        {
+          "sequence": 8,
+          "shape_name": "Text Box 10",
+          "text": "<strong><em>How can God wrestle?</em></strong>",
+          "timing": "with",
+          "z_index": 4,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 155,
+            "y": 117,
+            "width": 315,
+            "height": 40,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "font_size": 28.0,
+            "bold": true,
+            "italic": true,
+            "color": "#FFFFFF"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 2,
+            "name": "Translation"
+          }
+        },
+        {
+          "sequence": 9,
+          "shape_name": "Text Box 9",
+          "text": "<strong>Spiritual</strong>",
+          "timing": "click",
+          "z_index": 32,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 657,
+            "y": 124,
+            "width": 112,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 24.0,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        },
+        {
+          "sequence": 10,
+          "shape_name": "Text Box 10",
+          "text": "<strong>Physical</strong>",
+          "timing": "with",
+          "z_index": 33,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 640,
+            "y": 268,
+            "width": 145,
+            "height": 36,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 24.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 11,
+          "shape_name": "Text Box 9",
+          "text": "<strong>Excarnation</strong>",
+          "timing": "click",
+          "z_index": 24,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 473,
+            "y": 122,
+            "width": 153,
+            "height": 36,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 24.0,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        },
+        {
+          "sequence": 12,
+          "shape_name": "Down Arrow 47",
+          "timing": "with",
+          "z_index": 26,
+          "shape_type": "arrow",
+          "layout": {
+            "x": 708,
+            "y": 155,
+            "width": 28,
+            "height": 119,
+            "rotation": 180.0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 13,
+          "shape_name": "Text Box 10",
+          "text": "<strong>Incarnation</strong>",
+          "timing": "click",
+          "z_index": 25,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 479,
+            "y": 268,
+            "width": 145,
+            "height": 36,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 24.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 14,
+          "shape_name": "Down Arrow 49",
+          "timing": "with",
+          "z_index": 27,
+          "shape_type": "arrow",
+          "layout": {
+            "x": 686,
+            "y": 155,
+            "width": 28,
+            "height": 118,
+            "rotation": 0
+          },
+          "fill": "#0000FF"
+        },
+        {
+          "sequence": 15,
+          "shape_name": "Text Box 11",
+          "text": "<strong>TRANSLATION</strong>",
+          "timing": "after",
+          "delay": 500,
+          "z_index": 28,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 649,
+            "y": 203,
+            "width": 127,
+            "height": 25,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "font_size": 16.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 16,
+          "shape_name": "Text Box 11",
+          "text": "<strong>E</strong>=<strong>MC</strong><sup>2</sup>",
+          "timing": "click",
+          "z_index": 23,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 474,
+            "y": 185,
+            "width": 152,
+            "height": 55,
+            "rotation": 0
+          },
+          "font": {
+            "color": "#0000FF"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 17,
+          "shape_name": "Curved Up Arrow 38",
+          "timing": "with",
+          "z_index": 5,
+          "shape_type": "arrow",
+          "layout": {
+            "x": 442,
+            "y": 182,
+            "width": 118,
+            "height": 72,
+            "rotation": 87.2008
+          },
+          "fill": "#0000FF",
+          "line": {
+            "width": 1,
+            "color": "#000000"
+          }
+        },
+        {
+          "sequence": 18,
+          "shape_name": "Curved Up Arrow 39",
+          "timing": "after",
+          "delay": 500,
+          "z_index": 22,
+          "shape_type": "arrow",
+          "layout": {
+            "x": 535,
+            "y": 164,
+            "width": 122,
+            "height": 87,
+            "rotation": 265.0352833333333
+          },
+          "fill": "#000000",
+          "line": {
+            "width": 1,
+            "color": "#000000"
+          }
+        },
+        {
+          "sequence": 19,
+          "shape_name": "Text Box 4",
+          "text": "<strong>Genesis 5:21-24</strong> - Enoch - \"took him away\"",
+          "timing": "click",
+          "z_index": 17,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 160,
+            "y": 170,
+            "width": 306,
+            "height": 23,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 14.0,
+            "bold": true,
+            "color": "#000000"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 2,
+            "name": "Translation"
+          }
+        },
+        {
+          "sequence": 20,
+          "shape_name": "Text Box 13",
+          "text": "<strong>2 Kings 2:11-12</strong> - Elijah - \"went up to heaven\"",
+          "timing": "with",
+          "z_index": 18,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 160,
+            "y": 227,
+            "width": 303,
+            "height": 23,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 14.0,
+            "bold": true,
+            "color": "#000000",
+            "wrap": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 2,
+            "name": "Translation"
+          }
+        },
+        {
+          "sequence": 21,
+          "shape_name": "Text Box 14",
+          "text": "<strong>Matthew 17:1-2</strong> - Jesus' transfiguration",
+          "timing": "with",
+          "z_index": 19,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 160,
+            "y": 246,
+            "width": 282,
+            "height": 23,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 14.0,
+            "bold": true,
+            "color": "#000000"
+          },
+          "hyperlink": {
+            "type": "slide",
+            "slide_number": 5
+          }
+        },
+        {
+          "sequence": 22,
+          "shape_name": "Text Box 15",
+          "text": "<strong>Luke 24:50-51</strong> - \"taken up into Heaven\"",
+          "timing": "with",
+          "z_index": 20,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 160,
+            "y": 266,
+            "width": 288,
+            "height": 23,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 14.0,
+            "bold": true,
+            "color": "#000000"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 2,
+            "name": "Translation"
+          }
+        },
+        {
+          "sequence": 23,
+          "shape_name": "Text Box 16",
+          "text": "<strong>Acts 22:6 - </strong>Damascus road incident.",
+          "timing": "with",
+          "z_index": 6,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 160,
+            "y": 285,
+            "width": 270,
+            "height": 23,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 14.0,
+            "bold": true,
+            "color": "#000000"
+          },
+          "hyperlink": {
+            "type": "slide",
+            "slide_number": 5
+          }
+        },
+        {
+          "sequence": 24,
+          "shape_name": "Text Box 17",
+          "text": "<strong>Genesis 18:1-2</strong> - Three visitors.",
+          "timing": "with",
+          "z_index": 7,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 160,
+            "y": 208,
+            "width": 234,
+            "height": 23,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 14.0,
+            "bold": true,
+            "color": "#000000"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 2,
+            "name": "Translation"
+          }
+        },
+        {
+          "sequence": 25,
+          "shape_name": "Text Box 18",
+          "text": "<strong>Genesis 3:1-4</strong> - serpent as a puppet.",
+          "timing": "with",
+          "z_index": 8,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 160,
+            "y": 150,
+            "width": 264,
+            "height": 23,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 14.0,
+            "bold": true,
+            "color": "#000000"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 2,
+            "name": "Translation"
+          }
+        },
+        {
+          "sequence": 26,
+          "shape_name": "Text Box 19",
+          "text": "<strong>Genesis 6:1-4</strong> - \"sons of God\"",
+          "timing": "with",
+          "z_index": 21,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 160,
+            "y": 189,
+            "width": 234,
+            "height": 23,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 14.0,
+            "bold": true,
+            "color": "#000000"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 2,
+            "name": "Translation"
+          }
+        },
+        {
+          "sequence": 27,
+          "shape_name": "Text Box 14",
+          "text": "<strong>What is the significance of the name Israel?</strong>",
+          "timing": "click",
+          "z_index": 14,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 267,
+            "y": 307,
+            "width": 442,
+            "height": 35,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 28,
+          "shape_name": "Picture 48",
+          "shape_type": "picture",
+          "image": "image1.png",
+          "timing": "click",
+          "description": "Gen32IsraelStrive.png",
+          "z_index": 37,
+          "layout": {
+            "x": 252,
+            "y": 78,
+            "width": 470,
+            "height": 422,
+            "rotation": 0.0
+          }
+        },
+        {
+          "sequence": 29,
+          "shape_name": "Text Box 15",
+          "text": "\"One who strives with God\"",
+          "timing": "after",
+          "delay": 500,
+          "z_index": 15,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 184,
+            "y": 330,
+            "width": 256,
+            "height": 30,
+            "rotation": 0
+          }
+        },
+        {
+          "sequence": 30,
+          "shape_name": "Text Box 15",
+          "text": "\"God prevails\"",
+          "timing": "with",
+          "delay": 500,
+          "z_index": 35,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 244,
+            "y": 349,
+            "width": 139,
+            "height": 30,
+            "rotation": 0
+          }
+        },
+        {
+          "sequence": 31,
+          "shape_name": "Picture 58",
+          "shape_type": "picture",
+          "image": "image2.jpeg",
+          "timing": "click",
+          "description": "Gen32Israel.jpg",
+          "z_index": 38,
+          "layout": {
+            "x": 206,
+            "y": 154,
+            "width": 538,
+            "height": 167,
+            "rotation": 0.0
+          }
+        },
+        {
+          "sequence": 32,
+          "shape_name": "Straight Connector 60",
+          "timing": "after",
+          "z_index": 39,
+          "shape_type": "connector",
+          "layout": {
+            "x": 457,
+            "y": 235,
+            "width": 193,
+            "height": 0,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4,
+            "color": "#000000"
+          },
+          "path": {
+            "start": {
+              "x": 731,
+              "y": 377
+            },
+            "end": {
+              "x": 1039,
+              "y": 378
+            }
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 554,
+              "y": 235
+            },
+            "to": {
+              "x": 554,
+              "y": 235
+            }
+          }
+        },
+        {
+          "sequence": 33,
+          "shape_name": "TextBox 51",
+          "text": "or",
+          "timing": "with",
+          "z_index": 29,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 453,
+            "y": 331,
+            "width": 28,
+            "height": 28,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 18.0
+          }
+        },
+        {
+          "sequence": 34,
+          "shape_name": "TextBox 46",
+          "text": "<strong>\"Prince with God\"</strong>",
+          "timing": "with",
+          "z_index": 34,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 498,
+            "y": 330,
+            "width": 186,
+            "height": 30,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true,
+            "color": "#0000FF"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 0,
+            "name": "Sonship"
+          }
+        },
+        {
+          "sequence": 35,
+          "shape_name": "TextBox 55",
+          "text": "<em>implies son</em><br>Gal 4:6, Rom 8:12, Phil 4:3, John 1:12, Acts 4:10",
+          "timing": "click",
+          "z_index": 36,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 415,
+            "y": 334,
+            "width": 341,
+            "height": 42,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "align": "right",
+            "italic": true,
+            "color": "#0000FF"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 0,
+            "name": "Sonship"
+          }
+        },
+        {
+          "sequence": 36,
+          "shape_name": "Text Box 18",
+          "text": "<strong><em>Significance of a name: </em></strong>Revelation 2:17, 3:5,1 4:1, 19:13, Luke 10:20",
+          "timing": "click",
+          "z_index": 31,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 234,
+            "y": 374,
+            "width": 512,
+            "height": 30,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true,
+            "italic": true,
+            "color": "#0000FF",
+            "wrap": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 1,
+            "name": "Names"
+          }
+        },
+        {
+          "sequence": 37,
+          "shape_name": "Rectangle 53",
+          "timing": "click",
+          "z_index": 1,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 160,
+            "y": 403,
+            "width": 636,
+            "height": 140,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 38,
+          "shape_name": "Rectangle 52",
+          "text": "<strong><em>Revelation 20:15 - 21:1-2</em></strong><br><sup>15</sup><sup> </sup>And if anyone's name was not found written in the book of life, he was thrown into the lake of fire. <strong>21:1</strong> Then I saw \"a new heaven and a new earth,\" for the first heaven and the first earth had passed away, and there was no longer any sea. <sup>2</sup> I saw the Holy City, the new Jerusalem, coming down out of heaven from God, prepared as a bride beautifully dressed for her husband.",
+          "timing": "with",
+          "z_index": 30,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 164,
+            "y": 402,
+            "width": 624,
+            "height": 132,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "wrap": true,
+            "italic": true,
+            "color": "#FFFFFF"
+          },
+          "is_scripture": true
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Title 1",
+          "static": true,
+          "text": "Jacob's Name Change",
+          "z_index": 9,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 299,
+            "y": 7,
+            "width": 362,
+            "height": 43,
+            "rotation": 0
+          }
+        },
+        {
+          "shape_name": "Text Box 5",
+          "static": true,
+          "text": "Genesis 32:24-30",
+          "z_index": 16,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 318,
+            "y": 43,
+            "width": 172,
+            "height": 30,
+            "rotation": 0
+          },
+          "hyperlink": {
+            "type": "slide",
+            "slide_number": 2
+          }
+        }
+      ]
+    }
+  ]
+}
