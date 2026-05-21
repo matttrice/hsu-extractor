@@ -201,6 +201,12 @@ The `animation_sequence` array lists text elements in the order they appear duri
   - **from**: Start point `{ x, y }` in slide coordinates
   - **to**: End point `{ x, y }` in slide coordinates
   - **curve**: Perpendicular offset from midpoint (negative = curve left/up, positive = curve right/down)
+- **motion_path** (optional): For shapes animated along a PowerPoint Motion Path (`p:animMotion`). Presence of this field is the trigger to use the MBS `path-animation` skill during conversion.
+  - **dx**: Forward x-offset (in 960×540 px) — where the shape MOVES TO relative to `layout`
+  - **dy**: Forward y-offset (in 960×540 px) — negative = moves up, positive = moves down
+  - **duration**: Animation duration in ms (from the effect's `cTn @dur`; defaults to 500 if absent)
+  - **Convention**: `layout` is the shape's START position. The shape animates from `layout` to `(layout.x + dx, layout.y + dy)` over `duration` ms. The shape still carries normal `timing` (`click`/`with`/`after`) — that controls *when* the motion begins; `motion_path` controls *what* the motion does.
+  - Single-segment straight-line paths only in v1. Curved or multi-segment paths are reduced to their endpoints (a warning is logged during extraction). `pathEditMode="fixed"` paths are normalized into the same `dx`/`dy` form (also logged).
 - **hyperlink** (optional): If the element is clickable:
   - **type**: `"customshow"` for links to custom shows, `"slide"` for direct slide jumps
   - **id**: The custom show ID to display (for `"customshow"` type)

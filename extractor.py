@@ -280,6 +280,42 @@ def apply_canvas_to_layout(x, y, w, h, slide_width, slide_height=None):
     )
 
 
+def apply_motion_path_to_entry(entry, slide_width, slide_height):
+    """If ``entry`` carries a ``motion_path_raw`` capture (from
+    ``_process_animation_group``), convert it to the canonical
+    ``motion_path: {dx, dy, duration}`` form.
+
+    Convention (matches MBS Fragment authoring — "layout is start, keyframe
+    forward to end"):
+      - ``layout`` is the shape's STARTING on-screen position (the PPT xfrm
+        anchor) — left untouched. This is where the shape is visible before
+        the motion animation runs.
+      - ``dx`` / ``dy`` describe where the shape MOVES TO, expressed as an
+        offset (in 960×540 px) from ``layout``. They are the raw forward
+        path delta (final endpoint of the motion path, relative to anchor).
+
+    No-ops if no motion data is attached or the path cannot be parsed.
+    """
+    raw = entry.pop('motion_path_raw', None)
+    if raw is None:
+        return
+    delta = _parse_motion_path_delta(raw['path'])
+    if delta is None:
+        return
+    if raw.get('pathEditMode') == 'fixed':
+        print(f"  WARNING: motion path uses pathEditMode='fixed' on shape '{entry.get('shape_name', '?')}'; treating delta as endpoint difference")
+    norm_dx, norm_dy = delta
+    if not slide_width or not slide_height:
+        return
+    scale, _ox, _oy = get_canvas_transform(slide_width, slide_height)
+    # Path coords are normalized 0..1 of slide W/H. Convert to target px.
+    entry['motion_path'] = {
+        'dx': round(norm_dx * slide_width * scale),
+        'dy': round(norm_dy * slide_height * scale),
+        'duration': raw['duration'],
+    }
+
+
 # ----------------------------------------------------------------------------
 # Group transform composition
 #
@@ -2143,6 +2179,84 @@ def parse_animation_sequence(slide_xml_content):
     return animation_entries
 
 
+def _extract_motion_path_data(cTn):
+    """Extract raw motion-path data from an animation effect's cTn subtree.
+
+    Returns a dict ``{'path': str, 'duration': int, 'pathEditMode': str}`` or None
+    if no ``p:animMotion`` is present. Duration is the cTn ``@dur`` if numeric, else 500ms.
+    """
+    animMotion = cTn.find('.//p:animMotion', NAMESPACES)
+    if animMotion is None:
+        return None
+    path = animMotion.get('path', '')
+    if not path:
+        return None
+    edit_mode = animMotion.get('pathEditMode', 'relative')
+    # Duration: prefer inner cBhvr/cTn[@dur]; fall back to enclosing cTn[@dur]
+    duration = 500
+    inner_cTn = animMotion.find('.//p:cBhvr/p:cTn', NAMESPACES)
+    for candidate in (inner_cTn, cTn):
+        if candidate is None:
+            continue
+        dur_str = candidate.get('dur', '')
+        if dur_str and dur_str != 'indefinite':
+            try:
+                duration = int(dur_str)
+                break
+            except ValueError:
+                pass
+    return {'path': path, 'duration': duration, 'pathEditMode': edit_mode}
+
+
+def _parse_motion_path_delta(path_str):
+    """Parse a PPTX motion path 'M ... L ...' string and return (dx, dy) in
+    slide-normalized units (0..1 of slide W/H), as ``last_point - first_point``.
+
+    Supported commands: M (move), L (line). Other commands (C, Q, Z, E) are
+    treated as endpoints if numeric pairs follow, but only the first and last
+    point in the parsed list are used. Returns None on parse failure.
+    """
+    if not path_str:
+        return None
+    tokens = path_str.replace(',', ' ').split()
+    points = []
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
+        # Command letter
+        if tok.isalpha():
+            cmd = tok.upper()
+            i += 1
+            if cmd in ('Z', 'E'):
+                continue
+            # Consume coord pairs until next command letter
+            while i + 1 < len(tokens) and not tokens[i].isalpha():
+                try:
+                    x = float(tokens[i])
+                    y = float(tokens[i + 1])
+                    points.append((x, y))
+                    i += 2
+                except (ValueError, IndexError):
+                    i += 1
+                    break
+        else:
+            # Stray numeric — try to absorb as a coord pair
+            try:
+                x = float(tokens[i])
+                y = float(tokens[i + 1])
+                points.append((x, y))
+                i += 2
+            except (ValueError, IndexError):
+                i += 1
+    if len(points) < 2:
+        return None
+    if len(points) > 2:
+        print(f"  WARNING: motion path has {len(points)} points; using only first and last (straight-line approximation)")
+    first = points[0]
+    last = points[-1]
+    return (last[0] - first[0], last[1] - first[1])
+
+
 def _process_animation_group(group_elem, entries, seen_shapes, parent_delay):
     """Recursively process animation groups to extract shape timing info.
     
@@ -2185,7 +2299,10 @@ def _process_animation_group(group_elem, entries, seen_shapes, parent_delay):
         # Look for spTgt inside this element
         for spTgt in cTn.findall('.//p:spTgt', NAMESPACES):
             spid = spTgt.get('spid')
-            if spid and spid not in seen_shapes:
+            if not spid:
+                continue
+            motion_raw = _extract_motion_path_data(cTn)
+            if spid not in seen_shapes:
                 seen_shapes.add(spid)
                 entry = {
                     'shape_id': spid,
@@ -2195,8 +2312,19 @@ def _process_animation_group(group_elem, entries, seen_shapes, parent_delay):
                 total_delay = parent_delay + local_delay
                 if timing == 'after' or total_delay > 0:
                     entry['delay'] = total_delay
+                if motion_raw is not None:
+                    entry['motion_path_raw'] = motion_raw
                 entries.append(entry)
-                break  # One shape per animation effect
+            elif motion_raw is not None:
+                # PowerPoint stores entrance and motion-path effects in sibling
+                # cTns. The entrance gets seen first; attach the motion path
+                # from the sibling effect onto the existing entry instead of
+                # skipping it.
+                for existing in entries:
+                    if existing['shape_id'] == spid and 'motion_path_raw' not in existing:
+                        existing['motion_path_raw'] = motion_raw
+                        break
+            break  # One shape per animation effect
     
     # For afterGroup, accumulate the delay for child animations
     accumulated_delay = parent_delay
@@ -2450,6 +2578,9 @@ def process_linked_slide(slide_num, prs, zf, slide_width, theme_colors, file_pat
                         entry['hyperlink'] = hyperlink
 
                     _sanitize_scripture_block_font(entry, shape.get('is_scripture', False))
+                    if 'motion_path_raw' in anim_entry:
+                        entry['motion_path_raw'] = anim_entry['motion_path_raw']
+                        apply_motion_path_to_entry(entry, slide_width, slide_height)
                     
                     animation_sequence.append(entry)
             sequence_num += 1
@@ -2494,6 +2625,9 @@ def process_linked_slide(slide_num, prs, zf, slide_width, theme_colors, file_pat
                 entry['hyperlink'] = hyperlink
 
             _sanitize_scripture_block_font(entry, shape.get('is_scripture', False))
+            if 'motion_path_raw' in anim_entry:
+                entry['motion_path_raw'] = anim_entry['motion_path_raw']
+                apply_motion_path_to_entry(entry, slide_width, slide_height)
             
             animation_sequence.append(entry)
             sequence_num += 1
@@ -2517,6 +2651,9 @@ def process_linked_slide(slide_num, prs, zf, slide_width, theme_colors, file_pat
                 entry['layout'] = pic['layout']
             if pic.get('line'):
                 entry['line'] = pic['line']
+            if 'motion_path_raw' in anim_entry:
+                entry['motion_path_raw'] = anim_entry['motion_path_raw']
+                apply_motion_path_to_entry(entry, slide_width, slide_height)
             animation_sequence.append(entry)
             sequence_num += 1
     
@@ -2770,6 +2907,9 @@ def save_presentation_structure(prs, file_path):
                                     entry['hyperlink'] = hyperlink
 
                                 _sanitize_scripture_block_font(entry, shape.get('is_scripture', False))
+                                if 'motion_path_raw' in anim_entry:
+                                    entry['motion_path_raw'] = anim_entry['motion_path_raw']
+                                    apply_motion_path_to_entry(entry, slide_width, slide_height)
                                 
                                 animation_sequence.append(entry)
                         sequence_num += 1
@@ -2820,6 +2960,9 @@ def save_presentation_structure(prs, file_path):
                             entry['hyperlink'] = hyperlink
 
                         _sanitize_scripture_block_font(entry, shape.get('is_scripture', False))
+                        if 'motion_path_raw' in anim_entry:
+                            entry['motion_path_raw'] = anim_entry['motion_path_raw']
+                            apply_motion_path_to_entry(entry, slide_width, slide_height)
                         
                         animation_sequence.append(entry)
                         sequence_num += 1
@@ -2843,6 +2986,9 @@ def save_presentation_structure(prs, file_path):
                             entry['layout'] = pic['layout']
                         if pic.get('line'):
                             entry['line'] = pic['line']
+                        if 'motion_path_raw' in anim_entry:
+                            entry['motion_path_raw'] = anim_entry['motion_path_raw']
+                            apply_motion_path_to_entry(entry, slide_width, slide_height)
                         
                         animation_sequence.append(entry)
                         sequence_num += 1
