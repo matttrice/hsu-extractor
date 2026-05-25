@@ -1,0 +1,4987 @@
+{
+  "file_path": "~/repos/hsu-pptx/15-Passover.pptx",
+  "file_name": "15-Passover.pptx",
+  "total_slides": 5,
+  "total_custom_shows": 11,
+  "total_linked_slides": 14,
+  "source_dimensions": {
+    "width": 1536,
+    "height": 864
+  },
+  "target_canvas": {
+    "width": 960,
+    "height": 540
+  },
+  "scale_factor": 0.625,
+  "images_folder": "15-Passover",
+  "custom_shows": {
+    "0": {
+      "name": "Matthew28",
+      "id": 0,
+      "slide_numbers": [
+        10
+      ]
+    },
+    "1": {
+      "name": "Matthew27",
+      "id": 1,
+      "slide_numbers": [
+        9
+      ]
+    },
+    "2": {
+      "name": "John19",
+      "id": 2,
+      "slide_numbers": [
+        11
+      ]
+    },
+    "3": {
+      "name": "1Corinthians5",
+      "id": 3,
+      "slide_numbers": [
+        7
+      ]
+    },
+    "4": {
+      "name": "Exodus12",
+      "id": 4,
+      "slide_numbers": [
+        6
+      ]
+    },
+    "5": {
+      "name": "Ezekiel8",
+      "id": 5,
+      "slide_numbers": [
+        16
+      ]
+    },
+    "6": {
+      "name": "Jeremiah7",
+      "id": 6,
+      "slide_numbers": [
+        17
+      ]
+    },
+    "7": {
+      "name": "DayOfWeekDoctrines",
+      "id": 7,
+      "slide_numbers": [
+        18,
+        19
+      ]
+    },
+    "8": {
+      "name": "HighSabbath",
+      "id": 8,
+      "slide_numbers": [
+        13,
+        14,
+        15
+      ]
+    },
+    "9": {
+      "name": "Matthew12",
+      "id": 9,
+      "slide_numbers": [
+        8
+      ]
+    },
+    "10": {
+      "name": "Matthew26OurPassoverLamb",
+      "id": 10,
+      "slide_numbers": [
+        12
+      ]
+    }
+  },
+  "linked_slides": {
+    "6": {
+      "slide_number": 6,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Rectangle 8",
+          "timing": "click",
+          "text": "<strong>Exodus 12:5-6</strong> 'Your lamb shall be an unblemished male a year old; you may take it from the sheep or from the goats. <sup>6</sup> 'You shall keep it until the fourteenth day of the same month, then the whole assembly of the congregation of Israel is to kill it at  twilight.",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 93,
+            "y": 144,
+            "width": 763,
+            "height": 62,
+            "rotation": 0
+          },
+          "font": {
+            "color": "#000000",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Rectangle 10",
+          "timing": "click",
+          "text": "<strong>Exodus 12:11-13</strong> 'Now you shall eat it in this manner: your loins girded, your sandals on your feet, and your staff in your hand; and you shall eat it in haste--it is the LORD'S Passover. <sup>12</sup> 'For I will go through the land of Egypt on that night, and will strike down all the firstborn in the land of Egypt, both man and beast; and against  all the gods of Egypt I will execute judgments-- I am the LORD. <sup>13</sup> 'The blood shall be a sign for you on the houses where you live;  and when I see the blood I will pass over you, and no plague will befall you to destroy you when I strike the land of Egypt.",
+          "z_index": 3,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 93,
+            "y": 208,
+            "width": 797,
+            "height": 99,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "color": "#000000"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 3,
+          "shape_name": "Rectangle 12",
+          "timing": "click",
+          "text": "<strong>Exodus 12:23</strong> \"For the LORD will pass through to smite the Egyptians; and when He sees the blood on the lintel and on the two doorposts, the LORD will pass over the door and will not  allow the destroyer to come in to your houses to smite you.",
+          "z_index": 4,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 93,
+            "y": 309,
+            "width": 784,
+            "height": 62,
+            "rotation": 0
+          },
+          "font": {
+            "color": "#000000",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 4,
+          "shape_name": "Rectangle 14",
+          "timing": "click",
+          "text": "<strong>Exodus 12:29 - 33</strong> Now it came about at midnight that the LORD struck all the firstborn in the land of Egypt, from the firstborn of Pharaoh who sat on his throne to the firstborn of the captive who was in the dungeon, and all the firstborn of cattle. <sup>30</sup> Pharaoh arose in the night, he and all his servants and all the Egyptians, and there was a great cry in Egypt, for there was no home where there was not someone dead. <sup>31</sup> Then he called for Moses and Aaron at night and said, \"Rise up, get out from among my people, both you and the sons of Israel; and go, worship the LORD, as you have said. <sup>32</sup> \"Take both your flocks and your herds, as you have said, and go, and bless me also.\"<sup> 33</sup> The  Egyptians urged the people, to send them out of the land in haste, for they said, \"We will all be dead.\"",
+          "z_index": 5,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 93,
+            "y": 373,
+            "width": 784,
+            "height": 135,
+            "rotation": 0
+          },
+          "font": {
+            "color": "#000000",
+            "wrap": true
+          },
+          "is_scripture": true
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Title 1",
+          "static": true,
+          "text": "Exodus 12",
+          "z_index": 0,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 167,
+            "y": 15,
+            "width": 622,
+            "height": 41,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true,
+            "color": "#000000"
+          }
+        },
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "<strong>Exodus 12:1-3</strong> Now the LORD said to Moses and Aaron in the land of Egypt, <sup>2</sup> \" This month shall be the beginning of months for you; it is to be the first month of the year to you. <sup>3 </sup>\"Speak to all the congregation of Israel, saying, 'On the tenth of this month they are each one to take a lamb for themselves, according to their fathers' households, a lamb for each household.",
+          "z_index": 1,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 93,
+            "y": 58,
+            "width": 770,
+            "height": 84,
+            "rotation": 0
+          },
+          "font": {
+            "color": "#000000",
+            "wrap": true
+          },
+          "is_scripture": true
+        }
+      ]
+    },
+    "7": {
+      "slide_number": 7,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "TextBox 2",
+          "timing": "click",
+          "text": "<strong>Spiritual </strong>=<strong> Physical</strong>",
+          "z_index": 2,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 246,
+            "y": 342,
+            "width": 477,
+            "height": 67,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 50.0,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        },
+        {
+          "sequence": 2,
+          "shape_name": "TextBox 5",
+          "timing": "with",
+          "text": "<strong>Christ </strong>=<strong> Passover Lamb</strong>",
+          "z_index": 3,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 207,
+            "y": 400,
+            "width": 589,
+            "height": 67,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 50.0,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 5",
+          "static": true,
+          "text": "Your boasting is not good. Don't you know that a little yeast works through the whole batch of dough? <sup>7</sup>Get rid of the old yeast that you may be a new batch without yeast--as you really are. <strong>For Christ, our Passover lamb</strong>, has been sacrificed.",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 120,
+            "y": 80,
+            "width": 682,
+            "height": 262,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "1Corinthians 5:6-7",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 121,
+            "y": 31,
+            "width": 431,
+            "height": 49,
+            "rotation": 0
+          },
+          "font": {
+            "align": "left",
+            "font_size": 39.2,
+            "bold": true,
+            "color": "#000000"
+          }
+        }
+      ]
+    },
+    "8": {
+      "slide_number": 8,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "But He answered and said to them, \"An evil and adulterous generation craves for a sign; and yet no sign will be given to it but the sign of Jonah the prophet; <sup>40</sup> for just as JONAH WAS THREE DAYS AND THREE NIGHTSIN THE BELLY OF THE SEA MONSTER, <strong>so will the Son of Man be three days and three nights in the heart of the earth.</strong>",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 98,
+            "y": 65,
+            "width": 760,
+            "height": 202,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "Matthew 12:39-40",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 91,
+            "y": 13,
+            "width": 330,
+            "height": 53,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "9": {
+      "slide_number": 9,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "The robbers who had been crucified with Him were also insulting Him with the same words. <sup>45</sup> Now from the sixth hour darkness fell upon all the land until the ninth hour. <sup>46</sup> <strong>About the ninth hour</strong> Jesus cried out with a loud voice, saying, \"ELI , ELI, LAMA SABACHTHANI?\" that is, \"MY GOD, MY GOD, WHY HAVE YOU FORSAKEN ME?\" <sup>47 </sup>And some of those who were standing there, when they heard it, began saying, \"This man is calling for Elijah.\" <sup>48</sup> Immediately one of them ran, and taking a sponge, he filled it with sour wine and put it on a reed, and gave Him a drink. <sup>49 </sup>But the rest of them said, \"Let us see whether Elijah will come to save Him.\" <sup>50</sup> And Jesus cried out again with a loud voice, and yielded up His spirit. <br><sup>...57</sup>As <strong>evening approached</strong>, there came a rich man from Arimathea, named Joseph, who had himself become a disciple of Jesus. <sup>58</sup>Going to Pilate, he asked for Jesus' body, and Pilate ordered that it be given to him. <sup>59</sup>Joseph took the body, wrapped it in a clean linen cloth, <sup>60</sup>and placed it in his own new tomb that he had cut out of the rock. He rolled a big stone in front of the entrance to the tomb and went away. <sup>61</sup>Mary Magdalene and the other Mary were sitting there opposite the tomb.",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 106,
+            "y": 70,
+            "width": 724,
+            "height": 432,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "Matthew 27:44-50, 57-60",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 120,
+            "y": 22,
+            "width": 424,
+            "height": 47,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true
+          }
+        }
+      ]
+    },
+    "10": {
+      "slide_number": 10,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Title 1",
+          "static": true,
+          "text": "Matthew 28:1-6",
+          "z_index": 0,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 67,
+            "y": 24,
+            "width": 321,
+            "height": 68,
+            "rotation": 0
+          },
+          "font": {
+            "color": "#000000"
+          }
+        },
+        {
+          "shape_name": "Rectangle 8",
+          "static": true,
+          "text": "Now after the Sabbath, as it <strong>began to dawn toward the first day of the week</strong>, Mary Magdalene and the other Mary came to look at the grave. <sup>2</sup> And behold, a severe earthquake had occurred, for an angel of the Lord descended from heaven and came and rolled away the  stone and sat upon it. <sup>3</sup> And his  appearance was like lightning, and his clothing as white as snow. <sup>4</sup> The guards shook for fear of him and became like dead men. <sup>5 </sup>The angel said to the women, \"Do not be afraid; for I know that you are looking for Jesus who has been crucified.<sup> 6</sup> \"He is not here, for He has risen, just  as He said. Come, see the place where He was lying.",
+          "z_index": 1,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 92,
+            "y": 85,
+            "width": 769,
+            "height": 363,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        }
+      ]
+    },
+    "11": {
+      "slide_number": 11,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Title 1",
+          "static": true,
+          "text": "John 19:31",
+          "z_index": 0,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 102,
+            "y": 22,
+            "width": 240,
+            "height": 51,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true
+          }
+        },
+        {
+          "shape_name": "Rectangle 8",
+          "static": true,
+          "text": "Then the Jews, because it was the day of preparation, so that the bodies would not remain on the cross on the Sabbath (for that Sabbath was a high day), asked Pilate that their legs might be broken, and that they might be taken away.",
+          "z_index": 1,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 118,
+            "y": 66,
+            "width": 709,
+            "height": 170,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 26.7,
+            "wrap": true
+          }
+        },
+        {
+          "shape_name": "TextBox 1",
+          "static": true,
+          "text": "NASV",
+          "z_index": 2,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 744,
+            "y": 475,
+            "width": 58,
+            "height": 26,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 16.7
+          }
+        }
+      ]
+    },
+    "12": {
+      "slide_number": 12,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Rectangle 7",
+          "timing": "click",
+          "text": "<strong>Exodus 12:17</strong><br>\"Celebrate the <strong>Festival of Unleavened Bread</strong>, because it was on<br>this very day that I brought your  divisions out of Egypt.<br>Celebrate this day as a lasting ordinance for the generations to come.",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 108,
+            "y": 147,
+            "width": 713,
+            "height": 131,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Rectangle 8",
+          "timing": "click",
+          "text": "1Corinthians 5:7<br><strong>For Christ, </strong><br><strong>our Passover</strong><br><strong>lamb,</strong> <strong>has been</strong><br><strong>sacrificed</strong>",
+          "z_index": 3,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 106,
+            "y": 292,
+            "width": 206,
+            "height": 178,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 26.7,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 3,
+          "shape_name": "TextBox 9",
+          "timing": "click",
+          "text": "It is not a coincidence that Jesus and his disciples are about to eat<br>the Passover meal, which marks the day Israel was freed from Egypt.<br>Spiritually Christ is soon set everyone free. He himself will become<br>\"our Passover lamb\"  which marks our exodus from the world. <br><br>The Passover rules specified that the 10<sup>th </sup>day the lamb would <br>be taken. Christ during this meal identifies Judas who will betray<br>Jesus and hand him over to be \"taken.\"<br>Before He is taken, Jesus, the Lamb of God, inaugurates the new<br>meal which Christians eat in remembrance of Him - which also signifies <br>an exodus from an old life to a new.",
+          "z_index": 4,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 337,
+            "y": 283,
+            "width": 538,
+            "height": 239,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Title 1",
+          "static": true,
+          "text": "Matthew 26:17",
+          "z_index": 0,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 110,
+            "y": 14,
+            "width": 303,
+            "height": 48,
+            "rotation": 0
+          },
+          "font": {
+            "align": "left",
+            "bold": true
+          }
+        },
+        {
+          "shape_name": "TextBox 3",
+          "static": true,
+          "text": "On the first day of the <strong>Festival of Unleavened Bread</strong>, the disciples<br>came to Jesus and asked, \"Where do you want us to make preparations<br>for you to eat the Passover?\"",
+          "z_index": 1,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 108,
+            "y": 57,
+            "width": 769,
+            "height": 91,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 23.3,
+            "wrap": true
+          }
+        }
+      ]
+    },
+    "13": {
+      "slide_number": 13,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Text Box 81",
+          "timing": "click",
+          "text": "<strong>High Sabbath does not have to be a Saturday.</strong><br><strong>Can fall on any day of the week. </strong>",
+          "z_index": 2,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 93,
+            "y": 351,
+            "width": 773,
+            "height": 120,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 33.3,
+            "bold": true,
+            "color": "#000000",
+            "wrap": true
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Title 1",
+          "static": true,
+          "text": "High Sabbath, Year of Jubilee",
+          "z_index": 0,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 202,
+            "y": 10,
+            "width": 556,
+            "height": 44,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 40.0,
+            "bold": true
+          }
+        },
+        {
+          "shape_name": "Rectangle 9",
+          "static": true,
+          "text": "<strong>Leviticus 25:8-12</strong> <br>'Count off seven Sabbaths of years--seven times seven years--so that the seven Sabbaths of years amount to a period of forty-nine years. <sup>9</sup> Then have the trumpet sounded everywhere on the tenth day of the seventh month; on the Day of Atonement sound the trumpet throughout your land. <sup>10</sup> Consecrate the fiftieth year and proclaim liberty throughout the land to all its inhabitants. It shall be a jubilee for you; each one of you is to return to his family property and each to his own clan. <sup>11</sup> The fiftieth year shall be a jubilee for you; do not sow and do not reap what grows of itself or harvest the untended vines. <sup>12</sup> For it is a jubilee and is to be holy for you; eat only what is taken directly from the fields.",
+          "z_index": 1,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 85,
+            "y": 77,
+            "width": 793,
+            "height": 275,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        }
+      ]
+    },
+    "14": {
+      "slide_number": 14,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Text Box 81",
+          "timing": "click",
+          "text": "<strong>Debts are cancelled.</strong>",
+          "z_index": 2,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 145,
+            "y": 331,
+            "width": 673,
+            "height": 144,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 40.0,
+            "bold": true
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Title 1",
+          "static": true,
+          "text": "Deuteronomy 15:1-3",
+          "z_index": 0,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 108,
+            "y": 79,
+            "width": 441,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "align": "left",
+            "font_size": 36.7,
+            "bold": true
+          }
+        },
+        {
+          "shape_name": "Rectangle 2",
+          "static": true,
+          "text": "<sup>1</sup> At the end of every seven years you must cancel debts. <sup>2</sup> This is how it is to be done: Every creditor shall cancel the loan he has made to his fellow Israelite. He shall not require payment from his fellow Israelite or brother, because the LORD's time for canceling debts has been proclaimed. <sup>3</sup> You may require payment from a foreigner, but you must cancel any debt your brother owes you.",
+          "z_index": 1,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 90,
+            "y": 126,
+            "width": 786,
+            "height": 178,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 1",
+          "static": true,
+          "text": "High Sabbath, Year of Jubilee",
+          "z_index": 3,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 202,
+            "y": 16,
+            "width": 556,
+            "height": 44,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "font_size": 40.0
+          }
+        }
+      ]
+    },
+    "15": {
+      "slide_number": 15,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Rectangle 5",
+          "timing": "click",
+          "text": "<strong>Luke 4:18-19 </strong><br> <sup>18</sup>\"The Spirit of the Lord is on me, <br>      because he has anointed me <br>      to preach good news to the poor. <br>   <strong>He has sent me to proclaim freedom for the prisoners </strong><br>      <strong>and recovery of sight for the blind, </strong><br><strong>   to release the oppressed, </strong><br>    <sup>19</sup><strong>to proclaim the year of the Lord's favor.</strong>",
+          "z_index": 1,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 75,
+            "y": 320,
+            "width": 563,
+            "height": 210,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Rectangle 8",
+          "timing": "click",
+          "text": "<strong>Ephesians 4:8 </strong><br><sup>8</sup>This is why it says: <br>   \"When he ascended on high,<br>    he <strong>led captives in his train </strong><br>    and gave gifts to men.\"",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 586,
+            "y": 71,
+            "width": 291,
+            "height": 137,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 3,
+          "shape_name": "Text Box 83",
+          "timing": "click",
+          "text": "<strong>Proclaim the year of </strong><br><strong>the Lord's favor,</strong>",
+          "z_index": 3,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 545,
+            "y": 227,
+            "width": 347,
+            "height": 88,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 33.3,
+            "bold": true,
+            "color": "#000000",
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 4,
+          "shape_name": "Rectangle 84",
+          "timing": "after",
+          "text": "<strong>Freedom, from darkness</strong><br><strong>Freedom = sight for the blind</strong>",
+          "z_index": 4,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 428,
+            "y": 327,
+            "width": 465,
+            "height": 93,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 33.3,
+            "bold": true,
+            "color": "#000000",
+            "wrap": true
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 2",
+          "static": true,
+          "text": "<strong>Isaiah 61:1-2</strong> <br><sup>1</sup> The Spirit of the Sovereign LORD is on me, <br>       because the LORD has anointed me <br>       to preach good news to the poor. <br>       He has sent me to bind up the brokenhearted, <br>      <strong> to proclaim freedom for the captives </strong><br><strong>       and release from darkness for the prisoners,</strong>  <br><sup>2</sup> <strong>to proclaim the year of the LORD's favor </strong><br>       and the day of vengeance of our God, <br>       to comfort all who mourn,",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 80,
+            "y": 58,
+            "width": 482,
+            "height": 283,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 1",
+          "static": true,
+          "text": "High Sabbath, Year of Jubilee..",
+          "z_index": 5,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 193,
+            "y": 13,
+            "width": 602,
+            "height": 56,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true
+          }
+        }
+      ]
+    },
+    "16": {
+      "slide_number": 16,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 5",
+          "static": true,
+          "text": "<sup>12</sup> Then He said to me, \"Son of man, do you see what the elders of the house of Israel are committing in the dark, each man in the room of his carved images? For they say, ' The LORD does not see us; the LORD has forsaken the land.' \" <br><sup>13</sup> And He said to me, \"Yet you will see still greater abominations which they are committing.\" <sup>14</sup><sup> </sup>Then He brought me to the entrance of the gate of the LORD'S house which {was} toward the north; and behold, women were sitting there weeping for Tammuz. <sup>15</sup> He said to me, \"Do you see {this,} son of man? Yet you will see still greater abominations than these.\" <sup>16</sup> Then He brought me into the inner court of the LORD'S house. And behold, at the entrance to the temple of the LORD, between the porch and the altar, {were} about twenty-five men with their backs to the temple of the LORD and their faces toward the east; and they were prostrating themselves eastward toward the sun. <sup>17</sup> He said to me, \"Do you see {this,} son of man? Is it too light a thing for the house of Judah to commit the abominations which they have committed here, that they have filled the land with violence and provoked Me repeatedly? For behold, they are putting the twig to their nose. <sup>18</sup><sup> </sup>\"Therefore, I indeed will deal in wrath. My eye will have no pity nor will I spare; and though they cry in My ears with a loud voice, yet I will not listen to them.\"",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 107,
+            "y": 66,
+            "width": 707,
+            "height": 444,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "italic": true,
+            "color": "#000000",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 4",
+          "static": true,
+          "text": "Ezekiel 8:12-18",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 116,
+            "y": 20,
+            "width": 358,
+            "height": 54,
+            "rotation": 0
+          },
+          "font": {
+            "align": "left",
+            "bold": true,
+            "color": "#000000"
+          }
+        }
+      ]
+    },
+    "17": {
+      "slide_number": 17,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Rectangle 8",
+          "timing": "click",
+          "text": "<strong>Jeremiah 44:15-19</strong><br> <sup>15</sup> Then all the men who knew that their wives were burning incense to other gods, along with all the women who were present--a large assembly--and all the people living in Lower and Upper Egypt, said to Jeremiah, <sup>16</sup> \"We will not listen to the message you have spoken to us in the name of the LORD! <sup>17</sup> We will certainly do everything we said we would: We will burn incense to the Queen of Heaven and will pour out drink offerings to her just as we and our fathers, our kings and our officials did in the towns of Judah and in the streets of Jerusalem. At that time we had plenty of food and were well off and suffered no harm. <sup>18</sup> But ever since we stopped burning incense to the Queen of Heaven and pouring out drink offerings to her, we have had nothing and have been perishing by sword and famine.\" <br> <sup>19</sup> The women added, \"When we burned incense to the Queen of Heaven and poured out drink offerings to her, did not our husbands know that we were making cakes like her image and pouring out drink offerings to her?\"",
+          "z_index": 1,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 116,
+            "y": 217,
+            "width": 742,
+            "height": 295,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Text Box 4",
+          "static": true,
+          "text": "<sup>16</sup> \"So do not pray for this people nor offer any plea or petition for them; do not plead with me, for I will not listen to you. <sup>17</sup> Do you not see what they are doing in the towns of Judah and in the streets of Jerusalem? <sup>18</sup> The children gather wood, the fathers light the fire, and the women knead the dough and make cakes of bread for the Queen of Heaven. They pour out drink offerings to other gods to provoke me to anger. <sup>19</sup> But am I the one they are provoking? declares the LORD. Are they not rather harming themselves, to their own shame?",
+          "z_index": 0,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 115,
+            "y": 41,
+            "width": 742,
+            "height": 178,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Rectangle 7",
+          "static": true,
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 851,
+            "y": 498,
+            "width": 28,
+            "height": 24,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "hyperlink": {
+            "type": "slide",
+            "slide_number": 13
+          }
+        },
+        {
+          "shape_name": "Title 6",
+          "static": true,
+          "text": "Jeremiah 7:16-19",
+          "z_index": 3,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 117,
+            "y": 12,
+            "width": 239,
+            "height": 38,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 26.7,
+            "bold": true,
+            "color": "#000000"
+          }
+        }
+      ]
+    },
+    "18": {
+      "slide_number": 18,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Line 33",
+          "timing": "click",
+          "z_index": 20,
+          "shape_type": "auto_shape",
+          "layout": {
+            "x": 499,
+            "y": -9,
+            "width": 27,
+            "height": 145,
+            "rotation": 0
+          },
+          "line": {
+            "width": 16,
+            "color": "#000000"
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 512,
+              "y": -9
+            },
+            "to": {
+              "x": 512,
+              "y": 136
+            }
+          },
+          "arrow_ends": {
+            "tailEnd": "triangle"
+          }
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Text Box 11",
+          "timing": "after",
+          "text": "<strong>12 Noon</strong><br><strong>On Cross</strong>",
+          "z_index": 8,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 479,
+            "y": 138,
+            "width": 112,
+            "height": 51,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 20.0,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 3,
+          "shape_name": "Rectangle 23",
+          "timing": "click",
+          "text": "<strong>3</strong><sup>pm </sup><br><strong>Death</strong>",
+          "z_index": 19,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 485,
+            "y": 205,
+            "width": 97,
+            "height": 66,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 4,
+          "shape_name": "Rectangle 24",
+          "timing": "click",
+          "text": "<strong>6</strong><sup>pm</sup> <br><strong>off</strong><br><strong> cross</strong><br><strong>buried</strong>",
+          "z_index": 37,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 484,
+            "y": 291,
+            "width": 100,
+            "height": 113,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 5,
+          "shape_name": "Rectangle 32",
+          "timing": "click",
+          "text": "<em>\"so will the Son of </em><br><em>Man be three days </em><br><em>and three nights in</em><br><em>the heart of the earth\"</em>",
+          "z_index": 35,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 138,
+            "y": 371,
+            "width": 272,
+            "height": 133,
+            "rotation": 0
+          },
+          "fill": "#33CCFF",
+          "font": {
+            "align": "center",
+            "font_size": 26.7,
+            "italic": true,
+            "color": "#F4F4F4",
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 6,
+          "shape_name": "Right Arrow 52",
+          "timing": "with",
+          "z_index": 36,
+          "shape_type": "arrow",
+          "layout": {
+            "x": 404,
+            "y": 397,
+            "width": 95,
+            "height": 40,
+            "rotation": 0
+          },
+          "fill": "#33CCFF",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "sequence": 7,
+          "shape_name": "Rectangle 10",
+          "timing": "with",
+          "z_index": 6,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 485,
+            "y": 324,
+            "width": 100,
+            "height": 108,
+            "rotation": 0
+          }
+        },
+        {
+          "sequence": 8,
+          "shape_name": "Text Box 23",
+          "timing": "click",
+          "text": "<strong>1</strong><br><sup>night</sup>",
+          "z_index": 11,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 481,
+            "y": 420,
+            "width": 104,
+            "height": 85,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#FFFFFF",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 9,
+          "shape_name": "Rectangle 3",
+          "timing": "with",
+          "z_index": 1,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 486,
+            "y": 405,
+            "width": 100,
+            "height": 109,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 10,
+          "shape_name": "Rectangle 27",
+          "timing": "after",
+          "z_index": 21,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 584,
+            "y": 75,
+            "width": 100,
+            "height": 56,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 11,
+          "shape_name": "Text Box 13",
+          "timing": "after",
+          "text": "<strong>6</strong><sup>am</sup>",
+          "z_index": 24,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 596,
+            "y": 92,
+            "width": 74,
+            "height": 36,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#F4F4F4"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 12,
+          "shape_name": "Rectangle 4",
+          "timing": "click",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 585,
+            "y": 130,
+            "width": 98,
+            "height": 194,
+            "rotation": 0
+          },
+          "fill": "#33CCFF"
+        },
+        {
+          "sequence": 13,
+          "shape_name": "Text Box 27",
+          "timing": "after",
+          "text": "<strong>1</strong><br><sup>Day</sup>",
+          "z_index": 14,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 585,
+            "y": 207,
+            "width": 98,
+            "height": 72,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#000000",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 14,
+          "shape_name": "Text Box 18",
+          "timing": "after",
+          "text": "<strong>6</strong><sup>pm</sup>",
+          "z_index": 10,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 595,
+            "y": 285,
+            "width": 72,
+            "height": 36,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 15,
+          "shape_name": "Rectangle 5",
+          "timing": "click",
+          "z_index": 3,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 585,
+            "y": 324,
+            "width": 99,
+            "height": 188,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 16,
+          "shape_name": "Text Box 25",
+          "timing": "with",
+          "text": "<strong>2</strong><br><sup>nights</sup>",
+          "z_index": 12,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 585,
+            "y": 420,
+            "width": 99,
+            "height": 85,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#FFFFFF",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 17,
+          "shape_name": "Rectangle 28",
+          "timing": "after",
+          "z_index": 22,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 683,
+            "y": 74,
+            "width": 98,
+            "height": 56,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 18,
+          "shape_name": "Text Box 15",
+          "timing": "after",
+          "text": "<strong>6</strong><sup>am</sup>",
+          "z_index": 25,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 690,
+            "y": 93,
+            "width": 74,
+            "height": 36,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#F4F4F4"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 19,
+          "shape_name": "Rectangle 6",
+          "timing": "click",
+          "z_index": 4,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 684,
+            "y": 130,
+            "width": 97,
+            "height": 194,
+            "rotation": 0
+          },
+          "fill": "#33CCFF",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "sequence": 20,
+          "shape_name": "Text Box 26",
+          "timing": "after",
+          "text": "<strong>2</strong><br><sup>Days</sup>",
+          "z_index": 13,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 684,
+            "y": 207,
+            "width": 97,
+            "height": 72,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#000000",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 21,
+          "shape_name": "Text Box 17",
+          "timing": "after",
+          "text": "<strong>6</strong><sup>pm</sup>",
+          "z_index": 9,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 689,
+            "y": 285,
+            "width": 72,
+            "height": 36,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 22,
+          "shape_name": "Rectangle 7",
+          "timing": "click",
+          "z_index": 5,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 684,
+            "y": 324,
+            "width": 98,
+            "height": 188,
+            "rotation": 0
+          },
+          "fill": "#000000",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "sequence": 23,
+          "shape_name": "Text Box 31",
+          "timing": "with",
+          "text": "<strong>3</strong><br><sup>nights</sup>",
+          "z_index": 17,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 682,
+            "y": 420,
+            "width": 102,
+            "height": 85,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#FFFFFF",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 24,
+          "shape_name": "Rectangle 35",
+          "timing": "after",
+          "z_index": 26,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 781,
+            "y": 74,
+            "width": 100,
+            "height": 57,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 25,
+          "shape_name": "Text Box 16",
+          "timing": "with",
+          "text": "<strong>6</strong><sup>am</sup>",
+          "z_index": 27,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 797,
+            "y": 93,
+            "width": 72,
+            "height": 36,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#F4F4F4"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 26,
+          "shape_name": "Rectangle 11",
+          "timing": "click",
+          "z_index": 7,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 781,
+            "y": 130,
+            "width": 100,
+            "height": 195,
+            "rotation": 0
+          },
+          "fill": "#33CCFF",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "sequence": 27,
+          "shape_name": "Text Box 32",
+          "timing": "with",
+          "text": "<strong>3</strong><br><sup>Days</sup>",
+          "z_index": 18,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 782,
+            "y": 207,
+            "width": 100,
+            "height": 72,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#000000",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 28,
+          "shape_name": "Text Box 30",
+          "timing": "with",
+          "text": "<strong>6</strong><sup>pm</sup>",
+          "z_index": 16,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 800,
+            "y": 285,
+            "width": 72,
+            "height": 36,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 29,
+          "shape_name": "\"No\" Symbol 38",
+          "timing": "click",
+          "z_index": 29,
+          "shape_type": "no_symbol (19)",
+          "layout": {
+            "x": 686,
+            "y": 128,
+            "width": 92,
+            "height": 92,
+            "rotation": 0
+          },
+          "fill": "#000000",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "sequence": 30,
+          "shape_name": "Text Box 36",
+          "timing": "with",
+          "text": "<strong>Explanation: <em> 3days - 3nights</em></strong><br><strong><em>\t\tare figurative.</em></strong>",
+          "z_index": 32,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 587,
+            "y": 348,
+            "width": 295,
+            "height": 56,
+            "rotation": 0
+          },
+          "fill": "#A21617",
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "wrap": true,
+            "font_size": 20.0,
+            "bold": true,
+            "color": "#000000"
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Text Box 39",
+          "static": true,
+          "text": "<strong>Empty</strong><br><strong>Tomb</strong>",
+          "z_index": 15,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 692,
+            "y": 158,
+            "width": 84,
+            "height": 60,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 21.7,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "shape_name": "Rectangle 8",
+          "static": true,
+          "z_index": 23,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 60,
+            "y": 8,
+            "width": 171,
+            "height": 135,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "shape_name": "Text Box 39",
+          "static": true,
+          "text": "<strong>Dawn</strong>",
+          "z_index": 28,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 691,
+            "y": 127,
+            "width": 83,
+            "height": 36,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        },
+        {
+          "shape_name": "\"No\" Symbol 39",
+          "static": true,
+          "z_index": 30,
+          "shape_type": "no_symbol (19)",
+          "layout": {
+            "x": 736,
+            "y": 122,
+            "width": 17,
+            "height": 122,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "shape_name": "Title 1",
+          "static": true,
+          "text": "Tradition:",
+          "z_index": 31,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 223,
+            "y": 82,
+            "width": 243,
+            "height": 60,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "font_size": 50.0,
+            "bold": true
+          }
+        },
+        {
+          "shape_name": "Rectangle 46",
+          "static": true,
+          "z_index": 33,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 60,
+            "y": 192,
+            "width": 330,
+            "height": 227,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "shape_name": "Text Box 11",
+          "static": true,
+          "text": "<strong>Facts of the Passover:</strong>",
+          "z_index": 34,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 73,
+            "y": 189,
+            "width": 303,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true
+          }
+        },
+        {
+          "shape_name": "Text Box 9",
+          "static": true,
+          "text": "<strong>1Corinthians 5:6-7</strong>",
+          "z_index": 38,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 76,
+            "y": 28,
+            "width": 165,
+            "height": 24,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 3,
+            "name": "1Corinthians5"
+          }
+        },
+        {
+          "shape_name": "Text Box 16",
+          "static": true,
+          "text": "<strong>Matthew 12      </strong>",
+          "z_index": 39,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 76,
+            "y": 48,
+            "width": 107,
+            "height": 28,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 9,
+            "name": "Matthew12"
+          }
+        },
+        {
+          "shape_name": "Text Box 14",
+          "static": true,
+          "text": "- Sign of Jonah 3 days - 3 nights",
+          "z_index": 40,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 68,
+            "y": 221,
+            "width": 306,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 20.0
+          }
+        },
+        {
+          "shape_name": "Text Box 15",
+          "static": true,
+          "text": "- Sunday - dawn - Christ is gone",
+          "z_index": 41,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 69,
+            "y": 247,
+            "width": 304,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 20.0
+          }
+        },
+        {
+          "shape_name": "Text Box 17",
+          "static": true,
+          "text": "- Noon nailed to cross - 3<sup>pm</sup> death - <br>    6<sup>pm</sup> off cross",
+          "z_index": 42,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 68,
+            "y": 274,
+            "width": 338,
+            "height": 56,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Text Box 18",
+          "static": true,
+          "text": "- High Sabbath",
+          "z_index": 43,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 69,
+            "y": 326,
+            "width": 159,
+            "height": 34,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 20.0
+          }
+        },
+        {
+          "shape_name": "Rectangle 55",
+          "static": true,
+          "text": "<strong>John 19:31</strong>",
+          "z_index": 44,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 76,
+            "y": 116,
+            "width": 100,
+            "height": 26,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 2,
+            "name": "John19"
+          }
+        },
+        {
+          "shape_name": "Text Box 16",
+          "static": true,
+          "text": "<strong>Matthew 28      </strong>",
+          "z_index": 45,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 76,
+            "y": 72,
+            "width": 107,
+            "height": 24,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 0,
+            "name": "Matthew28"
+          }
+        },
+        {
+          "shape_name": "Text Box 16",
+          "static": true,
+          "text": "<strong>Matthew 27     </strong>",
+          "z_index": 46,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 76,
+            "y": 92,
+            "width": 109,
+            "height": 28,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 1,
+            "name": "Matthew27"
+          }
+        },
+        {
+          "shape_name": "Text Box 8",
+          "static": true,
+          "text": "<strong>Exodus 12</strong>",
+          "z_index": 47,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 76,
+            "y": 7,
+            "width": 101,
+            "height": 25,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 4,
+            "name": "Exodus12"
+          }
+        }
+      ]
+    },
+    "19": {
+      "slide_number": 19,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Line 33",
+          "timing": "click",
+          "z_index": 21,
+          "shape_type": "auto_shape",
+          "layout": {
+            "x": 513,
+            "y": -17,
+            "width": 28,
+            "height": 136,
+            "rotation": 0
+          },
+          "line": {
+            "width": 16,
+            "color": "#000000"
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 527,
+              "y": -17
+            },
+            "to": {
+              "x": 527,
+              "y": 119
+            }
+          },
+          "arrow_ends": {
+            "tailEnd": "triangle"
+          },
+          "motion_path": {
+            "dx": -149,
+            "dy": 1,
+            "duration": 1000
+          }
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Text Box 11",
+          "timing": "after",
+          "text": "<strong>12 Noon</strong><br><strong>On Cross</strong>",
+          "z_index": 31,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 383,
+            "y": 131,
+            "width": 112,
+            "height": 56,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 20.0,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 3,
+          "shape_name": "Rectangle 24",
+          "timing": "click",
+          "text": "<strong>3pm </strong><br><strong>Death</strong>",
+          "z_index": 18,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 389,
+            "y": 214,
+            "width": 97,
+            "height": 73,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 4,
+          "shape_name": "Rectangle 25",
+          "timing": "click",
+          "text": "<strong>6</strong><sup>pm</sup><br><strong>Off cross</strong><br><strong>buried</strong>",
+          "z_index": 35,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 389,
+            "y": 289,
+            "width": 107,
+            "height": 125,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 5,
+          "shape_name": "Rectangle 12",
+          "timing": "click",
+          "z_index": 7,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 389,
+            "y": 324,
+            "width": 99,
+            "height": 92,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 6,
+          "shape_name": "Right Arrow 41",
+          "timing": "with",
+          "z_index": 37,
+          "shape_type": "arrow",
+          "layout": {
+            "x": 338,
+            "y": 381,
+            "width": 60,
+            "height": 40,
+            "rotation": 0
+          },
+          "fill": "#33CCFF",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "sequence": 7,
+          "shape_name": "Text Box 23",
+          "timing": "click",
+          "text": "<strong>1</strong><br><sup>night</sup>",
+          "z_index": 10,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 389,
+            "y": 412,
+            "width": 99,
+            "height": 87,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#FFFFFF",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 8,
+          "shape_name": "Rectangle 3",
+          "timing": "with",
+          "z_index": 1,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 389,
+            "y": 416,
+            "width": 99,
+            "height": 97,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 9,
+          "shape_name": "Rectangle 29",
+          "timing": "after",
+          "z_index": 22,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 489,
+            "y": 75,
+            "width": 98,
+            "height": 56,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 10,
+          "shape_name": "Text Box 13",
+          "timing": "after",
+          "text": "<strong>6</strong><sup>am</sup>",
+          "z_index": 23,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 508,
+            "y": 96,
+            "width": 56,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#F4F4F4"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 11,
+          "shape_name": "Rectangle 6",
+          "timing": "click",
+          "z_index": 3,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 488,
+            "y": 131,
+            "width": 99,
+            "height": 193,
+            "rotation": 0
+          },
+          "fill": "#33CCFF"
+        },
+        {
+          "sequence": 12,
+          "shape_name": "Text Box 27",
+          "timing": "after",
+          "text": "<strong>1</strong><br><sup>Day</sup>",
+          "z_index": 14,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 489,
+            "y": 218,
+            "width": 98,
+            "height": 73,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#000000",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 13,
+          "shape_name": "Text Box 18",
+          "timing": "after",
+          "text": "<strong>6</strong><sup>pm</sup>",
+          "z_index": 9,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 508,
+            "y": 288,
+            "width": 56,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 14,
+          "shape_name": "Rectangle 7",
+          "timing": "click",
+          "z_index": 4,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 488,
+            "y": 324,
+            "width": 99,
+            "height": 189,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 15,
+          "shape_name": "Text Box 25",
+          "timing": "with",
+          "text": "<strong>2</strong><br><sup>nights</sup>",
+          "z_index": 12,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 487,
+            "y": 412,
+            "width": 101,
+            "height": 87,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#FFFFFF",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 16,
+          "shape_name": "Rectangle 27",
+          "timing": "after",
+          "z_index": 20,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 588,
+            "y": 74,
+            "width": 99,
+            "height": 56,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 17,
+          "shape_name": "Text Box 15",
+          "timing": "after",
+          "text": "<strong>6</strong><sup>am</sup>",
+          "z_index": 24,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 607,
+            "y": 97,
+            "width": 56,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#F4F4F4"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 18,
+          "shape_name": "Rectangle 8",
+          "timing": "click",
+          "z_index": 5,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 588,
+            "y": 130,
+            "width": 99,
+            "height": 193,
+            "rotation": 0
+          },
+          "fill": "#33CCFF"
+        },
+        {
+          "sequence": 19,
+          "shape_name": "Text Box 26",
+          "timing": "after",
+          "text": "<strong>2</strong><br><sup>Days</sup>",
+          "z_index": 13,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 589,
+            "y": 218,
+            "width": 97,
+            "height": 73,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#000000",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 20,
+          "shape_name": "Text Box 17",
+          "timing": "after",
+          "text": "<strong>6</strong><sup>pm</sup>",
+          "z_index": 8,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 607,
+            "y": 288,
+            "width": 56,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 21,
+          "shape_name": "Rectangle 9",
+          "timing": "click",
+          "z_index": 6,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 587,
+            "y": 324,
+            "width": 99,
+            "height": 190,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 22,
+          "shape_name": "Text Box 31",
+          "timing": "with",
+          "text": "<strong>3</strong><br><sup>nights</sup>",
+          "z_index": 16,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 588,
+            "y": 412,
+            "width": 98,
+            "height": 87,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#FFFFFF",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 23,
+          "shape_name": "Rectangle 26",
+          "timing": "after",
+          "z_index": 19,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 687,
+            "y": 74,
+            "width": 98,
+            "height": 56,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 24,
+          "shape_name": "Text Box 16",
+          "timing": "after",
+          "text": "<strong>6</strong><sup>am</sup>",
+          "z_index": 25,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 696,
+            "y": 97,
+            "width": 77,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#F4F4F4"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 25,
+          "shape_name": "Rectangle 5",
+          "timing": "with",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 687,
+            "y": 130,
+            "width": 97,
+            "height": 194,
+            "rotation": 0
+          },
+          "fill": "#33CCFF",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "sequence": 26,
+          "shape_name": "Text Box 32",
+          "timing": "after",
+          "text": "<strong>3</strong><br><sup>Days</sup>",
+          "z_index": 17,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 686,
+            "y": 218,
+            "width": 98,
+            "height": 73,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#000000",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 27,
+          "shape_name": "Text Box 30",
+          "timing": "after",
+          "text": "<strong>6</strong><sup>pm</sup>",
+          "z_index": 15,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 705,
+            "y": 288,
+            "width": 56,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 28,
+          "shape_name": "\"No\" Symbol 38",
+          "timing": "click",
+          "z_index": 29,
+          "shape_type": "no_symbol (19)",
+          "layout": {
+            "x": 689,
+            "y": 132,
+            "width": 93,
+            "height": 93,
+            "rotation": 0
+          },
+          "fill": "#000000",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "sequence": 29,
+          "shape_name": "Text Box 30",
+          "timing": "with",
+          "text": "<strong>Explanation: <em> Still in the </em></strong><br><strong><em>\t\ttomb @ 6pm</em></strong>",
+          "z_index": 27,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 592,
+            "y": 345,
+            "width": 264,
+            "height": 56,
+            "rotation": 0
+          },
+          "fill": "#A21617",
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "font_size": 20.0,
+            "bold": true,
+            "wrap": true
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Text Box 39",
+          "static": true,
+          "text": "<strong>Empty</strong><br><strong>Tomb</strong>",
+          "z_index": 11,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 693,
+            "y": 166,
+            "width": 84,
+            "height": 60,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 21.7,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "shape_name": "Rectangle 59",
+          "static": true,
+          "z_index": 26,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 60,
+            "y": 8,
+            "width": 171,
+            "height": 135,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "shape_name": "Text Box 39",
+          "static": true,
+          "text": "<strong>Dawn</strong>",
+          "z_index": 28,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 694,
+            "y": 132,
+            "width": 83,
+            "height": 36,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        },
+        {
+          "shape_name": "Title 1",
+          "static": true,
+          "text": "Church:",
+          "z_index": 30,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 203,
+            "y": 76,
+            "width": 179,
+            "height": 58,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "font_size": 45.0,
+            "bold": true
+          }
+        },
+        {
+          "shape_name": "TextBox 46",
+          "static": true,
+          "text": "Tradition",
+          "z_index": 32,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 823,
+            "y": 514,
+            "width": 77,
+            "height": 26,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 16.7,
+            "color": "#FFFFFF"
+          },
+          "hyperlink": {
+            "type": "slide",
+            "slide_number": 18
+          }
+        },
+        {
+          "shape_name": "Rectangle 47",
+          "static": true,
+          "z_index": 33,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 60,
+            "y": 192,
+            "width": 328,
+            "height": 227,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "shape_name": "Text Box 11",
+          "static": true,
+          "text": "<strong>Facts of the Passover:</strong>",
+          "z_index": 34,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 73,
+            "y": 189,
+            "width": 303,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true
+          }
+        },
+        {
+          "shape_name": "Rectangle 40",
+          "static": true,
+          "text": "<em>\"so will the Son of </em><br><em>Man be three days </em><br><em>and three nights in</em><br><em>the heart of the earth\"</em>",
+          "z_index": 36,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 81,
+            "y": 380,
+            "width": 272,
+            "height": 133,
+            "rotation": 0
+          },
+          "fill": "#33CCFF",
+          "font": {
+            "align": "center",
+            "font_size": 26.7,
+            "italic": true,
+            "color": "#F4F4F4",
+            "wrap": true
+          }
+        },
+        {
+          "shape_name": "Text Box 9",
+          "static": true,
+          "text": "<strong>1Corinthians 5:6-7</strong>",
+          "z_index": 38,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 76,
+            "y": 28,
+            "width": 165,
+            "height": 24,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 3,
+            "name": "1Corinthians5"
+          }
+        },
+        {
+          "shape_name": "Text Box 16",
+          "static": true,
+          "text": "<strong>Matthew 12      </strong>",
+          "z_index": 39,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 76,
+            "y": 48,
+            "width": 107,
+            "height": 28,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 9,
+            "name": "Matthew12"
+          }
+        },
+        {
+          "shape_name": "Text Box 14",
+          "static": true,
+          "text": "- Sign of Jonah 3 days - 3 nights",
+          "z_index": 40,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 68,
+            "y": 221,
+            "width": 306,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 20.0
+          }
+        },
+        {
+          "shape_name": "Text Box 15",
+          "static": true,
+          "text": "- Sunday - dawn - Christ is gone",
+          "z_index": 41,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 69,
+            "y": 247,
+            "width": 304,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 20.0
+          }
+        },
+        {
+          "shape_name": "Text Box 17",
+          "static": true,
+          "text": "- Noon nailed to cross - 3<sup>pm</sup> death - <br>    6<sup>pm</sup> off cross",
+          "z_index": 42,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 68,
+            "y": 274,
+            "width": 338,
+            "height": 56,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Text Box 18",
+          "static": true,
+          "text": "- High Sabbath",
+          "z_index": 43,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 69,
+            "y": 326,
+            "width": 159,
+            "height": 34,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 20.0
+          }
+        },
+        {
+          "shape_name": "Rectangle 55",
+          "static": true,
+          "text": "<strong>John 19:31</strong>",
+          "z_index": 44,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 76,
+            "y": 116,
+            "width": 100,
+            "height": 26,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 2,
+            "name": "John19"
+          }
+        },
+        {
+          "shape_name": "Text Box 16",
+          "static": true,
+          "text": "<strong>Matthew 28      </strong>",
+          "z_index": 45,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 76,
+            "y": 72,
+            "width": 107,
+            "height": 24,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 0,
+            "name": "Matthew28"
+          }
+        },
+        {
+          "shape_name": "Text Box 16",
+          "static": true,
+          "text": "<strong>Matthew 27     </strong>",
+          "z_index": 46,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 76,
+            "y": 92,
+            "width": 109,
+            "height": 28,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 1,
+            "name": "Matthew27"
+          }
+        },
+        {
+          "shape_name": "Text Box 8",
+          "static": true,
+          "text": "<strong>Exodus 12</strong>",
+          "z_index": 47,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 76,
+            "y": 7,
+            "width": 101,
+            "height": 25,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 4,
+            "name": "Exodus12"
+          }
+        }
+      ]
+    }
+  },
+  "slides": [
+    {
+      "slide_number": 1,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Text Box 8",
+          "text": "<strong>Exodus 12</strong>",
+          "timing": "click",
+          "z_index": 65,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 95,
+            "y": 7,
+            "width": 101,
+            "height": 25,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 4,
+            "name": "Exodus12"
+          }
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Text Box 9",
+          "text": "<strong>1Corinthians 5:6-7</strong>",
+          "timing": "click",
+          "z_index": 27,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 95,
+            "y": 28,
+            "width": 165,
+            "height": 24,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 3,
+            "name": "1Corinthians5"
+          }
+        },
+        {
+          "sequence": 3,
+          "shape_name": "Text Box 10",
+          "text": "<strong>Christ = True Passover</strong>",
+          "timing": "click",
+          "z_index": 28,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 276,
+            "y": 1,
+            "width": 409,
+            "height": 50,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "v_align": "middle",
+            "font_size": 35.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 4,
+          "shape_name": "Text Box 11",
+          "text": "<strong>Facts of the Passover:</strong>",
+          "timing": "click",
+          "z_index": 45,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 73,
+            "y": 189,
+            "width": 303,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 5,
+          "shape_name": "Rectangle 54",
+          "timing": "with",
+          "z_index": 44,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 60,
+            "y": 192,
+            "width": 330,
+            "height": 227,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "sequence": 6,
+          "shape_name": "Text Box 16",
+          "text": "<strong>Matthew 12      </strong>",
+          "timing": "click",
+          "z_index": 29,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 95,
+            "y": 48,
+            "width": 107,
+            "height": 28,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 9,
+            "name": "Matthew12"
+          }
+        },
+        {
+          "sequence": 7,
+          "shape_name": "Text Box 14",
+          "text": "- Sign of Jonah 3 days - 3 nights",
+          "timing": "click",
+          "z_index": 48,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 68,
+            "y": 221,
+            "width": 306,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 20.0
+          }
+        },
+        {
+          "sequence": 8,
+          "shape_name": "Text Box 16",
+          "text": "<strong>Matthew 28      </strong>",
+          "timing": "click",
+          "z_index": 55,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 95,
+            "y": 72,
+            "width": 107,
+            "height": 24,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 0,
+            "name": "Matthew28"
+          }
+        },
+        {
+          "sequence": 9,
+          "shape_name": "Text Box 15",
+          "text": "- Sunday - dawn - Christ is gone",
+          "timing": "click",
+          "z_index": 49,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 69,
+            "y": 247,
+            "width": 304,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 20.0
+          }
+        },
+        {
+          "sequence": 10,
+          "shape_name": "Text Box 39",
+          "text": "<strong>Dawn</strong>",
+          "timing": "after",
+          "z_index": 23,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 786,
+            "y": 132,
+            "width": 83,
+            "height": 36,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        },
+        {
+          "sequence": 11,
+          "shape_name": "Text Box 39",
+          "text": "<strong>Empty</strong><br><strong>Tomb</strong>",
+          "timing": "with",
+          "z_index": 24,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 785,
+            "y": 168,
+            "width": 84,
+            "height": 60,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 21.7,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 12,
+          "shape_name": "Text Box 16",
+          "text": "<strong>Matthew 27     </strong>",
+          "timing": "click",
+          "z_index": 56,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 95,
+            "y": 92,
+            "width": 109,
+            "height": 28,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 1,
+            "name": "Matthew27"
+          }
+        },
+        {
+          "sequence": 13,
+          "shape_name": "Text Box 17",
+          "text": "- Noon nailed to cross - 3<sup>pm</sup> death - <br>    6<sup>pm</sup> off cross",
+          "timing": "click",
+          "z_index": 50,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 68,
+            "y": 274,
+            "width": 338,
+            "height": 56,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 14,
+          "shape_name": "Rectangle 65",
+          "text": "<strong>John 19:31</strong>",
+          "timing": "click",
+          "z_index": 54,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 95,
+            "y": 116,
+            "width": 100,
+            "height": 26,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "font_size": 16.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 2,
+            "name": "John19"
+          }
+        },
+        {
+          "sequence": 15,
+          "shape_name": "Text Box 18",
+          "text": "- High Sabbath",
+          "timing": "click",
+          "z_index": 51,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 69,
+            "y": 326,
+            "width": 159,
+            "height": 34,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 20.0
+          }
+        },
+        {
+          "sequence": 16,
+          "shape_name": "TextBox 31",
+          "text": "<strong>What day was Christ</strong><br><strong>Crucified?</strong>",
+          "timing": "click",
+          "z_index": 59,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 679,
+            "y": 8,
+            "width": 177,
+            "height": 46,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 16.7,
+            "bold": true,
+            "wrap": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 7,
+            "name": "DayOfWeekDoctrines"
+          }
+        },
+        {
+          "sequence": 17,
+          "shape_name": "Text Box 21",
+          "text": "Follow the Pattern",
+          "timing": "click",
+          "z_index": 11,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 671,
+            "y": 54,
+            "width": 207,
+            "height": 22,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "font_size": 23.3
+          }
+        },
+        {
+          "sequence": 18,
+          "shape_name": "Text Box 23",
+          "text": "<strong>What day is Lamb Taken?</strong>",
+          "timing": "click",
+          "z_index": 43,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 66,
+            "y": 137,
+            "width": 172,
+            "height": 60,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "align": "center",
+            "font_size": 21.7,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        },
+        {
+          "sequence": 19,
+          "shape_name": "Text Box 12",
+          "text": "- Lamb Taken on 10<sup>th</sup> Day",
+          "timing": "click",
+          "z_index": 46,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 68,
+            "y": 358,
+            "width": 247,
+            "height": 32,
+            "rotation": 0
+          },
+          "is_scripture": true,
+          "motion_path": {
+            "dx": 0,
+            "dy": -39,
+            "duration": 250
+          }
+        },
+        {
+          "sequence": 20,
+          "shape_name": "TextBox 4",
+          "text": "<strong>1</strong>",
+          "timing": "click",
+          "z_index": 2,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 811,
+            "y": 126,
+            "width": 20,
+            "height": 67,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "font_size": 50.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 21,
+          "shape_name": "TextBox 5",
+          "text": "<strong>2</strong>",
+          "timing": "after",
+          "z_index": 3,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 258,
+            "y": 126,
+            "width": 20,
+            "height": 67,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "font_size": 50.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 22,
+          "shape_name": "TextBox 6",
+          "text": "<strong>3</strong>",
+          "timing": "after",
+          "z_index": 4,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 336,
+            "y": 126,
+            "width": 20,
+            "height": 67,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "font_size": 50.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 23,
+          "shape_name": "TextBox 7",
+          "text": "<strong>4</strong>",
+          "timing": "after",
+          "z_index": 5,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 414,
+            "y": 126,
+            "width": 20,
+            "height": 67,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "font_size": 50.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 24,
+          "shape_name": "TextBox 8",
+          "text": "<strong>5</strong>",
+          "timing": "after",
+          "z_index": 6,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 511,
+            "y": 126,
+            "width": 20,
+            "height": 67,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "font_size": 50.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 25,
+          "shape_name": "TextBox 9",
+          "text": "<strong>6</strong>",
+          "timing": "after",
+          "z_index": 7,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 623,
+            "y": 126,
+            "width": 20,
+            "height": 67,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "font_size": 50.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 26,
+          "shape_name": "TextBox 10",
+          "text": "<strong>7</strong>",
+          "timing": "after",
+          "z_index": 8,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 714,
+            "y": 126,
+            "width": 20,
+            "height": 67,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "font_size": 50.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 27,
+          "shape_name": "TextBox 11",
+          "text": "<strong>8</strong>",
+          "timing": "after",
+          "z_index": 9,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 811,
+            "y": 126,
+            "width": 20,
+            "height": 67,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "font_size": 50.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 28,
+          "shape_name": "TextBox 12",
+          "text": "<strong>9</strong>",
+          "timing": "after",
+          "z_index": 10,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 258,
+            "y": 126,
+            "width": 20,
+            "height": 67,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "font_size": 50.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 29,
+          "shape_name": "TextBox 38",
+          "text": "<strong>10</strong><sup>th</sup>",
+          "timing": "after",
+          "z_index": 30,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 317,
+            "y": 137,
+            "width": 75,
+            "height": 48,
+            "rotation": 0
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 30,
+          "shape_name": "TextBox 14",
+          "text": "<strong>Lamb Taken</strong>",
+          "timing": "with",
+          "z_index": 69,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 306,
+            "y": 168,
+            "width": 90,
+            "height": 22,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 13.3,
+            "bold": true,
+            "color": "#0000FF"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 10,
+            "name": "Matthew26OurPassoverLamb"
+          }
+        },
+        {
+          "sequence": 31,
+          "shape_name": "TextBox 70",
+          "text": "Prepare the Passover (1<sup>st</sup> Day of Feast of Unleaven Bread)<br>Jesus retires to Garden Gethsemane<br>Prays to \"let this cup pass\"<br>Judas betrays w/ kiss<br>Peter cuts off ear<br>Jesus taken before high priest @ Sanhedrin<br>Pilates wife has dream<br>Peter denies Christ 3 times<br>Jesus taken to Pilate in early morning<br>Pilate offers Jesus or Barabas<br>",
+          "timing": "click",
+          "z_index": 66,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 390,
+            "y": 133,
+            "width": 367,
+            "height": 233,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 32,
+          "shape_name": "TextBox 68",
+          "text": "<strong>Why is Pilate setting</strong><br><strong>a prisoner free?</strong>",
+          "timing": "click",
+          "z_index": 67,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 390,
+            "y": 326,
+            "width": 307,
+            "height": 79,
+            "rotation": 0
+          },
+          "fill": "#66CC33",
+          "font": {
+            "align": "center",
+            "font_size": 30.0,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 33,
+          "shape_name": "Rectangle 71",
+          "text": "<strong>debts canceled,  </strong><br><strong>prisoners freed</strong>",
+          "timing": "click",
+          "z_index": 61,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 219,
+            "y": 309,
+            "width": 185,
+            "height": 55,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "align": "center",
+            "font_size": 20.0,
+            "bold": true,
+            "color": "#33CCFF",
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 34,
+          "shape_name": "Left Arrow 73",
+          "timing": "with",
+          "z_index": 60,
+          "shape_type": "arrow",
+          "layout": {
+            "x": 45,
+            "y": 347,
+            "width": 226,
+            "height": 21,
+            "rotation": 0
+          },
+          "fill": "#3D3D3D",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "sequence": 35,
+          "shape_name": "Text Box 79",
+          "text": "<strong>High Sabbath,</strong><br><strong>Year of Jubilee.</strong>",
+          "timing": "click",
+          "z_index": 68,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 60,
+            "y": 471,
+            "width": 213,
+            "height": 70,
+            "rotation": 0
+          },
+          "line": {
+            "width": 3
+          },
+          "font": {
+            "v_align": "middle",
+            "font_size": 23.3,
+            "bold": true,
+            "wrap": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 8,
+            "name": "HighSabbath"
+          }
+        },
+        {
+          "sequence": 36,
+          "shape_name": "Line 33",
+          "timing": "click",
+          "z_index": 22,
+          "shape_type": "auto_shape",
+          "layout": {
+            "x": 580,
+            "y": 44,
+            "width": 38,
+            "height": 64,
+            "rotation": 0
+          },
+          "line": {
+            "width": 12,
+            "color": "#000000"
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 599,
+              "y": 44
+            },
+            "to": {
+              "x": 599,
+              "y": 108
+            }
+          },
+          "arrow_ends": {
+            "tailEnd": "triangle"
+          },
+          "motion_path": {
+            "dx": -240,
+            "dy": 0,
+            "duration": 1000
+          }
+        },
+        {
+          "sequence": 37,
+          "shape_name": "TextBox 63",
+          "text": "<strong>Rooster</strong><br><strong>Crows</strong>",
+          "timing": "after",
+          "z_index": 53,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 395,
+            "y": 138,
+            "width": 88,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 13.3,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 38,
+          "shape_name": "Text Box 11",
+          "text": "<strong>12 Noon</strong><br><strong>On Cross</strong>",
+          "timing": "click",
+          "z_index": 19,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 384,
+            "y": 180,
+            "width": 112,
+            "height": 56,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 20.0,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 39,
+          "shape_name": "Rectangle 30",
+          "text": "<strong>3</strong><sup>pm</sup><br><strong>Death</strong>",
+          "timing": "with",
+          "z_index": 64,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 393,
+            "y": 242,
+            "width": 97,
+            "height": 73,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 40,
+          "shape_name": "Rectangle 69",
+          "text": "<strong>6</strong><sup>pm</sup><br><strong>------------</strong><br><strong>off cross</strong>",
+          "timing": "with",
+          "z_index": 57,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 386,
+            "y": 304,
+            "width": 107,
+            "height": 81,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "align": "center"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 41,
+          "shape_name": "Text Box 30",
+          "text": "<strong>Midnight burial</strong><br><strong>\tBegin Counting Nights</strong>",
+          "timing": "click",
+          "z_index": 62,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 108,
+            "y": 406,
+            "width": 318,
+            "height": 74,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "font_size": 33.3,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 42,
+          "shape_name": "Rectangle 24",
+          "timing": "after",
+          "z_index": 18,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 388,
+            "y": 405,
+            "width": 101,
+            "height": 95,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 43,
+          "shape_name": "Text Box 23",
+          "text": "<strong>½</strong><br><strong>Night</strong>",
+          "timing": "after",
+          "z_index": 63,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 391,
+            "y": 399,
+            "width": 96,
+            "height": 103,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 50.0,
+            "bold": true,
+            "color": "#F4F4F4",
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 44,
+          "shape_name": "Rectangle 46",
+          "timing": "after",
+          "z_index": 37,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 490,
+            "y": 132,
+            "width": 99,
+            "height": 46,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 45,
+          "shape_name": "Text Box 13",
+          "text": "<strong>6</strong><sup>am</sup>",
+          "timing": "with",
+          "z_index": 42,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 500,
+            "y": 141,
+            "width": 56,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "color": "#F4F4F4"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 46,
+          "shape_name": "Rectangle 16",
+          "timing": "click",
+          "z_index": 13,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 490,
+            "y": 176,
+            "width": 99,
+            "height": 179,
+            "rotation": 0
+          },
+          "fill": "#33CCFF"
+        },
+        {
+          "sequence": 47,
+          "shape_name": "Text Box 27",
+          "text": "<strong>1</strong>",
+          "timing": "after",
+          "z_index": 36,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 489,
+            "y": 209,
+            "width": 100,
+            "height": 96,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 50.0,
+            "bold": true,
+            "color": "#000000"
+          }
+        },
+        {
+          "sequence": 48,
+          "shape_name": "Text Box 18",
+          "text": "<strong>6</strong><sup>pm</sup>",
+          "timing": "after",
+          "z_index": 20,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 509,
+            "y": 307,
+            "width": 56,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 49,
+          "shape_name": "Rectangle 20",
+          "timing": "click",
+          "z_index": 16,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 488,
+            "y": 353,
+            "width": 101,
+            "height": 147,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 50,
+          "shape_name": "Text Box 25",
+          "text": "<strong>1</strong>",
+          "timing": "after",
+          "z_index": 31,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 492,
+            "y": 402,
+            "width": 85,
+            "height": 57,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 50.0,
+            "bold": true,
+            "color": "#F4F4F4"
+          }
+        },
+        {
+          "sequence": 51,
+          "shape_name": "Rectangle 44",
+          "timing": "after",
+          "z_index": 35,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 589,
+            "y": 132,
+            "width": 100,
+            "height": 114,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 52,
+          "shape_name": "Text Box 15",
+          "text": "<strong>6</strong><sup>am</sup>",
+          "timing": "after",
+          "z_index": 40,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 600,
+            "y": 142,
+            "width": 56,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#F4F4F4"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 53,
+          "shape_name": "Rectangle 17",
+          "timing": "click",
+          "z_index": 14,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 589,
+            "y": 176,
+            "width": 99,
+            "height": 178,
+            "rotation": 0
+          },
+          "fill": "#33CCFF"
+        },
+        {
+          "sequence": 54,
+          "shape_name": "Text Box 26",
+          "text": "<strong>2</strong>",
+          "timing": "after",
+          "z_index": 38,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 590,
+            "y": 209,
+            "width": 98,
+            "height": 93,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 50.0,
+            "bold": true,
+            "color": "#000000"
+          }
+        },
+        {
+          "sequence": 55,
+          "shape_name": "Text Box 17",
+          "text": "<strong>6</strong><sup>pm</sup>",
+          "timing": "after",
+          "z_index": 25,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 616,
+            "y": 307,
+            "width": 56,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 56,
+          "shape_name": "Rectangle 21",
+          "timing": "click",
+          "z_index": 17,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 584,
+            "y": 353,
+            "width": 104,
+            "height": 147,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 57,
+          "shape_name": "Text Box 31",
+          "text": "<strong>1 </strong>",
+          "timing": "after",
+          "z_index": 32,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 595,
+            "y": 402,
+            "width": 96,
+            "height": 57,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 50.0,
+            "bold": true,
+            "color": "#F4F4F4"
+          }
+        },
+        {
+          "sequence": 58,
+          "shape_name": "Rectangle 43",
+          "timing": "after",
+          "z_index": 34,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 687,
+            "y": 132,
+            "width": 99,
+            "height": 114,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 59,
+          "shape_name": "Text Box 16",
+          "text": "<strong>6</strong><sup>am</sup>",
+          "timing": "after",
+          "z_index": 41,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 702,
+            "y": 142,
+            "width": 77,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "color": "#F4F4F4"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 60,
+          "shape_name": "Rectangle 15",
+          "timing": "click",
+          "z_index": 12,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 689,
+            "y": 176,
+            "width": 97,
+            "height": 178,
+            "rotation": 0
+          },
+          "fill": "#33CCFF"
+        },
+        {
+          "sequence": 61,
+          "shape_name": "Text Box 32",
+          "text": "<strong>3</strong><br><sup>Days</sup>",
+          "timing": "after",
+          "z_index": 39,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 695,
+            "y": 209,
+            "width": 94,
+            "height": 96,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "color": "#000000",
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 62,
+          "shape_name": "Text Box 30",
+          "text": "<strong>6</strong><sup>pm</sup>",
+          "timing": "after",
+          "z_index": 21,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 709,
+            "y": 307,
+            "width": 56,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center"
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 63,
+          "shape_name": "Rectangle 18",
+          "timing": "click",
+          "z_index": 15,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 684,
+            "y": 353,
+            "width": 103,
+            "height": 147,
+            "rotation": 0
+          },
+          "fill": "#000000"
+        },
+        {
+          "sequence": 64,
+          "shape_name": "Text Box 23",
+          "text": "<strong>½ =</strong>",
+          "timing": "after",
+          "z_index": 33,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 690,
+            "y": 405,
+            "width": 96,
+            "height": 50,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 50.0,
+            "bold": true,
+            "color": "#F4F4F4"
+          }
+        },
+        {
+          "sequence": 65,
+          "shape_name": "Rectangle 72",
+          "text": "<strong> 3 Nights</strong>",
+          "timing": "with",
+          "z_index": 58,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 605,
+            "y": 445,
+            "width": 183,
+            "height": 55,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 40.0,
+            "bold": true,
+            "color": "#F4F4F4"
+          }
+        },
+        {
+          "sequence": 66,
+          "shape_name": "Text Box 13",
+          "text": "- Left Egypt after midnight",
+          "timing": "click",
+          "z_index": 47,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 68,
+            "y": 387,
+            "width": 247,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 20.0
+          }
+        },
+        {
+          "sequence": 67,
+          "shape_name": "Straight Arrow Connector 22",
+          "timing": "after",
+          "z_index": 70,
+          "shape_type": "connector",
+          "layout": {
+            "x": 315,
+            "y": 405,
+            "width": 491,
+            "height": 1,
+            "rotation": 0
+          },
+          "line": {
+            "width": 16,
+            "color": "#0000FF"
+          },
+          "path": {
+            "start": {
+              "x": 504,
+              "y": 648
+            },
+            "end": {
+              "x": 1289,
+              "y": 649
+            }
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 560,
+              "y": 406
+            },
+            "to": {
+              "x": 560,
+              "y": 405
+            }
+          },
+          "arrow_ends": {
+            "tailEnd": "triangle"
+          }
+        },
+        {
+          "sequence": 68,
+          "shape_name": "TextBox 19",
+          "text": "<strong>\"Out of</strong><br><strong>Egypt I</strong><br><strong>called</strong><br><strong>my son.\"</strong><br><strong>Hosea 11:1</strong>",
+          "timing": "after",
+          "z_index": 71,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 793,
+            "y": 305,
+            "width": 81,
+            "height": 104,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 16.7,
+            "bold": true,
+            "color": "#0000FF",
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 69,
+          "shape_name": "Text Box 53",
+          "text": "<strong>Does this teaching follow the facts of the Passover?</strong>",
+          "timing": "click",
+          "z_index": 52,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 318,
+            "y": 507,
+            "width": 583,
+            "height": 34,
+            "rotation": 0
+          },
+          "fill": "#0000FF",
+          "line": {
+            "width": 4
+          },
+          "font": {
+            "align": "center",
+            "font_size": 21.7,
+            "bold": true,
+            "color": "#F4F4F4",
+            "wrap": true
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Title 1",
+          "static": true,
+          "text": "Passover",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 102,
+            "y": 5,
+            "width": 756,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true
+          }
+        },
+        {
+          "shape_name": "Rectangle 74",
+          "static": true,
+          "z_index": 26,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 213,
+            "y": 349,
+            "width": 174,
+            "height": 170,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "line": {
+            "width": 1
+          }
+        }
+      ]
+    },
+    {
+      "slide_number": 2,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Text Box 4",
+          "text": "<strong> HAM</strong>",
+          "timing": "click",
+          "z_index": 0,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 214,
+            "y": 13,
+            "width": 122,
+            "height": 42,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 30.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Text Box 14",
+          "text": "<strong> CUSH marries SEMIRAMIS</strong>",
+          "timing": "click",
+          "z_index": 7,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 324,
+            "y": 15,
+            "width": 437,
+            "height": 42,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 30.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 3,
+          "shape_name": "Text Box 13",
+          "text": "<strong> NIMROD </strong><br><strong>(marries his mother)</strong>",
+          "timing": "click",
+          "z_index": 6,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 416,
+            "y": 62,
+            "width": 305,
+            "height": 79,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 30.0,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 4,
+          "shape_name": "Curved Right Arrow 14",
+          "timing": "with",
+          "z_index": 8,
+          "shape_type": "arrow",
+          "layout": {
+            "x": 748,
+            "y": 37,
+            "width": 76,
+            "height": 87,
+            "rotation": 188.31091666666666
+          },
+          "fill": "#000000",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "sequence": 5,
+          "shape_name": "Picture 8",
+          "shape_type": "picture",
+          "image": "image1.png",
+          "timing": "click",
+          "description": "Baal_2",
+          "z_index": 2,
+          "layout": {
+            "x": 183,
+            "y": 206,
+            "width": 232,
+            "height": 300,
+            "rotation": 0.0
+          },
+          "line": {
+            "width": 4
+          }
+        },
+        {
+          "sequence": 6,
+          "shape_name": "Text Box 6",
+          "text": "<strong>NIMROD: Dies and ascends to the </strong><br><strong>                  Sun and becomes BAAL</strong>",
+          "timing": "with",
+          "z_index": 1,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 91,
+            "y": 148,
+            "width": 347,
+            "height": 55,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4
+          },
+          "font": {
+            "align": "center",
+            "font_size": 20.0,
+            "bold": true,
+            "color": "#000000",
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 7,
+          "shape_name": "Picture 9",
+          "shape_type": "picture",
+          "image": "image2.jpeg",
+          "timing": "click",
+          "description": "Semiramis_Queen of Heaven",
+          "z_index": 4,
+          "layout": {
+            "x": 566,
+            "y": 203,
+            "width": 202,
+            "height": 301,
+            "rotation": 0.0
+          },
+          "line": {
+            "width": 4
+          }
+        },
+        {
+          "sequence": 8,
+          "shape_name": "Text Box 7",
+          "text": "<strong>SEMIRAMIS: Queen of Heaven</strong><br><strong>                           or Mother of God</strong>",
+          "timing": "with",
+          "z_index": 3,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 475,
+            "y": 145,
+            "width": 327,
+            "height": 55,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4
+          },
+          "font": {
+            "align": "center",
+            "font_size": 20.0,
+            "bold": true,
+            "color": "#000000",
+            "wrap": true
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Text Box 12",
+          "static": true,
+          "text": "<strong>NOAH</strong>",
+          "z_index": 5,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 113,
+            "y": 11,
+            "width": 101,
+            "height": 42,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 30.0,
+            "bold": true
+          }
+        }
+      ]
+    },
+    {
+      "slide_number": 3,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Text Box 7",
+          "text": "<strong>Egg from the Moon</strong>",
+          "timing": "click",
+          "z_index": 2,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 131,
+            "y": 469,
+            "width": 296,
+            "height": 43,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4
+          },
+          "font": {
+            "align": "center",
+            "font_size": 30.8,
+            "bold": true,
+            "color": "#000000"
+          },
+          "group_id": "2"
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Text Box 8",
+          "text": "<strong>ISHTAR the Moon Goddess</strong>",
+          "timing": "click",
+          "z_index": 4,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 494,
+            "y": 474,
+            "width": 360,
+            "height": 38,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4
+          },
+          "font": {
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true,
+            "color": "#000000"
+          },
+          "group_id": "3"
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Text Box 4",
+          "static": true,
+          "text": "<strong>Semiramis:</strong><br>claims she fell from the moon in a giant egg and incarnated as ISHTAR,<br> which is rendered EASTER in English; ISHTAR is the Moon Goddess.",
+          "z_index": 0,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 100,
+            "y": 27,
+            "width": 709,
+            "height": 87,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4
+          },
+          "font": {
+            "font_size": 21.7,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "shape_name": "Picture 5",
+          "shape_type": "picture",
+          "image": "image3.jpeg",
+          "static": true,
+          "description": "Egg from Moon",
+          "z_index": 1,
+          "layout": {
+            "x": 93,
+            "y": 149,
+            "width": 366,
+            "height": 295,
+            "rotation": 0.0
+          }
+        },
+        {
+          "shape_name": "Picture 6",
+          "shape_type": "picture",
+          "image": "image4.jpeg",
+          "static": true,
+          "description": "Ishtar_Queen of Heaven",
+          "z_index": 3,
+          "layout": {
+            "x": 467,
+            "y": 150,
+            "width": 406,
+            "height": 294,
+            "rotation": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "slide_number": 4,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Picture 5",
+          "shape_type": "picture",
+          "image": "image5.jpeg",
+          "timing": "click",
+          "description": "Tammuz",
+          "z_index": 1,
+          "layout": {
+            "x": 123,
+            "y": 117,
+            "width": 331,
+            "height": 390,
+            "rotation": 0.0
+          }
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Text Box 6",
+          "text": "<strong>TAMMUZ: </strong><br>fond of rabbits - pagan symbol of fertility.",
+          "timing": "click",
+          "z_index": 2,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 475,
+            "y": 99,
+            "width": 322,
+            "height": 48,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 16.7,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 3,
+          "shape_name": "Text Box 7",
+          "text": "<strong>TAMMUZ: </strong><br>killed by a wild pig.",
+          "timing": "click",
+          "z_index": 3,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 475,
+            "y": 150,
+            "width": 156,
+            "height": 48,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4
+          },
+          "font": {
+            "font_size": 16.7,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 4,
+          "shape_name": "Text Box 8",
+          "text": "<strong>ISHTAR: </strong><br>Declared a no meat fast to begin 40 days prior to the anniversary of TAMMUZ'S death.",
+          "timing": "click",
+          "z_index": 4,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 475,
+            "y": 202,
+            "width": 393,
+            "height": 69,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 16.7,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 5,
+          "shape_name": "Text Box 9",
+          "text": "<strong>ISHTAR: </strong><br>instructed worshippers to <br>make a sign of a \"T\" in front of the heart.",
+          "timing": "click",
+          "z_index": 5,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 475,
+            "y": 273,
+            "width": 326,
+            "height": 69,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 16.7,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 6,
+          "shape_name": "Text Box 10",
+          "text": "<strong> TAMMUZ'S </strong><br>Worshippers celebrated TAMMUZ'S <br>resurrection on the 1<sup>st</sup> Sunday after the <br>full moon of the spring equinox; venerated <br>rabbits; instructed to eat pig/ham.",
+          "timing": "click",
+          "z_index": 6,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 475,
+            "y": 345,
+            "width": 334,
+            "height": 109,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 7,
+          "shape_name": "Rounded Rectangle 15",
+          "timing": "with",
+          "z_index": 11,
+          "shape_type": "rounded_rectangle (5)",
+          "layout": {
+            "x": 736,
+            "y": 429,
+            "width": 35,
+            "height": 23,
+            "rotation": 0
+          },
+          "fill": "#969696",
+          "hyperlink": {
+            "type": "customshow",
+            "id": 5,
+            "name": "Ezekiel8"
+          }
+        },
+        {
+          "sequence": 8,
+          "shape_name": "Text Box 11",
+          "text": "<strong>ISHTAR </strong><br>Worshippers ate and offered  sacred cakes<br>to the Queen of Heaven.",
+          "timing": "click",
+          "z_index": 7,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 475,
+            "y": 457,
+            "width": 399,
+            "height": 69,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4
+          },
+          "font": {
+            "font_size": 16.7,
+            "bold": true,
+            "color": "#000000",
+            "wrap": true
+          },
+          "hyperlink": {
+            "type": "slide",
+            "slide_number": 17
+          }
+        },
+        {
+          "sequence": 9,
+          "shape_name": "Rounded Rectangle 14",
+          "timing": "with",
+          "z_index": 10,
+          "shape_type": "rounded_rectangle (5)",
+          "layout": {
+            "x": 670,
+            "y": 500,
+            "width": 35,
+            "height": 23,
+            "rotation": 0
+          },
+          "fill": "#969696",
+          "hyperlink": {
+            "type": "customshow",
+            "id": 6,
+            "name": "Jeremiah7"
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Text Box 4",
+          "static": true,
+          "text": "<strong>claims that the rays of BAAL the Sun God made her pregnant  and she gave miraculous birth to a son named TAMMUZ.</strong>",
+          "z_index": 0,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 100,
+            "y": 45,
+            "width": 760,
+            "height": 60,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4
+          },
+          "font": {
+            "font_size": 21.7,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "shape_name": "Line 13",
+          "static": true,
+          "z_index": 8,
+          "shape_type": "auto_shape",
+          "layout": {
+            "x": 130,
+            "y": 42,
+            "width": 700,
+            "height": 0,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 480,
+              "y": 42
+            },
+            "to": {
+              "x": 480,
+              "y": 42
+            }
+          }
+        },
+        {
+          "shape_name": "Title 13",
+          "static": true,
+          "text": "SEMIRAMIS...",
+          "z_index": 9,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 97,
+            "y": 10,
+            "width": 267,
+            "height": 39,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true,
+            "color": "#000000"
+          }
+        }
+      ]
+    },
+    {
+      "slide_number": 5,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Title 3",
+          "static": true,
+          "text": "End of Lesson",
+          "z_index": 0,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 102,
+            "y": 9,
+            "width": 756,
+            "height": 90,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 39.2,
+            "bold": true,
+            "color": "#000000"
+          }
+        },
+        {
+          "shape_name": "Picture 2",
+          "shape_type": "picture",
+          "image": "image6.jpeg",
+          "static": true,
+          "description": "Angel of Death Passover",
+          "z_index": 1,
+          "layout": {
+            "x": 173,
+            "y": 76,
+            "width": 621,
+            "height": 417,
+            "rotation": 0.0
+          }
+        }
+      ]
+    }
+  ]
+}

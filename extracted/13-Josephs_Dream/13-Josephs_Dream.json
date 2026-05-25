@@ -1,0 +1,2541 @@
+{
+  "file_path": "~/repos/hsu-pptx/13-Josephs_Dream.pptx",
+  "file_name": "13-Josephs_Dream.pptx",
+  "total_slides": 1,
+  "total_custom_shows": 12,
+  "total_linked_slides": 14,
+  "source_dimensions": {
+    "width": 1536,
+    "height": 864
+  },
+  "target_canvas": {
+    "width": 960,
+    "height": 540
+  },
+  "scale_factor": 0.625,
+  "images_folder": "13-Josephs_Dream",
+  "custom_shows": {
+    "0": {
+      "name": "Micah5.2-5",
+      "id": 0,
+      "slide_numbers": [
+        7
+      ]
+    },
+    "1": {
+      "name": "Matthew2.13-17",
+      "id": 1,
+      "slide_numbers": [
+        8
+      ]
+    },
+    "2": {
+      "name": "Psalm2.7-9",
+      "id": 2,
+      "slide_numbers": [
+        6
+      ]
+    },
+    "3": {
+      "name": "Genesis37.5-11",
+      "id": 3,
+      "slide_numbers": [
+        4
+      ]
+    },
+    "4": {
+      "name": "Revelation12.1-6",
+      "id": 4,
+      "slide_numbers": [
+        15
+      ]
+    },
+    "5": {
+      "name": "1Thessalonians2.3-6",
+      "id": 5,
+      "slide_numbers": [
+        11
+      ]
+    },
+    "6": {
+      "name": "2Timothy2.14-17",
+      "id": 6,
+      "slide_numbers": [
+        12
+      ]
+    },
+    "7": {
+      "name": "Hebrews3.8-10.15-17",
+      "id": 7,
+      "slide_numbers": [
+        13
+      ]
+    },
+    "8": {
+      "name": "1Corinthians10.1-12",
+      "id": 8,
+      "slide_numbers": [
+        9
+      ]
+    },
+    "9": {
+      "name": "Deuteronomy8.1-2",
+      "id": 9,
+      "slide_numbers": [
+        5
+      ]
+    },
+    "10": {
+      "name": "TestOfTheWilderness",
+      "id": 10,
+      "slide_numbers": [
+        3
+      ]
+    },
+    "11": {
+      "name": "Revelation12.6+13+17",
+      "id": 11,
+      "slide_numbers": [
+        14
+      ]
+    }
+  },
+  "linked_slides": {
+    "2": {
+      "slide_number": 2,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Title 6",
+          "static": true,
+          "text": "End of Lesson",
+          "z_index": 0,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 163,
+            "y": 120,
+            "width": 648,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true,
+            "color": "#000000"
+          }
+        }
+      ]
+    },
+    "3": {
+      "slide_number": 3,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Text Box 14",
+          "timing": "click",
+          "text": "<strong>Hebrews 3:8-10, 15-17</strong>",
+          "z_index": 9,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 167,
+            "y": 78,
+            "width": 293,
+            "height": 38,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 26.7,
+            "bold": true,
+            "color": "#000000"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 7,
+            "name": "Hebrews3.8-10.15-17"
+          }
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Text Box 15",
+          "timing": "click",
+          "text": "<strong>If one listens, God reveals the end of the story in advance;</strong>",
+          "z_index": 10,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 169,
+            "y": 113,
+            "width": 572,
+            "height": 30,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 3,
+          "shape_name": "Text Box 4",
+          "timing": "click",
+          "text": "Not all of physical Israel was physically saved (most died in the wilderness). <br>This implies that not all of spiritual Israel (the Church) will be spiritually saved, but only a remnant.",
+          "z_index": 0,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 169,
+            "y": 148,
+            "width": 701,
+            "height": 79,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "wrap": true,
+            "font_size": 20.0
+          }
+        },
+        {
+          "sequence": 4,
+          "shape_name": "Text Box 6",
+          "timing": "click",
+          "text": "<strong>1 Thessalonians 2:3-6</strong>",
+          "z_index": 1,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 230,
+            "y": 235,
+            "width": 224,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true,
+            "color": "#000000"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 5,
+            "name": "1Thessalonians2.3-6"
+          }
+        },
+        {
+          "sequence": 5,
+          "shape_name": "Text Box 10",
+          "timing": "click",
+          "text": "<strong>- \"approved by God \" and \"not trying to please men\";</strong>",
+          "z_index": 5,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 449,
+            "y": 239,
+            "width": 372,
+            "height": 23,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 14.0,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 6,
+          "shape_name": "Text Box 7",
+          "timing": "click",
+          "text": "<strong>2 Timothy 2:14-17</strong>",
+          "z_index": 2,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 230,
+            "y": 271,
+            "width": 185,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true,
+            "color": "#000000"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 6,
+            "name": "2Timothy2.14-17"
+          }
+        },
+        {
+          "sequence": 7,
+          "shape_name": "Text Box 11",
+          "timing": "click",
+          "text": "<strong>- \"present yourself to God as one approved\";</strong>",
+          "z_index": 6,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 449,
+            "y": 275,
+            "width": 336,
+            "height": 23,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 14.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 8,
+          "shape_name": "Text Box 8",
+          "timing": "click",
+          "text": "<strong>1 Corinthians 10:1-12</strong>",
+          "z_index": 3,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 230,
+            "y": 307,
+            "width": 208,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true,
+            "color": "#000000"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 8,
+            "name": "1Corinthians10.1-12"
+          }
+        },
+        {
+          "sequence": 9,
+          "shape_name": "Text Box 12",
+          "timing": "click",
+          "text": "<strong>- occurred as warnings for us;</strong>",
+          "z_index": 7,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 449,
+            "y": 311,
+            "width": 222,
+            "height": 23,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 14.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 10,
+          "shape_name": "Text Box 9",
+          "timing": "click",
+          "text": "<strong>Deuteronomy 8:1-2</strong>",
+          "z_index": 4,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 230,
+            "y": 343,
+            "width": 197,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true,
+            "color": "#000000"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 9,
+            "name": "Deuteronomy8.1-2"
+          }
+        },
+        {
+          "sequence": 11,
+          "shape_name": "Text Box 13",
+          "timing": "click",
+          "text": "<strong>- tested in the wilderness (desert);</strong>",
+          "z_index": 8,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 449,
+            "y": 347,
+            "width": 246,
+            "height": 23,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 14.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 12,
+          "shape_name": "Text Box 16",
+          "timing": "click",
+          "text": "Being a citizen of Israel and the Church  was and is a necessary but not sufficient condition for salvation; one must obey the King to determine who is approved!",
+          "z_index": 11,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 181,
+            "y": 405,
+            "width": 618,
+            "height": 79,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1,
+            "color": "#000000"
+          },
+          "font": {
+            "font_size": 20.0,
+            "wrap": true
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Title 17",
+          "static": true,
+          "text": "Test of the Wilderness",
+          "z_index": 12,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 190,
+            "y": 24,
+            "width": 588,
+            "height": 62,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true,
+            "color": "#000000"
+          }
+        }
+      ]
+    },
+    "4": {
+      "slide_number": 4,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Rectangle 47",
+          "timing": "click",
+          "text": "Joseph had a dream, and when he told it to his brothers, they hated him all the more. <sup>6</sup> He said to them, \"Listen to this dream I had: <sup>7</sup> We were binding sheaves of grain out in the field when suddenly my sheaf rose and stood upright, while your sheaves gathered around mine and bowed down to it.\" <br> <sup>8</sup> His brothers said to him, \"Do you intend to reign over us? Will you actually rule us?\" And they hated him all the more because of his dream and what he had said. <br> <sup>9</sup> Then he had another dream, and he told it to his brothers. \"Listen,\" he said, \"I had another dream, and this time the <strong>sun</strong> and <strong>moon</strong> and eleven <strong>stars</strong> were bowing down to me.\" <br> <sup>10</sup> When he told his father as well as his brothers, his father rebuked him and said, \"What is this dream you had? Will your mother and I and your brothers actually come and bow down to the ground before you?\" <sup>11</sup> His brothers were jealous of him, but his father kept the matter in mind.",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 126,
+            "y": 69,
+            "width": 724,
+            "height": 228,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Rectangle 49",
+          "timing": "with",
+          "text": "<strong>Dreams, vision and prophecies come packaged in symbolic language.</strong>",
+          "z_index": 3,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 193,
+            "y": 354,
+            "width": 572,
+            "height": 26,
+            "rotation": 0
+          },
+          "line": {
+            "width": 3,
+            "color": "#000000"
+          },
+          "font": {
+            "font_size": 16.7,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 47",
+          "static": true,
+          "text": "Joseph had a dream, and when he told it to his brothers, they hated him all the more. <sup>6</sup> He said to them, \"Listen to this dream I had: <sup>7</sup> We were binding sheaves of grain out in the field when suddenly my sheaf rose and stood upright, while your sheaves gathered around mine and bowed down to it.\" <br> <sup>8</sup> His brothers said to him, \"Do you intend to reign over us? Will you actually rule us?\" And they hated him all the more because of his dream and what he had said. <br> <sup>9</sup> Then he had another dream, and he told it to his brothers. \"Listen,\" he said, \"I had another dream, and this time the sun and moon and eleven stars were bowing down to me.\" <br> <sup>10</sup> When he told his father as well as his brothers, his father rebuked him and said, \"What is this dream you had? Will your mother and I and your brothers actually come and bow down to the ground before you?\" <sup>11</sup> His brothers were jealous of him, but his father kept the matter in mind.",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 126,
+            "y": 69,
+            "width": 724,
+            "height": 228,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "Genesis 37:5-11",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 126,
+            "y": 30,
+            "width": 294,
+            "height": 50,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "top",
+            "align": "left",
+            "bold": true
+          }
+        }
+      ]
+    },
+    "5": {
+      "slide_number": 5,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "Be careful to follow every command I am giving you today, so that you may live and increase and may enter and possess the land that the LORD promised on oath to your forefathers. <sup>2</sup> Remember how the LORD your God led you all the way in the desert these forty years, <strong>to humble you and to test you in order to know what was in your heart, whether or not you would keep his commands.</strong>",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 158,
+            "y": 82,
+            "width": 654,
+            "height": 151,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "Deuteronomy 8:1-2",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 127,
+            "y": 50,
+            "width": 313,
+            "height": 36,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 26.7,
+            "bold": true
+          }
+        }
+      ]
+    },
+    "6": {
+      "slide_number": 6,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Rectangle 1",
+          "timing": "click",
+          "text": "<strong>Revelation 12:5</strong><br>She gave birth to a son, a male child, who will rule all the nations with an <u>iron scepter</u>. <sub>(NIV)</sub>",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 181,
+            "y": 320,
+            "width": 660,
+            "height": 64,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Line 8",
+          "timing": "with",
+          "z_index": 3,
+          "shape_type": "auto_shape",
+          "layout": {
+            "x": 512,
+            "y": 247,
+            "width": 214,
+            "height": 99,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4,
+            "color": "#0000FF"
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 619,
+              "y": 247
+            },
+            "to": {
+              "x": 619,
+              "y": 346
+            }
+          },
+          "arrow_ends": {
+            "tailEnd": "triangle"
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "<sup>7</sup> I will proclaim the decree of the LORD : <br>       He said to me, <strong>\"You are my Son; </strong><br><strong>       today I have become your Father.</strong>  <br> <sup>8</sup> Ask of me, <br>       and I will make the nations your inheritance, <br>       the ends of the earth your possession. <br> <sup>9</sup> <strong>You will rule them with an iron scepter; </strong><br>       you will dash them to pieces like pottery.\"",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 174,
+            "y": 76,
+            "width": 630,
+            "height": 200,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "Psalm 2:7-9",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 163,
+            "y": 33,
+            "width": 187,
+            "height": 44,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 26.7,
+            "bold": true
+          }
+        }
+      ]
+    },
+    "7": {
+      "slide_number": 7,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "<sup>2</sup> \"But you, Bethlehem Ephrathah, <br>       though you are small among the clans of Judah, <br>       out of you will come for me <br>       one who will be ruler over Israel, <br>       whose origins are from of old, <br>       from ancient times.\" <br> <sup>3</sup> Therefore <strong>Israel</strong> will be abandoned <br>       until the time when <strong>she who is in labor gives birth </strong><br>       and the rest of his brothers return <br>       to join the Israelites. <br> <sup>4</sup> He will stand and shepherd his flock <br>       in the strength of the LORD, <br>       in the majesty of the name of the LORD his God. <br>       And they will live securely, for then his greatness <br>       will reach to the ends of the earth. <br> <sup>5</sup> And he will be their peace. <br>",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 168,
+            "y": 68,
+            "width": 633,
+            "height": 423,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "Micah 5:2-5",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 156,
+            "y": 26,
+            "width": 324,
+            "height": 54,
+            "rotation": 0
+          },
+          "font": {
+            "align": "left",
+            "font_size": 26.7,
+            "bold": true
+          }
+        }
+      ]
+    },
+    "8": {
+      "slide_number": 8,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Rectangle 5",
+          "timing": "click",
+          "text": "<strong>Revelation 12:4: </strong>The dragon stood in front of the woman who was about to give birth, so that he might <u>devour her child</u> the moment it was born. <sub>(NIV)</sub>",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 150,
+            "y": 376,
+            "width": 660,
+            "height": 55,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Line 11",
+          "timing": "with",
+          "z_index": 3,
+          "shape_type": "auto_shape",
+          "layout": {
+            "x": 212,
+            "y": 165,
+            "width": 112,
+            "height": 248,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4,
+            "color": "#0000FF"
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 268,
+              "y": 165
+            },
+            "to": {
+              "x": 268,
+              "y": 413
+            }
+          },
+          "arrow_ends": {
+            "tailEnd": "triangle"
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "When they had gone, an angel of the Lord appeared to Joseph in a dream. \"Get up,\" he said, \"take the child and his mother and escape to Egypt. Stay there until I tell you, for Herod is going to search for the child to kill him.\" <sup>14</sup>So he got up, took the child and his mother during the night and left for Egypt, <sup>15</sup>where he stayed until the death of Herod. And so was fulfilled what the Lord had said through the prophet: <br>\"<strong>Out of Egypt I called my son.</strong>\"<sup> </sup><br><sup>16</sup>When Herod realized that he had been outwitted by the Magi, he was furious, and he gave orders to kill all the boys in Bethlehem and its vicinity who were two years old and under, in accordance with the time he had learned from the Magi.",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 150,
+            "y": 66,
+            "width": 648,
+            "height": 273,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "Matthew 2:13-16",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 150,
+            "y": 29,
+            "width": 270,
+            "height": 44,
+            "rotation": 0
+          },
+          "font": {
+            "align": "left",
+            "font_size": 26.7,
+            "bold": true
+          }
+        }
+      ]
+    },
+    "9": {
+      "slide_number": 9,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "For I do not want you to be ignorant of the fact, brothers, that our forefathers were all under the cloud and that they all passed through the sea. <sup>2</sup>They were all baptized into Moses in the cloud and in the sea. <sup>3</sup>They all ate the same spiritual food <sup>4</sup>and drank the same spiritual drink; for they drank from the spiritual rock that accompanied them, and that rock was Christ. <sup>5</sup>Nevertheless, God was not pleased with most of them; their bodies were scattered over the desert.  <br><sup>6</sup><strong>Now these things occurred as examples to keep us from setting our hearts on evil things as they did. </strong><sup>7</sup><br>Do not be idolaters, as some of them were; as it is written: \"The people sat down to eat and drink and got up to indulge in pagan revelry.\" <sup>8</sup>We should not commit sexual immorality, as some of them did--and in one day twenty-three thousand of them died. <sup>9</sup>We should not test the Lord, as some of them did--and were killed by snakes. <sup>10</sup>And do not grumble, as some of them did--and were killed by the destroying angel. <br><br><sup>11</sup><strong>These things happened to them as examples and were written down as warnings for us</strong>, on whom the fulfillment of the ages has come. <sup>12</sup>So, if you think you are standing firm, be careful that you don't fall!",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 129,
+            "y": 68,
+            "width": 677,
+            "height": 349,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "1 Corinthians 10:1-12",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 129,
+            "y": 30,
+            "width": 300,
+            "height": 34,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "top",
+            "align": "left",
+            "font_size": 26.7,
+            "bold": true
+          }
+        }
+      ]
+    },
+    "10": {
+      "slide_number": 10,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "Wives, submit to your husbands as to the Lord. <sup>23</sup>For the husband is the head of the wife as Christ is the head of the church, his body, of which he is the Savior.",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 156,
+            "y": 90,
+            "width": 612,
+            "height": 79,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "Ephesians 5:22-23",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 151,
+            "y": 43,
+            "width": 306,
+            "height": 47,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true
+          }
+        }
+      ]
+    },
+    "11": {
+      "slide_number": 11,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "For the appeal we make does not spring from error or impure motives, nor are we trying to trick you. <sup>4</sup>On the contrary, we speak as <strong>men approved by God</strong> to be entrusted with the gospel. <strong>We are not trying to please men but God</strong>, who tests our hearts. <sup>5</sup>You know we never used flattery, nor did we put on a mask to cover up greed--God is our witness. <sup>6</sup>We were not looking for praise from men, not from you or anyone else.    As apostles of Christ we could have been a burden to you,",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 150,
+            "y": 84,
+            "width": 695,
+            "height": 176,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "1 Thessalonians 2:3-6",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 150,
+            "y": 45,
+            "width": 648,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "align": "left",
+            "font_size": 26.7,
+            "bold": true
+          }
+        }
+      ]
+    },
+    "12": {
+      "slide_number": 12,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "Keep reminding them of these things. Warn them before God against quarreling about words; it is of no value, and only ruins those who listen. <sup>15</sup><strong>Do your best to present yourself to God as one approved</strong>, a workman who does not need to be ashamed and who correctly handles the word of truth. <sup>16</sup>Avoid godless chatter, because those who indulge in it will become more and more ungodly. <sup>17</sup>Their teaching will spread like gangrene. Among them are Hymenaeus and Philetus,",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 156,
+            "y": 92,
+            "width": 666,
+            "height": 176,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "2 Timothy 2:14-17",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 156,
+            "y": 62,
+            "width": 306,
+            "height": 35,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "top",
+            "align": "left",
+            "font_size": 26.7,
+            "bold": true
+          }
+        }
+      ]
+    },
+    "13": {
+      "slide_number": 13,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "<sup>8</sup>\"Today, if you hear his voice, do not harden your hearts <br>   as you did in the rebellion, <br>      during the time of testing in the desert, <br> <sup>9</sup>where your fathers tested and tried me <br>      and for forty years saw what I did. <br> <sup>10</sup>That is why I was angry with that generation, <br>      and I said, 'Their hearts are always going astray, <br>      and they have not known my ways.' <br><br><sup>15</sup>As has just been said: <br>   \"Today, if you hear his voice, <br>      do not harden your hearts <br>   as you did in the rebellion.\"<br> <sup>16</sup>Who were they who heard and rebelled? Were they not all those Moses led out of Egypt? <sup>17</sup>And with whom was he angry for forty years? Was it not with those who sinned, whose bodies fell in the desert?",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 159,
+            "y": 57,
+            "width": 618,
+            "height": 442,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "Hebrews 3:8-10, 15-17",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 156,
+            "y": 24,
+            "width": 284,
+            "height": 33,
+            "rotation": 0
+          },
+          "font": {
+            "align": "left",
+            "font_size": 26.7,
+            "bold": true,
+            "color": "#000000"
+          }
+        }
+      ]
+    },
+    "14": {
+      "slide_number": 14,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 4",
+          "static": true,
+          "text": "The <strong>woman fled into the desert</strong> to a place prepared for her by God, where she might be taken care of for 1,260 days....  <br><br> <sup>13</sup>When the dragon saw that he had been hurled to the earth, he pursued the woman who had given birth to the male child. <sup>14</sup>The woman was given the two wings of a great eagle, so that she might fly to the place prepared for her in the desert, where she would be taken care of for a time, times and half a time, out of the serpent's reach..... <br><br><sup>17</sup>Then the dragon was enraged at the woman and <strong>went off to make war against the rest of her offspring</strong>--those who obey God's commandments and hold to the testimony of Jesus.",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 139,
+            "y": 76,
+            "width": 690,
+            "height": 289,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "Revelation 12:6, 13-14, 17",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 139,
+            "y": 36,
+            "width": 648,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "align": "left",
+            "font_size": 26.7,
+            "bold": true,
+            "color": "#000000"
+          }
+        }
+      ]
+    },
+    "15": {
+      "slide_number": 15,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Rectangle 6",
+          "timing": "click",
+          "text": "A great and wondrous sign appeared in heaven: <strong>a woman</strong> clothed with the <strong>sun</strong>, with the <strong>moon</strong> under her feet and a crown of <strong>twelve stars</strong> on her head. <sup>2</sup><strong>She was pregnant</strong> and cried out in pain as she was <strong>about to give birth</strong>. <sup>3</sup>Then another sign appeared in heaven: an enormous red dragon with seven heads and ten horns and seven crowns on his heads. <sup>4</sup>His tail swept a third of the stars out of the sky and flung them to the earth. The dragon stood in front of the woman who was about to give birth, so that <strong>he might devour her child the moment it was born</strong>. <sup>5</sup>She gave birth to <strong>a son</strong>, a male child, who will <strong>rule all the nations</strong> with an <strong>iron scepter</strong>. And her child was snatched up to God and to his throne. <sup>6</sup>The woman fled into the desert to a place prepared for her by God, where she might be taken care of for 1,260 days.",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 150,
+            "y": 67,
+            "width": 666,
+            "height": 297,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Rectangle 6",
+          "static": true,
+          "text": "A great and wondrous sign appeared in heaven: a woman clothed with the sun, with the moon under her feet and a crown of twelve stars on her head. <sup>2</sup>She was pregnant and cried out in pain as she was about to give birth. <sup>3</sup>Then another sign appeared in heaven: an enormous red dragon with seven heads and ten horns and seven crowns on his heads. <sup>4</sup>His tail swept a third of the stars out of the sky and flung them to the earth. The dragon stood in front of the woman who was about to give birth, so that he might devour her child the moment it was born. <sup>5</sup>She gave birth to a son, a male child, who will rule all the nations with an iron scepter. And her child was snatched up to God and to his throne. <sup>6</sup>The woman fled into the desert to a place prepared for her by God, where she might be taken care of for 1,260 days.",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 150,
+            "y": 67,
+            "width": 666,
+            "height": 297,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "is_scripture": true
+        },
+        {
+          "shape_name": "Title 5",
+          "static": true,
+          "text": "Revelation 12:1-6",
+          "z_index": 1,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 150,
+            "y": 29,
+            "width": 336,
+            "height": 39,
+            "rotation": 0
+          },
+          "font": {
+            "align": "left",
+            "font_size": 26.7,
+            "bold": true
+          }
+        }
+      ]
+    }
+  },
+  "slides": [
+    {
+      "slide_number": 1,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Text Box 14",
+          "text": "<strong>Genesis 37:5-11</strong>",
+          "timing": "click",
+          "z_index": 4,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 93,
+            "y": 26,
+            "width": 215,
+            "height": 38,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 26.7,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 3,
+            "name": "Genesis37.5-11"
+          }
+        },
+        {
+          "sequence": 2,
+          "shape_name": "Rectangle 3",
+          "timing": "click",
+          "z_index": 2,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 51,
+            "y": 0,
+            "width": 300,
+            "height": 540,
+            "rotation": 0
+          },
+          "fill": "#969696"
+        },
+        {
+          "sequence": 3,
+          "shape_name": "Text Box 16",
+          "text": "<strong>Sun</strong>",
+          "timing": "after",
+          "delay": 500,
+          "z_index": 6,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 98,
+            "y": 129,
+            "width": 81,
+            "height": 50,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "font_size": 36.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 4,
+          "shape_name": "Text Box 18",
+          "text": "<strong>Moon</strong>",
+          "timing": "after",
+          "delay": 1000,
+          "z_index": 8,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 98,
+            "y": 186,
+            "width": 106,
+            "height": 40,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "font_size": 36.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 5,
+          "shape_name": "Text Box 23",
+          "text": "<strong>Stars</strong>",
+          "timing": "after",
+          "delay": 1500,
+          "z_index": 11,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 98,
+            "y": 235,
+            "width": 103,
+            "height": 50,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "font_size": 36.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 6,
+          "shape_name": "Text Box 17",
+          "text": "<strong>Jacob</strong>",
+          "timing": "click",
+          "z_index": 7,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 218,
+            "y": 132,
+            "width": 106,
+            "height": 45,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 32.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 7,
+          "shape_name": "Text Box 19",
+          "text": "<strong>Rachel</strong>",
+          "timing": "after",
+          "delay": 500,
+          "z_index": 28,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 221,
+            "y": 184,
+            "width": 118,
+            "height": 45,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 32.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 8,
+          "shape_name": "Text Box 22",
+          "text": "<strong>Sons </strong>",
+          "timing": "after",
+          "delay": 1000,
+          "z_index": 29,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 219,
+            "y": 238,
+            "width": 100,
+            "height": 45,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 32.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 9,
+          "shape_name": "Text Box 25",
+          "text": "<strong>Israel</strong>",
+          "timing": "click",
+          "z_index": 13,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 147,
+            "y": 84,
+            "width": 107,
+            "height": 50,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4,
+            "color": "#000000"
+          },
+          "font": {
+            "font_size": 36.0,
+            "bold": true
+          }
+        },
+        {
+          "sequence": 10,
+          "shape_name": "Text Box 15",
+          "text": "<strong>Revelation 12:1-6</strong>",
+          "timing": "click",
+          "z_index": 5,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 619,
+            "y": 26,
+            "width": 233,
+            "height": 38,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 26.7,
+            "bold": true,
+            "color": "#0000FF"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 4,
+            "name": "Revelation12.1-6"
+          }
+        },
+        {
+          "sequence": 11,
+          "shape_name": "Rectangle 27",
+          "timing": "with",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 585,
+            "y": 0,
+            "width": 300,
+            "height": 540,
+            "rotation": 0
+          },
+          "fill": "#33CCFF",
+          "line": {
+            "width": 4
+          }
+        },
+        {
+          "sequence": 12,
+          "shape_name": "Text Box 20",
+          "text": "<strong>Sun</strong>",
+          "timing": "click",
+          "z_index": 9,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 695,
+            "y": 129,
+            "width": 81,
+            "height": 50,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "font_size": 36.0,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        },
+        {
+          "sequence": 13,
+          "shape_name": "Text Box 21",
+          "text": "<strong>Moon</strong>",
+          "timing": "after",
+          "delay": 500,
+          "z_index": 10,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 681,
+            "y": 181,
+            "width": 109,
+            "height": 50,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 36.0,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        },
+        {
+          "sequence": 14,
+          "shape_name": "Text Box 24",
+          "text": "<strong>Stars</strong>",
+          "timing": "after",
+          "delay": 1000,
+          "z_index": 12,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 684,
+            "y": 235,
+            "width": 103,
+            "height": 50,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 36.0,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        },
+        {
+          "sequence": 15,
+          "shape_name": "TextBox 45",
+          "text": "<strong><em>Pregnant</em></strong>",
+          "timing": "click",
+          "z_index": 23,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 402,
+            "y": 299,
+            "width": 137,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 24.0,
+            "bold": true,
+            "italic": true
+          }
+        },
+        {
+          "sequence": 16,
+          "shape_name": "TextBox 49",
+          "text": "<strong><em>Baby Threatened</em></strong>",
+          "timing": "after",
+          "z_index": 25,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 369,
+            "y": 346,
+            "width": 204,
+            "height": 38,
+            "rotation": 0
+          },
+          "font": {
+            "align": "center",
+            "font_size": 24.0,
+            "bold": true,
+            "italic": true
+          }
+        },
+        {
+          "sequence": 17,
+          "shape_name": "TextBox 50",
+          "text": "<strong><em>Rule All Nations</em></strong>",
+          "timing": "after",
+          "z_index": 26,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 371,
+            "y": 401,
+            "width": 200,
+            "height": 35,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "align": "center",
+            "font_size": 24.0,
+            "bold": true,
+            "italic": true
+          }
+        },
+        {
+          "sequence": 18,
+          "shape_name": "Straight Connector 103",
+          "timing": "click",
+          "z_index": 34,
+          "shape_type": "connector",
+          "layout": {
+            "x": 102,
+            "y": 226,
+            "width": 720,
+            "height": 3,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1,
+            "color": "#000000"
+          },
+          "path": {
+            "start": {
+              "x": 164,
+              "y": 361
+            },
+            "end": {
+              "x": 1316,
+              "y": 365
+            }
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 462,
+              "y": 229
+            },
+            "to": {
+              "x": 462,
+              "y": 226
+            }
+          }
+        },
+        {
+          "sequence": 19,
+          "shape_name": "Straight Connector 99",
+          "timing": "with",
+          "z_index": 33,
+          "shape_type": "connector",
+          "layout": {
+            "x": 102,
+            "y": 174,
+            "width": 720,
+            "height": 1,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1,
+            "color": "#000000"
+          },
+          "path": {
+            "start": {
+              "x": 164,
+              "y": 278
+            },
+            "end": {
+              "x": 1316,
+              "y": 279
+            }
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 462,
+              "y": 175
+            },
+            "to": {
+              "x": 462,
+              "y": 174
+            }
+          }
+        },
+        {
+          "sequence": 20,
+          "shape_name": "Straight Connector 104",
+          "timing": "with",
+          "z_index": 35,
+          "shape_type": "connector",
+          "layout": {
+            "x": 102,
+            "y": 280,
+            "width": 720,
+            "height": 0,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1,
+            "color": "#000000"
+          },
+          "path": {
+            "start": {
+              "x": 164,
+              "y": 448
+            },
+            "end": {
+              "x": 1316,
+              "y": 448
+            }
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 462,
+              "y": 280
+            },
+            "to": {
+              "x": 462,
+              "y": 280
+            }
+          }
+        },
+        {
+          "sequence": 21,
+          "shape_name": "Text Box 31",
+          "text": "<strong>Micah 5:2-5</strong>",
+          "timing": "click",
+          "z_index": 16,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 140,
+            "y": 299,
+            "width": 122,
+            "height": 30,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "font_size": 20.0,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 0,
+            "name": "Micah5.2-5"
+          }
+        },
+        {
+          "sequence": 22,
+          "shape_name": "TextBox 51",
+          "text": "Who is in labor?",
+          "timing": "click",
+          "z_index": 27,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 122,
+            "y": 324,
+            "width": 157,
+            "height": 30,
+            "rotation": 0
+          }
+        },
+        {
+          "sequence": 23,
+          "shape_name": "Straight Arrow Connector 75",
+          "timing": "with",
+          "z_index": 39,
+          "shape_type": "connector",
+          "layout": {
+            "x": 271,
+            "y": 317,
+            "width": 144,
+            "height": 0,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4,
+            "color": "#0000FF"
+          },
+          "path": {
+            "start": {
+              "x": 433,
+              "y": 508
+            },
+            "end": {
+              "x": 663,
+              "y": 508
+            }
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 343,
+              "y": 317
+            },
+            "to": {
+              "x": 343,
+              "y": 317
+            }
+          },
+          "arrow_ends": {
+            "tailEnd": "stealth"
+          }
+        },
+        {
+          "sequence": 24,
+          "shape_name": "Straight Arrow Connector 58",
+          "timing": "after",
+          "z_index": 56,
+          "shape_type": "connector",
+          "layout": {
+            "x": 536,
+            "y": 142,
+            "width": 94,
+            "height": 166,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4,
+            "color": "#0000FF"
+          },
+          "path": {
+            "start": {
+              "x": 858,
+              "y": 227
+            },
+            "end": {
+              "x": 1008,
+              "y": 493
+            }
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 583,
+              "y": 308
+            },
+            "to": {
+              "x": 583,
+              "y": 142
+            }
+          },
+          "arrow_ends": {
+            "tailEnd": "stealth"
+          }
+        },
+        {
+          "sequence": 25,
+          "shape_name": "Rectangle 38",
+          "text": "<strong>Woman</strong>",
+          "timing": "after",
+          "z_index": 22,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 658,
+            "y": 84,
+            "width": 154,
+            "height": 51,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4,
+            "color": "#0000FF"
+          },
+          "font": {
+            "align": "center",
+            "font_size": 36.0,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        },
+        {
+          "sequence": 26,
+          "shape_name": "Text Box 26",
+          "text": "<strong>Church</strong>",
+          "timing": "click",
+          "z_index": 14,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 398,
+            "y": 63,
+            "width": 137,
+            "height": 52,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 40.0,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        },
+        {
+          "sequence": 27,
+          "shape_name": "Straight Arrow Connector 72",
+          "timing": "with",
+          "z_index": 32,
+          "shape_type": "connector",
+          "layout": {
+            "x": 321,
+            "y": 109,
+            "width": 307,
+            "height": 0,
+            "rotation": 0
+          },
+          "line": {
+            "width": 7,
+            "color": "#0000FF"
+          },
+          "path": {
+            "start": {
+              "x": 513,
+              "y": 175
+            },
+            "end": {
+              "x": 1003,
+              "y": 175
+            }
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 474,
+              "y": 109
+            },
+            "to": {
+              "x": 474,
+              "y": 109
+            }
+          },
+          "arrow_ends": {
+            "headEnd": "stealth",
+            "tailEnd": "stealth"
+          }
+        },
+        {
+          "sequence": 28,
+          "shape_name": "Text Box 36",
+          "text": "<strong>Psalms 2:7-9</strong>",
+          "timing": "click",
+          "z_index": 18,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 121,
+            "y": 353,
+            "width": 160,
+            "height": 35,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 24.0,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 2,
+            "name": "Psalm2.7-9"
+          }
+        },
+        {
+          "sequence": 29,
+          "shape_name": "Straight Arrow Connector 54",
+          "timing": "click",
+          "z_index": 30,
+          "shape_type": "connector",
+          "layout": {
+            "x": 281,
+            "y": 371,
+            "width": 90,
+            "height": 48,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4,
+            "color": "#0000FF"
+          },
+          "path": {
+            "start": {
+              "x": 450,
+              "y": 593
+            },
+            "end": {
+              "x": 594,
+              "y": 670
+            }
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 326,
+              "y": 371
+            },
+            "to": {
+              "x": 326,
+              "y": 419
+            }
+          },
+          "arrow_ends": {
+            "tailEnd": "stealth"
+          }
+        },
+        {
+          "sequence": 30,
+          "shape_name": "TextBox 46",
+          "text": "Who Rules?",
+          "timing": "with",
+          "z_index": 24,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 140,
+            "y": 379,
+            "width": 122,
+            "height": 30,
+            "rotation": 0
+          }
+        },
+        {
+          "sequence": 31,
+          "shape_name": "Straight Arrow Connector 107",
+          "timing": "click",
+          "z_index": 38,
+          "shape_type": "connector",
+          "layout": {
+            "x": 466,
+            "y": 109,
+            "width": 0,
+            "height": 141,
+            "rotation": 0
+          },
+          "line": {
+            "width": 12,
+            "color": "#0000FF"
+          },
+          "path": {
+            "start": {
+              "x": 746,
+              "y": 174
+            },
+            "end": {
+              "x": 746,
+              "y": 400
+            }
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 466,
+              "y": 250
+            },
+            "to": {
+              "x": 466,
+              "y": 109
+            }
+          },
+          "arrow_ends": {
+            "tailEnd": "stealth"
+          }
+        },
+        {
+          "sequence": 32,
+          "shape_name": "TextBox 110",
+          "text": "<strong>Christ</strong>",
+          "timing": "with",
+          "z_index": 37,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 397,
+            "y": 250,
+            "width": 138,
+            "height": 52,
+            "rotation": 0
+          },
+          "fill": "#F4F4F4",
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "v_align": "bottom",
+            "align": "center",
+            "font_size": 40.0,
+            "bold": true,
+            "color": "#0000FF"
+          }
+        },
+        {
+          "sequence": 33,
+          "shape_name": "Text Box 32",
+          "text": "Death threat?",
+          "timing": "click",
+          "z_index": 17,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 134,
+            "y": 428,
+            "width": 135,
+            "height": 30,
+            "rotation": 0
+          }
+        },
+        {
+          "sequence": 34,
+          "shape_name": "Straight Arrow Connector 57",
+          "timing": "with",
+          "z_index": 31,
+          "shape_type": "connector",
+          "layout": {
+            "x": 268,
+            "y": 366,
+            "width": 101,
+            "height": 78,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4,
+            "color": "#0000FF"
+          },
+          "path": {
+            "start": {
+              "x": 429,
+              "y": 585
+            },
+            "end": {
+              "x": 590,
+              "y": 710
+            }
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 318,
+              "y": 444
+            },
+            "to": {
+              "x": 318,
+              "y": 366
+            }
+          },
+          "arrow_ends": {
+            "tailEnd": "stealth"
+          }
+        },
+        {
+          "sequence": 35,
+          "shape_name": "Text Box 38",
+          "text": "<strong>Matthew 2:13-16</strong>",
+          "timing": "click",
+          "z_index": 20,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 101,
+            "y": 402,
+            "width": 199,
+            "height": 35,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 24.0,
+            "bold": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 1,
+            "name": "Matthew2.13-17"
+          }
+        },
+        {
+          "sequence": 36,
+          "shape_name": "Text Box 37",
+          "text": "<strong>Revelation 12:6,13-14,17</strong>",
+          "timing": "click",
+          "z_index": 19,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 614,
+            "y": 330,
+            "width": 243,
+            "height": 32,
+            "rotation": 0
+          },
+          "font": {
+            "bold": true,
+            "color": "#0000FF"
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 11,
+            "name": "Revelation12.6+13+17"
+          }
+        },
+        {
+          "sequence": 37,
+          "shape_name": "Rectangle 32",
+          "text": "<sup>17</sup><em>Then the dragon was enraged at the woman and </em><strong><em>went off to make war against the rest of her offspring </em></strong><em>-- those who obey God's commandments and hold to the testimony of Jesus.</em>",
+          "timing": "click",
+          "z_index": 40,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 613,
+            "y": 353,
+            "width": 244,
+            "height": 77,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true,
+            "italic": true
+          },
+          "is_scripture": true
+        },
+        {
+          "sequence": 38,
+          "shape_name": "Rounded Rectangular Callout 42",
+          "text": "<strong>Who holds to the testimony</strong><br><strong> of Jesus? </strong>(vs 17)",
+          "timing": "with",
+          "z_index": 36,
+          "shape_type": "rounded_rectangular_callout (106)",
+          "layout": {
+            "x": 613,
+            "y": 291,
+            "width": 171,
+            "height": 34,
+            "rotation": 0
+          },
+          "fill": "#0000FF",
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 11.7,
+            "bold": true,
+            "color": "#FFFFFF",
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 39,
+          "shape_name": "Straight Arrow Connector 73",
+          "timing": "click",
+          "z_index": 42,
+          "shape_type": "connector",
+          "layout": {
+            "x": 566,
+            "y": 188,
+            "width": 51,
+            "height": 105,
+            "rotation": 0
+          },
+          "line": {
+            "width": 4,
+            "color": "#0000FF"
+          },
+          "path": {
+            "start": {
+              "x": 906,
+              "y": 300
+            },
+            "end": {
+              "x": 987,
+              "y": 468
+            }
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 592,
+              "y": 188
+            },
+            "to": {
+              "x": 592,
+              "y": 293
+            }
+          },
+          "arrow_ends": {
+            "tailEnd": "stealth"
+          }
+        },
+        {
+          "sequence": 40,
+          "shape_name": "Rectangle 33",
+          "text": "\"those who obey God's commandments and hold to the testimony of Jesus.\"",
+          "timing": "with",
+          "z_index": 41,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 483,
+            "y": 112,
+            "width": 83,
+            "height": 151,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          }
+        },
+        {
+          "sequence": 41,
+          "shape_name": "Rectangle 41",
+          "timing": "click",
+          "z_index": 1,
+          "shape_type": "rectangle (1)",
+          "layout": {
+            "x": 823,
+            "y": 46,
+            "width": 128,
+            "height": 307,
+            "rotation": 0
+          },
+          "fill": "#33CCFF",
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "sequence": 42,
+          "shape_name": "Straight Arrow Connector 94",
+          "timing": "with",
+          "z_index": 55,
+          "shape_type": "connector",
+          "layout": {
+            "x": 812,
+            "y": 109,
+            "width": 41,
+            "height": 19,
+            "rotation": 0
+          },
+          "line": {
+            "width": 6,
+            "color": "#0000FF"
+          },
+          "path": {
+            "start": {
+              "x": 1299,
+              "y": 175
+            },
+            "end": {
+              "x": 1364,
+              "y": 205
+            }
+          },
+          "line_endpoints": {
+            "from": {
+              "x": 832,
+              "y": 109
+            },
+            "to": {
+              "x": 832,
+              "y": 128
+            }
+          },
+          "arrow_ends": {
+            "tailEnd": "stealth"
+          }
+        },
+        {
+          "sequence": 43,
+          "shape_name": "Oval 11",
+          "timing": "with",
+          "z_index": 44,
+          "shape_type": "oval (9)",
+          "layout": {
+            "x": 832,
+            "y": 120,
+            "width": 110,
+            "height": 115,
+            "rotation": 0
+          },
+          "line": {
+            "width": 8,
+            "color": "#000000"
+          },
+          "group_id": "80"
+        },
+        {
+          "sequence": 43,
+          "shape_name": "Text Box 27",
+          "text": "<strong>Christ </strong>",
+          "timing": "with",
+          "z_index": 45,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 854,
+            "y": 133,
+            "width": 64,
+            "height": 22,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 20.0,
+            "bold": true,
+            "color": "#0000FF"
+          },
+          "group_id": "80"
+        },
+        {
+          "sequence": 43,
+          "shape_name": "Text Box 28",
+          "text": "<strong>Church</strong>",
+          "timing": "with",
+          "z_index": 46,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 855,
+            "y": 313,
+            "width": 71,
+            "height": 19,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 20.0,
+            "bold": true,
+            "color": "#0000FF"
+          },
+          "group_id": "80"
+        },
+        {
+          "sequence": 43,
+          "shape_name": "Text Box 31",
+          "text": "<strong>Word</strong>",
+          "timing": "with",
+          "z_index": 47,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 862,
+            "y": 151,
+            "width": 51,
+            "height": 24,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 20.0,
+            "bold": true,
+            "color": "#0000FF"
+          },
+          "group_id": "80"
+        },
+        {
+          "sequence": 43,
+          "shape_name": "Text Box 42",
+          "text": "<strong>Spiritual</strong>",
+          "timing": "with",
+          "z_index": 48,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 834,
+            "y": 97,
+            "width": 107,
+            "height": 23,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 23.3,
+            "bold": true,
+            "color": "#0000FF"
+          },
+          "group_id": "80"
+        },
+        {
+          "sequence": 43,
+          "shape_name": "Text Box 39",
+          "text": "<strong><em>Baby</em></strong><br><strong><em>Birthrights </em></strong>",
+          "timing": "with",
+          "z_index": 49,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 830,
+            "y": 280,
+            "width": 121,
+            "height": 34,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 16.7,
+            "bold": true,
+            "italic": true,
+            "color": "#0000FF",
+            "wrap": true
+          },
+          "group_id": "80"
+        },
+        {
+          "sequence": 43,
+          "shape_name": "Text Box 40",
+          "text": "<em>\"Spirit gives birth to spirit\"</em>",
+          "timing": "with",
+          "z_index": 50,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 837,
+            "y": 81,
+            "width": 101,
+            "height": 12,
+            "rotation": 0
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 9.2,
+            "italic": true,
+            "color": "#0000FF"
+          },
+          "group_id": "80",
+          "hyperlink": {
+            "type": "action",
+            "action": "ppaction://noaction"
+          }
+        },
+        {
+          "sequence": 43,
+          "shape_name": "Down Arrow 86",
+          "timing": "with",
+          "z_index": 51,
+          "shape_type": "arrow",
+          "layout": {
+            "x": 879,
+            "y": 215,
+            "width": 19,
+            "height": 62,
+            "rotation": 0
+          },
+          "fill": "#000000",
+          "group_id": "80"
+        },
+        {
+          "sequence": 43,
+          "shape_name": "Text Box 37",
+          "text": "<strong>Baptized</strong>",
+          "timing": "with",
+          "z_index": 52,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 830,
+            "y": 191,
+            "width": 113,
+            "height": 22,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_size": 20.0,
+            "bold": true,
+            "color": "#F4F4F4"
+          },
+          "group_id": "80"
+        },
+        {
+          "sequence": 43,
+          "shape_name": "AutoShape 75",
+          "timing": "with",
+          "z_index": 53,
+          "shape_type": "freeform",
+          "layout": {
+            "x": 875,
+            "y": 174,
+            "width": 22,
+            "height": 18,
+            "rotation": 0
+          },
+          "fill": "#FF0000",
+          "line": {
+            "width": 1,
+            "color": "#000000"
+          },
+          "arc_path": {
+            "from": {
+              "x": 886,
+              "y": 176
+            },
+            "to": {
+              "x": 886,
+              "y": 176
+            },
+            "curve": -14
+          },
+          "group_id": "80"
+        },
+        {
+          "sequence": 44,
+          "shape_name": "Text Box 30",
+          "text": "Woman / Church fled into <br>the <em><u>wilderness</u>...(Rev 12:6)</em>",
+          "timing": "click",
+          "z_index": 15,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 613,
+            "y": 431,
+            "width": 245,
+            "height": 56,
+            "rotation": 0
+          },
+          "font": {
+            "wrap": true
+          },
+          "hyperlink": {
+            "type": "customshow",
+            "id": 10,
+            "name": "TestOfTheWilderness"
+          }
+        },
+        {
+          "sequence": 45,
+          "shape_name": "Text Box 4",
+          "text": "Free from world <em>(Egypt)</em>,<br>but not yet home, Heaven <em>(Canaan)</em>",
+          "timing": "click",
+          "z_index": 3,
+          "shape_type": "text_box",
+          "layout": {
+            "x": 224,
+            "y": 485,
+            "width": 503,
+            "height": 56,
+            "rotation": 0
+          },
+          "fill": "#969696",
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "wrap": true
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Title 37",
+          "static": true,
+          "text": "Joseph's Dream",
+          "z_index": 21,
+          "shape_type": "placeholder (14)",
+          "layout": {
+            "x": 350,
+            "y": 3,
+            "width": 236,
+            "height": 46,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 30.0,
+            "bold": true
+          }
+        },
+        {
+          "shape_name": "Oval 40",
+          "static": true,
+          "z_index": 54,
+          "shape_type": "oval (9)",
+          "layout": {
+            "x": 842,
+            "y": 157,
+            "width": 17,
+            "height": 122,
+            "rotation": 0
+          },
+          "line": {
+            "width": 1
+          }
+        },
+        {
+          "shape_name": "Picture 87",
+          "shape_type": "picture",
+          "image": "image1.png",
+          "static": true,
+          "description": "BirthWaterLine.png",
+          "z_index": 43,
+          "layout": {
+            "x": 832,
+            "y": 176,
+            "width": 111,
+            "height": 66,
+            "rotation": 0.0
+          }
+        }
+      ]
+    }
+  ]
+}
