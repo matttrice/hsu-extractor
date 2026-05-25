@@ -2285,6 +2285,41 @@ def _parse_motion_path_delta(path_str):
     return (last[0] - first[0], last[1] - first[1])
 
 
+# PowerPoint exit-effect presetID → MBS exitAnimate string. Best-effort mapping;
+# unknown presets fall back to "fade" with a warning.
+# presetSubtype encodes direction for fly/wipe families (PowerPoint constants).
+_EXIT_DIRECTION_FOR_SUBTYPE = {
+    '1': 'down',   # from bottom (i.e., exits downward)
+    '2': 'right',  # from right
+    '3': 'right',
+    '4': 'up',     # from top
+    '8': 'left',   # from left
+    '10': 'down',
+    '12': 'up',
+}
+
+
+def _map_exit_preset(preset_id, preset_subtype):
+    """Map a PowerPoint exit presetID/presetSubtype to an MBS exitAnimate token.
+
+    Returns one of: "fade", "fly-up"|"fly-down"|"fly-left"|"fly-right",
+    "wipe-up"|"wipe-down"|"wipe-left"|"wipe-right", "scale".
+    """
+    if not preset_id:
+        return 'fade'
+    direction = _EXIT_DIRECTION_FOR_SUBTYPE.get(preset_subtype or '', 'up')
+    if preset_id in ('1', '10', '30'):  # 10=Disappear, 30=Fade (p:animEffect filter="fade")
+        return 'fade'
+    if preset_id in ('2',):
+        return f'fly-{direction}'
+    if preset_id in ('12',):
+        return f'wipe-{direction}'
+    if preset_id in ('6',):
+        return 'scale'  # zoom
+    print(f"  WARNING: unknown exit presetID={preset_id} subtype={preset_subtype}; falling back to 'fade'")
+    return 'fade'
+
+
 def _process_animation_group(group_elem, entries, seen_shapes, parent_delay):
     """Recursively process animation groups to extract shape timing info.
     
@@ -2299,6 +2334,9 @@ def _process_animation_group(group_elem, entries, seen_shapes, parent_delay):
         return
     
     node_type = cTn.get('nodeType', '')
+    preset_class = cTn.get('presetClass', '')
+    preset_id_str = cTn.get('presetID', '')
+    preset_subtype_str = cTn.get('presetSubtype', '')
     
     # Get delay from this element's stCondLst if present
     local_delay = 0
@@ -2322,6 +2360,11 @@ def _process_animation_group(group_elem, entries, seen_shapes, parent_delay):
     elif node_type == 'afterEffect':
         timing = 'after'
     
+    # Exit effects share the same nodeType vocabulary as entrances but carry
+    # presetClass="exit". Tag the entry so the builder can emit it as a
+    # disappearance event tied to an existing shape rather than a new fragment.
+    kind = 'exit' if preset_class == 'exit' else 'entry'
+    
     # If this is an animation effect, find the target shape
     if timing is not None:
         # Look for spTgt inside this element
@@ -2329,12 +2372,16 @@ def _process_animation_group(group_elem, entries, seen_shapes, parent_delay):
             spid = spTgt.get('spid')
             if not spid:
                 continue
-            motion_raw = _extract_motion_path_data(cTn)
-            if spid not in seen_shapes:
-                seen_shapes.add(spid)
+            motion_raw = _extract_motion_path_data(cTn) if kind == 'entry' else None
+            # Dedup key is (shape_id, kind) so an entrance and an exit on the
+            # same shape are both kept.
+            dedup_key = (spid, kind)
+            if dedup_key not in seen_shapes:
+                seen_shapes.add(dedup_key)
                 entry = {
                     'shape_id': spid,
-                    'timing': timing
+                    'timing': timing,
+                    'kind': kind,
                 }
                 # Add delay for afterEffect (parent_delay from afterGroup + any local delay)
                 total_delay = parent_delay + local_delay
@@ -2342,14 +2389,21 @@ def _process_animation_group(group_elem, entries, seen_shapes, parent_delay):
                     entry['delay'] = total_delay
                 if motion_raw is not None:
                     entry['motion_path_raw'] = motion_raw
+                if kind == 'exit':
+                    exit_effect = _map_exit_preset(preset_id_str, preset_subtype_str)
+                    entry['exit_effect'] = exit_effect
+                    if preset_id_str:
+                        entry['exit_preset_id'] = preset_id_str
+                    if preset_subtype_str:
+                        entry['exit_preset_subtype'] = preset_subtype_str
                 entries.append(entry)
-            elif motion_raw is not None:
+            elif motion_raw is not None and kind == 'entry':
                 # PowerPoint stores entrance and motion-path effects in sibling
                 # cTns. The entrance gets seen first; attach the motion path
                 # from the sibling effect onto the existing entry instead of
                 # skipping it.
                 for existing in entries:
-                    if existing['shape_id'] == spid and 'motion_path_raw' not in existing:
+                    if existing['shape_id'] == spid and existing.get('kind', 'entry') == 'entry' and 'motion_path_raw' not in existing:
                         existing['motion_path_raw'] = motion_raw
                         break
             break  # One shape per animation effect
@@ -2560,6 +2614,36 @@ def process_linked_slide(slide_num, prs, zf, slide_width, theme_colors, file_pat
     
     for anim_entry in animation_entries:
         shape_id = anim_entry['shape_id']
+        entry_kind = anim_entry.get('kind', 'entry')
+        
+        # Exit effects are emitted as lightweight events tied to an existing
+        # shape (by shape_name); downstream converts them to MBS `exitStep` +
+        # `exitAnimate` on the matching Fragment.
+        if entry_kind == 'exit':
+            shape_name = None
+            if shape_id in shapes:
+                shape_name = shapes[shape_id]['name']
+            elif shape_id in pictures:
+                shape_name = pictures[shape_id]['name']
+            if shape_name is None:
+                # Couldn't resolve; skip silently
+                continue
+            exit_entry = {
+                'sequence': sequence_num,
+                'kind': 'exit',
+                'shape_name': shape_name,
+                'timing': anim_entry['timing'],
+                'exit_effect': anim_entry.get('exit_effect', 'fade'),
+            }
+            if 'delay' in anim_entry and anim_entry['delay'] > 0:
+                exit_entry['delay'] = anim_entry['delay']
+            if 'exit_preset_id' in anim_entry:
+                exit_entry['exit_preset_id'] = anim_entry['exit_preset_id']
+            if 'exit_preset_subtype' in anim_entry:
+                exit_entry['exit_preset_subtype'] = anim_entry['exit_preset_subtype']
+            animation_sequence.append(exit_entry)
+            sequence_num += 1
+            continue
         
         # Check if this shape_id is a group
         child_ids = get_group_child_ids(slide_xml, shape_id)
@@ -2884,6 +2968,32 @@ def save_presentation_structure(prs, file_path):
                 
                 for anim_entry in animation_entries:
                     shape_id = anim_entry['shape_id']
+                    entry_kind = anim_entry.get('kind', 'entry')
+                    
+                    if entry_kind == 'exit':
+                        shape_name = None
+                        if shape_id in shapes:
+                            shape_name = shapes[shape_id]['name']
+                        elif shape_id in pictures:
+                            shape_name = pictures[shape_id]['name']
+                        if shape_name is None:
+                            continue
+                        exit_entry = {
+                            'sequence': sequence_num,
+                            'kind': 'exit',
+                            'shape_name': shape_name,
+                            'timing': anim_entry['timing'],
+                            'exit_effect': anim_entry.get('exit_effect', 'fade'),
+                        }
+                        if 'delay' in anim_entry and anim_entry['delay'] > 0:
+                            exit_entry['delay'] = anim_entry['delay']
+                        if 'exit_preset_id' in anim_entry:
+                            exit_entry['exit_preset_id'] = anim_entry['exit_preset_id']
+                        if 'exit_preset_subtype' in anim_entry:
+                            exit_entry['exit_preset_subtype'] = anim_entry['exit_preset_subtype']
+                        animation_sequence.append(exit_entry)
+                        sequence_num += 1
+                        continue
                     
                     # Check if this shape_id is a group
                     child_ids = get_group_child_ids(slide_xml, shape_id)

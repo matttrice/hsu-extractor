@@ -213,6 +213,30 @@ The `animation_sequence` array lists text elements in the order they appear duri
   - **slide_number**: Target slide number (for `"slide"` type, references `linked_slides`)
 - **is_scripture** (optional): `true` when the shape contains scripture reference content (detected via leading reference pattern or superscript verse numbers). When present, block-level `font_size` and `bold` are stripped from the entry since scripture blocks contain mixed run formatting. Downstream MBS conversion should wrap these entries in `ScriptureBlock`.
 
+### Exit Effects
+
+PowerPoint **exit animations** (effects in the red "Exit" category) appear inline within `animation_sequence` as lightweight entries tagged with `kind: "exit"`. They reference an already-extracted shape by `shape_name` rather than introducing a new shape.
+
+```json
+{
+  "sequence": 18,
+  "kind": "exit",
+  "shape_name": "Rectangle 26",
+  "timing": "click",
+  "exit_effect": "fade",
+  "exit_preset_id": "10",
+  "exit_preset_subtype": "0"
+}
+```
+
+- **kind**: Always `"exit"` for exit entries (entrance entries omit this field or use `"entry"`).
+- **shape_name**: Identifies the existing Fragment to apply the exit to. Conversion sets that Fragment's `exitStep` to this entry's resolved step and `exitAnimate` to `exit_effect`.
+- **timing** / **delay**: Same semantics as entrance entries (`click` / `with` / `after`, plus optional `delay` ms).
+- **exit_effect**: Best-effort mapping to MBS `exitAnimate` vocabulary — one of `"fade"`, `"fly-up"`, `"fly-down"`, `"fly-left"`, `"fly-right"`, `"wipe-up"`, `"wipe-down"`, `"wipe-left"`, `"wipe-right"`, `"scale"`. Unknown PowerPoint presets fall back to `"fade"` (with an extraction warning logged).
+- **exit_preset_id** / **exit_preset_subtype**: Raw PowerPoint preset values, kept for downstream refinement.
+
+**Trailing exit-only clicks extend the slide.** An exit entry occupies its own `sequence` slot and (when `timing: "click"`) advances the click counter, so a slide that ends with exit-only clicks correctly accounts for them in the converted Svelte slide's `maxStep`.
+
 ### Static Content
 
 Elements that appear immediately (not animated) are listed in `static_content`:
