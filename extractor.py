@@ -839,57 +839,72 @@ def extract_shape_layout(shape, slide_width=None, slide_height=None, group_xform
     except Exception:
         return None
 
-def calculate_line_endpoints(layout, slide_width=None):
+def calculate_line_endpoints(layout, slide_width=None, flip_h=False, flip_v=False):
     """Calculate actual line endpoints from layout with rotation.
-    
+
     PowerPoint stores lines as rectangles with rotation. The line runs from
     top-center to bottom-center of the unrotated rectangle, then the whole
-    thing is rotated around the center.
-    
+    thing is rotated around the center. ``flipH`` and ``flipV`` xfrm
+    attributes mirror the bounding box before rotation and therefore swap
+    which end is ``from`` vs ``to`` — critical for connectors with an
+    arrowhead on only one end, where the arrow direction depends on which
+    endpoint the renderer treats as the tail.
+
     For lines:
     - rotation 0: vertical line (top to bottom)
     - rotation 90 or 270: horizontal line (left to right or right to left)
     - other angles: diagonal line
-    
+
     Args:
         layout: Layout dict with x, y, width, height, rotation (already scaled if slide_width was used)
         slide_width: Not used here - layout is already scaled by extract_shape_layout
-    
+        flip_h: True if the source xfrm has ``flipH="1"`` (mirror horizontally)
+        flip_v: True if the source xfrm has ``flipV="1"`` (mirror vertically)
+
     Returns dict with 'from' and 'to' points {x, y} or None if not applicable.
     """
     if not layout:
         return None
-    
+
     x = layout.get('x', 0)
     y = layout.get('y', 0)
     w = layout.get('width', 0)
     h = layout.get('height', 0)
     rotation = layout.get('rotation', 0)
-    
+
     # Center of the shape
     cx = x + w / 2
     cy = y + h / 2
-    
+
     # Original endpoints (before rotation) - line from top-center to bottom-center
     # The "height" is the line length in its unrotated state
     p1_x, p1_y = cx, y           # top-center
     p2_x, p2_y = cx, y + h       # bottom-center
-    
+
+    # flipV mirrors top<->bottom in the unrotated frame (swaps which end is
+    # which along the line's primary axis). flipH mirrors left<->right, which
+    # for a top-to-bottom line is a no-op on the endpoints themselves but is
+    # equivalent to flipV after rotation by ±180°; for the canonical line case
+    # (width≈0) only the XOR of the two flips changes direction. We apply the
+    # XOR as a single swap so we don't double-flip when both attrs are set.
+    if flip_h ^ flip_v:
+        p1_x, p1_y, p2_x, p2_y = p2_x, p2_y, p1_x, p1_y
+
     # Rotate around center
     rad = math.radians(rotation)
     cos_r = math.cos(rad)
     sin_r = math.sin(rad)
-    
+
     def rotate_point(px, py):
         dx = px - cx
         dy = py - cy
         rx = cx + dx * cos_r - dy * sin_r
         ry = cy + dx * sin_r + dy * cos_r
         return round(rx), round(ry)
-    
+
     from_pt = rotate_point(p1_x, p1_y)
     to_pt = rotate_point(p2_x, p2_y)
-    
+
     return {
         'from': {'x': from_pt[0], 'y': from_pt[1]},
         'to': {'x': to_pt[0], 'y': to_pt[1]}
@@ -1807,10 +1822,23 @@ def extract_shape_visual_data(shape, z_index, slide_xml_content=None, shape_id=N
         if path:
             visual_data['path'] = path
         
-        # Calculate actual line endpoints from layout + rotation
-        # Note: layout is already scaled, so no need to pass slide_width
+        # Calculate actual line endpoints from layout + rotation + flips.
+        # PPT stores `flipH`/`flipV` on the xfrm to mirror the bounding box,
+        # which determines which end of a connector is the arrowhead end.
+        # Without this, asymmetric arrows (only headEnd or only tailEnd) can
+        # render pointing the wrong direction.
         if layout:
-            line_endpoints = calculate_line_endpoints(layout)
+            flip_h = flip_v = False
+            try:
+                xfrm = shape.element.find(
+                    './/{http://schemas.openxmlformats.org/drawingml/2006/main}xfrm'
+                )
+                if xfrm is not None:
+                    flip_h = xfrm.get('flipH') == '1'
+                    flip_v = xfrm.get('flipV') == '1'
+            except Exception:
+                pass
+            line_endpoints = calculate_line_endpoints(layout, flip_h=flip_h, flip_v=flip_v)
             if line_endpoints:
                 visual_data['line_endpoints'] = line_endpoints
     
