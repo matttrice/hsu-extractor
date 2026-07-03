@@ -65,7 +65,7 @@
       ]
     },
     "7": {
-      "name": "DayOfWeekDoctrines",
+      "name": "FalsePassoverDoctrine",
       "id": 7,
       "slide_numbers": [
         18,
@@ -1953,10 +1953,10 @@
           "static": true,
           "z_index": 0,
           "layout": {
-            "x": 80,
+            "x": 81,
             "y": 14,
-            "width": 801,
-            "height": 499,
+            "width": 802,
+            "height": 500,
             "rotation": 0
           },
           "table": {
@@ -1967,15 +1967,15 @@
               75,
               78,
               83,
-              97,
               100,
-              98,
-              98,
-              100
+              99,
+              100,
+              97,
+              98
             ],
             "row_heights": [
               61,
-              438
+              439
             ],
             "cells": [
               [
@@ -3400,15 +3400,6 @@
             "cells": [
               [
                 {
-                  "text": "<strong>Sun</strong>",
-                  "font": {
-                    "v_align": "bottom",
-                    "align": "center",
-                    "font_size": 25.0,
-                    "bold": true,
-                    "font_name": "Arial",
-                    "color": "#000000"
-                  },
                   "borders": {
                     "left": {
                       "width": 1,
@@ -4574,7 +4565,7 @@
           "hyperlink": {
             "type": "customshow",
             "id": 7,
-            "name": "DayOfWeekDoctrines"
+            "name": "FalsePassoverDoctrine"
           }
         },
         {
