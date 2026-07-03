@@ -295,7 +295,60 @@ Pictures (images) have `shape_type: "picture"` and include an `image` field refe
 }
 ```
 
+### Table Elements
+
+Tables (PowerPoint `graphicFrame` > `a:tbl`) have `shape_type: "table"` and a `table` object describing the grid. In these presentations tables are used primarily for their uniform cell borders to render grids (e.g. a weekly calendar), so the extractor captures grid geometry plus per-cell text, font, fill, borders, and merge spans.
+
+```json
+{
+  "sequence": 15,
+  "shape_name": "Table 3",
+  "shape_type": "table",
+  "timing": "with",
+  "layout": { "x": 236, "y": 80, "width": 633, "height": 420, "rotation": 0 },
+  "table": {
+    "rows": 2,
+    "cols": 7,
+    "col_widths": [75, 78, 100, 100, 100, 97, 83],
+    "row_heights": [54, 367],
+    "cells": [
+      [
+        {
+          "text": "<strong>Mon</strong>",
+          "font": { "v_align": "middle", "align": "center", "font_size": 25.0, "bold": true, "font_name": "Arial", "color": "#000000" },
+          "borders": {
+            "left": { "width": 1, "color": "#000000" },
+            "right": { "width": 1, "color": "#000000" },
+            "top": { "width": 1, "color": "#000000" },
+            "bottom": { "width": 1, "color": "#000000" }
+          }
+        }
+      ],
+      [
+        { "borders": { "left": { "width": 1, "color": "#000000" }, "right": { "width": 1, "color": "#000000" }, "top": { "width": 1, "color": "#000000" }, "bottom": { "width": 1, "color": "#000000" } } }
+      ]
+    ]
+  }
+}
+```
+
+- **shape_type**: Always `"table"` for tables.
+- **layout**: Overall table position/size scaled to the 960×540 canvas.
+- **timing** or **static**: Same as other elements — a table can be animated (part of `animation_sequence`) or static.
+- **table.rows** / **table.cols**: Grid dimensions.
+- **table.col_widths** / **table.row_heights**: Per-column widths and per-row heights in canvas pixels (scaled with the same factor as `layout`). `null` entries indicate an unspecified size.
+- **table.cells**: A 2D array `cells[row][col]`. Each cell is an object with any of:
+  - **text** (optional): Cell text with the same inline markup rules as other text (`<br>`, `<strong>`, etc.). Empty cells omit `text`.
+  - **font** (optional, only when the cell has text): `{ font_size, bold, italic, underline, font_name, color, align, v_align }`.
+  - **fill** (optional): Cell background color (hex).
+  - **borders** (optional): Per-side border styling `{ left?, right?, top?, bottom? }`, each `{ width, color, dash? }`. Sides explicitly set to no border are omitted. Scheme colors (e.g. `tx1`) are resolved to hex via the presentation theme.
+  - **col_span** / **row_span** (optional): Merge spans (>1) for the anchor cell of a merged region.
+  - **h_merge** / **v_merge** (optional): `true` for cells absorbed into a horizontal/vertical merge (they carry no text).
+
+**MBS conversion guidance:** Recreate the grid with `Rect` components (one per cell, or one per visible border) using the cell/table `borders`, or an HTML `<table>` inside a Fragment. Position the grid using `layout` and lay out columns/rows using `col_widths`/`row_heights`. Map border/fill/font colors to the semantic CSS variables per the MBS color rules (e.g. black borders → `var(--stroke-level-0)`).
+
 ---
+
 
 ## Reconstructing Presentation Behavior
 

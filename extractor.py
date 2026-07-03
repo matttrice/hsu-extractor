@@ -1770,6 +1770,314 @@ def parse_pictures_from_slide(slide_xml_content, rid_to_image, slide_width=None,
     return pictures
 
 
+# Map DrawingML scheme color references (used inside a:schemeClr@val) to the
+# MSO_THEME_COLOR keys produced by extract_theme_colors_from_pptx.
+_SCHEME_COLOR_TO_THEME_KEY = {
+    'tx1': 'TEXT_1 (13)', 'dk1': 'TEXT_1 (13)',
+    'bg1': 'BACKGROUND_1 (14)', 'lt1': 'BACKGROUND_1 (14)',
+    'tx2': 'TEXT_2 (15)', 'dk2': 'TEXT_2 (15)',
+    'bg2': 'BACKGROUND_2 (16)', 'lt2': 'BACKGROUND_2 (16)',
+    'accent1': 'ACCENT_1 (5)', 'accent2': 'ACCENT_2 (6)',
+    'accent3': 'ACCENT_3 (7)', 'accent4': 'ACCENT_4 (8)',
+    'accent5': 'ACCENT_5 (9)', 'accent6': 'ACCENT_6 (10)',
+    'hlink': 'HYPERLINK (11)', 'folHlink': 'FOLLOWED_HYPERLINK (12)',
+}
+
+
+def _resolve_scheme_color(scheme_val, theme_colors):
+    """Resolve a DrawingML scheme color name (e.g. 'tx1') to a hex string.
+
+    Falls back to black when the scheme color cannot be resolved from the
+    presentation theme.
+    """
+    if not scheme_val:
+        return '#000000'
+    theme_key = _SCHEME_COLOR_TO_THEME_KEY.get(scheme_val)
+    if theme_colors and theme_key and theme_key in theme_colors:
+        return theme_colors[theme_key]
+    return '#000000'
+
+
+def _get_text_from_table_cell(tc):
+    """Extract text (with minimal inline markup) from a table cell (a:tc)."""
+    tx_body = tc.find('a:txBody', NAMESPACES)
+    if tx_body is None:
+        return ''
+
+    paragraph_html = []
+    for para in tx_body.findall('a:p', NAMESPACES):
+        html_parts = []
+        paragraph_default_format = {}
+        pPr = para.find('a:pPr', NAMESPACES)
+        if pPr is not None:
+            defRPr = pPr.find('a:defRPr', NAMESPACES)
+            paragraph_default_format = _extract_run_format_from_rpr(defRPr)
+
+        for node in list(para):
+            if node.tag.endswith('}r') or node.tag.endswith('}fld'):
+                text_node = node.find('a:t', NAMESPACES)
+                if text_node is not None and text_node.text:
+                    run_text = normalize_unicode_text(text_node.text)
+                    rPr = node.find('a:rPr', NAMESPACES)
+                    run_fmt = _extract_run_format_from_rpr(rPr, paragraph_default_format)
+                    run_html, _ = _format_run_as_html(run_text, run_fmt)
+                    html_parts.append(run_html)
+            elif node.tag.endswith('}br'):
+                html_parts.append('<br>')
+
+        paragraph_html.append(''.join(html_parts))
+
+    text = '<br>'.join(paragraph_html).strip()
+    return _normalize_fragment_markup(text)
+
+
+def _extract_table_cell_font(tc, scale_factor=1.0):
+    """Extract block-level font info from a table cell's first run."""
+    font = {}
+
+    tcPr = tc.find('a:tcPr', NAMESPACES)
+    if tcPr is not None:
+        anchor = tcPr.get('anchor')
+        if anchor == 't':
+            font['v_align'] = 'top'
+        elif anchor == 'ctr':
+            font['v_align'] = 'middle'
+        elif anchor == 'b':
+            font['v_align'] = 'bottom'
+
+    tx_body = tc.find('a:txBody', NAMESPACES)
+    if tx_body is not None:
+        para = tx_body.find('a:p', NAMESPACES)
+        if para is not None:
+            pPr = para.find('a:pPr', NAMESPACES)
+            if pPr is not None:
+                algn = pPr.get('algn')
+                if algn == 'l':
+                    font['align'] = 'left'
+                elif algn == 'ctr':
+                    font['align'] = 'center'
+                elif algn == 'r':
+                    font['align'] = 'right'
+
+            r = para.find('.//a:r', NAMESPACES)
+            if r is not None:
+                rPr = r.find('a:rPr', NAMESPACES)
+                if rPr is not None:
+                    sz = rPr.get('sz')
+                    if sz:
+                        points = int(sz) / 100
+                        font['font_size'] = round(points * 1.333 * scale_factor, 1)
+                    if rPr.get('b') == '1':
+                        font['bold'] = True
+                    if rPr.get('i') == '1':
+                        font['italic'] = True
+                    u_attr = rPr.get('u')
+                    if u_attr and u_attr != 'none':
+                        font['underline'] = True
+                    latin = rPr.find('a:latin', NAMESPACES)
+                    if latin is not None:
+                        typeface = latin.get('typeface')
+                        if typeface:
+                            font['font_name'] = typeface
+                    solidFill = rPr.find('a:solidFill', NAMESPACES)
+                    if solidFill is not None:
+                        srgb = solidFill.find('a:srgbClr', NAMESPACES)
+                        if srgb is not None:
+                            font['color'] = f"#{srgb.get('val')}"
+
+    return font if font else None
+
+
+def _extract_table_cell_fill(tc, theme_colors=None):
+    """Extract a table cell's solid fill color (hex) if present."""
+    tcPr = tc.find('a:tcPr', NAMESPACES)
+    if tcPr is None:
+        return None
+    # Direct child solidFill only (border fills live inside a:lnL/lnR/... )
+    solidFill = tcPr.find('a:solidFill', NAMESPACES)
+    if solidFill is None:
+        return None
+    srgb = solidFill.find('a:srgbClr', NAMESPACES)
+    if srgb is not None:
+        return f"#{srgb.get('val')}"
+    scheme = solidFill.find('a:schemeClr', NAMESPACES)
+    if scheme is not None:
+        return _resolve_scheme_color(scheme.get('val'), theme_colors)
+    return None
+
+
+def _extract_table_cell_borders(tc, theme_colors=None):
+    """Extract per-side border styling from a table cell's tcPr.
+
+    Returns a dict with any of 'left', 'right', 'top', 'bottom' keys, each a
+    dict of { width, color, dash }. Sides explicitly set to noFill are omitted.
+    """
+    tcPr = tc.find('a:tcPr', NAMESPACES)
+    if tcPr is None:
+        return None
+
+    dash_map = {
+        'dash': 'dash', 'dashDot': 'dashDot', 'lgDash': 'lgDash',
+        'lgDashDot': 'lgDashDot', 'sysDash': 'sysDash', 'sysDot': 'dot',
+        'dot': 'dot',
+    }
+    side_map = {'lnL': 'left', 'lnR': 'right', 'lnT': 'top', 'lnB': 'bottom'}
+    borders = {}
+    for tag, name in side_map.items():
+        ln = tcPr.find(f'a:{tag}', NAMESPACES)
+        if ln is None:
+            continue
+        # A line explicitly set to noFill means no visible border on that side.
+        if ln.find('a:noFill', NAMESPACES) is not None:
+            continue
+        side = {}
+        w = ln.get('w')
+        if w:
+            side['width'] = emu_to_px(int(w))
+        solidFill = ln.find('a:solidFill', NAMESPACES)
+        if solidFill is not None:
+            srgb = solidFill.find('a:srgbClr', NAMESPACES)
+            scheme = solidFill.find('a:schemeClr', NAMESPACES)
+            if srgb is not None:
+                side['color'] = f"#{srgb.get('val')}"
+            elif scheme is not None:
+                side['color'] = _resolve_scheme_color(scheme.get('val'), theme_colors)
+        prstDash = ln.find('a:prstDash', NAMESPACES)
+        if prstDash is not None:
+            dash_val = prstDash.get('val')
+            if dash_val and dash_val != 'solid':
+                side['dash'] = dash_map.get(dash_val, dash_val)
+        if side:
+            borders[name] = side
+
+    return borders if borders else None
+
+
+def parse_tables_from_slide(slide_xml_content, slide_width=None, slide_height=None,
+                            shape_z_indices=None, theme_colors=None):
+    """Parse all table (graphicFrame > a:tbl) elements from slide XML.
+
+    Tables in these presentations are used primarily for their uniform cell
+    borders to render grids (e.g. weekly calendars). The returned data captures
+    the grid geometry (column widths, row heights), per-cell text/font, fill,
+    borders, and merge spans so the grid can be reconstructed in MBS.
+
+    Returns:
+        Dict mapping shape ID to table data.
+    """
+    root = ET.fromstring(slide_xml_content)
+    tables = {}
+
+    # Scale factor for column widths, row heights, and font sizes (matches
+    # coordinate scaling used elsewhere).
+    if slide_width:
+        if slide_height is not None:
+            scale_factor, _, _ = get_canvas_transform(slide_width, slide_height)
+        else:
+            scale_factor = TARGET_CANVAS_WIDTH / slide_width
+    else:
+        scale_factor = 1.0
+
+    for gf in root.findall('.//p:graphicFrame', NAMESPACES):
+        tbl = gf.find('.//a:tbl', NAMESPACES)
+        if tbl is None:
+            continue  # graphicFrame without a table (e.g. chart, diagram)
+
+        nvPr = gf.find('p:nvGraphicFramePr', NAMESPACES)
+        cNvPr = nvPr.find('p:cNvPr', NAMESPACES) if nvPr is not None else None
+        if cNvPr is None:
+            continue
+        shape_id = cNvPr.get('id')
+        shape_name = cNvPr.get('name', '')
+        if not shape_id:
+            continue
+
+        # Position/size — graphicFrame uses p:xfrm (not a:xfrm)
+        layout = None
+        xfrm = gf.find('p:xfrm', NAMESPACES)
+        if xfrm is not None:
+            off = xfrm.find('a:off', NAMESPACES)
+            ext = xfrm.find('a:ext', NAMESPACES)
+            if off is not None and ext is not None:
+                x = int(off.get('x', 0)) / EMU_PER_PIXEL
+                y = int(off.get('y', 0)) / EMU_PER_PIXEL
+                width = int(ext.get('cx', 0)) / EMU_PER_PIXEL
+                height = int(ext.get('cy', 0)) / EMU_PER_PIXEL
+                if slide_width is not None:
+                    x, y, width, height = apply_canvas_to_layout(
+                        x, y, width, height, slide_width, slide_height
+                    )
+                layout = {
+                    'x': x, 'y': y, 'width': width, 'height': height, 'rotation': 0
+                }
+
+        # Column widths
+        grid = tbl.find('a:tblGrid', NAMESPACES)
+        col_widths = []
+        if grid is not None:
+            for col in grid.findall('a:gridCol', NAMESPACES):
+                w = col.get('w')
+                col_widths.append(
+                    round(int(w) / EMU_PER_PIXEL * scale_factor) if w else None
+                )
+
+        # Rows and cells
+        rows = tbl.findall('a:tr', NAMESPACES)
+        row_heights = []
+        cells = []
+        for tr in rows:
+            h = tr.get('h')
+            row_heights.append(
+                round(int(h) / EMU_PER_PIXEL * scale_factor) if h else None
+            )
+            row_cells = []
+            for tc in tr.findall('a:tc', NAMESPACES):
+                cell = {}
+                text = _get_text_from_table_cell(tc)
+                if text:
+                    cell['text'] = text
+                    font = _extract_table_cell_font(tc, scale_factor)
+                    if font:
+                        cell['font'] = font
+                fill = _extract_table_cell_fill(tc, theme_colors)
+                if fill:
+                    cell['fill'] = fill
+                borders = _extract_table_cell_borders(tc, theme_colors)
+                if borders:
+                    cell['borders'] = borders
+                # Merge spans
+                gs = tc.get('gridSpan')
+                if gs and int(gs) > 1:
+                    cell['col_span'] = int(gs)
+                rs = tc.get('rowSpan')
+                if rs and int(rs) > 1:
+                    cell['row_span'] = int(rs)
+                if tc.get('hMerge') == '1':
+                    cell['h_merge'] = True
+                if tc.get('vMerge') == '1':
+                    cell['v_merge'] = True
+                row_cells.append(cell)
+            cells.append(row_cells)
+
+        z_index = shape_z_indices.get(shape_id) if shape_z_indices else None
+
+        tables[shape_id] = {
+            'id': shape_id,
+            'name': shape_name,
+            'z_index': z_index,
+            'layout': layout,
+            'table': {
+                'rows': len(rows),
+                'cols': len(col_widths),
+                'col_widths': col_widths,
+                'row_heights': row_heights,
+                'cells': cells,
+            }
+        }
+
+    return tables
+
+
 def extract_shape_visual_data(shape, z_index, slide_xml_content=None, shape_id=None,
                               slide_width=None, theme_colors=None,
                               slide_height=None, group_xform=None):
@@ -2605,6 +2913,9 @@ def process_linked_slide(slide_num, prs, zf, slide_width, theme_colors, file_pat
     group_transforms = build_group_transforms(slide_xml)
     pictures = parse_pictures_from_slide(slide_xml, rid_to_image, slide_width, shape_z_indices, slide_height, group_transforms)
 
+    # Get all tables from this slide (grids used for calendars, etc.)
+    tables = parse_tables_from_slide(slide_xml, slide_width, slide_height, shape_z_indices, theme_colors)
+
     # Get slide hyperlink relationships (for resolving hlinksldjump)
     rid_to_target_slide = parse_slide_links_from_relationships(file_path, slide_num)
 
@@ -2768,6 +3079,24 @@ def process_linked_slide(slide_num, prs, zf, slide_width, theme_colors, file_pat
                 apply_motion_path_to_entry(entry, slide_width, slide_height)
             animation_sequence.append(entry)
             sequence_num += 1
+        elif shape_id in tables:
+            # Animated table (grid)
+            tbl_data = tables[shape_id]
+            entry = {
+                'sequence': sequence_num,
+                'shape_name': tbl_data['name'],
+                'shape_type': 'table',
+                'timing': anim_entry['timing']
+            }
+            if 'delay' in anim_entry and anim_entry['delay'] > 0:
+                entry['delay'] = anim_entry['delay']
+            if tbl_data.get('z_index') is not None:
+                entry['z_index'] = tbl_data['z_index']
+            if tbl_data.get('layout'):
+                entry['layout'] = tbl_data['layout']
+            entry['table'] = tbl_data['table']
+            animation_sequence.append(entry)
+            sequence_num += 1
     
     # Get static content (non-animated shapes)
     static_shapes = []
@@ -2832,6 +3161,21 @@ def process_linked_slide(slide_num, prs, zf, slide_width, theme_colors, file_pat
                 static_entry['layout'] = pic['layout']
             if pic.get('line'):
                 static_entry['line'] = pic['line']
+            static_shapes.append(static_entry)
+    
+    # Add static tables (non-animated grids)
+    for tbl_id, tbl_data in tables.items():
+        if tbl_id not in animated_ids:
+            static_entry = {
+                'shape_name': tbl_data['name'],
+                'shape_type': 'table',
+                'static': True
+            }
+            if tbl_data.get('z_index') is not None:
+                static_entry['z_index'] = tbl_data['z_index']
+            if tbl_data.get('layout'):
+                static_entry['layout'] = tbl_data['layout']
+            static_entry['table'] = tbl_data['table']
             static_shapes.append(static_entry)
     
     slide_content = {
@@ -2958,6 +3302,9 @@ def save_presentation_structure(prs, file_path):
                 rid_to_image = parse_slide_relationships(file_path, slide_num)
                 group_transforms = build_group_transforms(slide_xml)
                 pictures = parse_pictures_from_slide(slide_xml, rid_to_image, slide_width, shape_z_indices, slide_height, group_transforms)
+                
+                # Get all tables from this slide (grids used for calendars, etc.)
+                tables = parse_tables_from_slide(slide_xml, slide_width, slide_height, shape_z_indices, theme_colors)
                 
                 # Get slide link relationships for resolving hlinksldjump
                 rid_to_target_slide = parse_slide_links_from_relationships(file_path, slide_num)
@@ -3130,6 +3477,25 @@ def save_presentation_structure(prs, file_path):
                         
                         animation_sequence.append(entry)
                         sequence_num += 1
+                    elif shape_id in tables:
+                        # Animated table (grid)
+                        tbl_data = tables[shape_id]
+                        entry = {
+                            'sequence': sequence_num,
+                            'shape_name': tbl_data['name'],
+                            'shape_type': 'table',
+                            'timing': anim_entry['timing']
+                        }
+                        if 'delay' in anim_entry and anim_entry['delay'] > 0:
+                            entry['delay'] = anim_entry['delay']
+                        if tbl_data.get('z_index') is not None:
+                            entry['z_index'] = tbl_data['z_index']
+                        if tbl_data.get('layout'):
+                            entry['layout'] = tbl_data['layout']
+                        entry['table'] = tbl_data['table']
+                        
+                        animation_sequence.append(entry)
+                        sequence_num += 1
                 
                 # Also get shapes that might not be animated (static content)
                 # Build a set of ALL animated shape IDs (including those in animated groups)
@@ -3232,6 +3598,21 @@ def save_presentation_structure(prs, file_path):
                             static_entry['layout'] = pic['layout']
                         if pic.get('line'):
                             static_entry['line'] = pic['line']
+                        static_shapes.append(static_entry)
+                
+                # Add static tables (non-animated grids)
+                for tbl_id, tbl_data in tables.items():
+                    if tbl_id not in animated_ids:
+                        static_entry = {
+                            'shape_name': tbl_data['name'],
+                            'shape_type': 'table',
+                            'static': True
+                        }
+                        if tbl_data.get('z_index') is not None:
+                            static_entry['z_index'] = tbl_data['z_index']
+                        if tbl_data.get('layout'):
+                            static_entry['layout'] = tbl_data['layout']
+                        static_entry['table'] = tbl_data['table']
                         static_shapes.append(static_entry)
                 
                 slide_info = {

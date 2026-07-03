@@ -1946,6 +1946,467 @@
             "id": 4,
             "name": "Exodus12"
           }
+        },
+        {
+          "shape_name": "Table 29",
+          "shape_type": "table",
+          "static": true,
+          "z_index": 0,
+          "layout": {
+            "x": 80,
+            "y": 14,
+            "width": 801,
+            "height": 499,
+            "rotation": 0
+          },
+          "table": {
+            "rows": 2,
+            "cols": 9,
+            "col_widths": [
+              73,
+              75,
+              78,
+              83,
+              97,
+              100,
+              98,
+              98,
+              100
+            ],
+            "row_heights": [
+              61,
+              438
+            ],
+            "cells": [
+              [
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Tue</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Wed</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Thurs</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 24.2,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Fri</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Sat</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Sun</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Mon</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                }
+              ],
+              [
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                }
+              ]
+            ]
+          }
         }
       ]
     },
@@ -2905,6 +3366,476 @@
             "id": 4,
             "name": "Exodus12"
           }
+        },
+        {
+          "shape_name": "Table 2",
+          "shape_type": "table",
+          "static": true,
+          "z_index": 0,
+          "layout": {
+            "x": 81,
+            "y": 14,
+            "width": 802,
+            "height": 500,
+            "rotation": 0
+          },
+          "table": {
+            "rows": 2,
+            "cols": 9,
+            "col_widths": [
+              73,
+              75,
+              78,
+              83,
+              100,
+              99,
+              100,
+              97,
+              98
+            ],
+            "row_heights": [
+              61,
+              439
+            ],
+            "cells": [
+              [
+                {
+                  "text": "<strong>Sun</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Tue</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Wed</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Thurs</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 24.2,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Fri</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Sat</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Sun</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Mon</strong>",
+                  "font": {
+                    "v_align": "bottom",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                }
+              ],
+              [
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                }
+              ]
+            ]
+          }
         }
       ]
     }
@@ -3067,6 +3998,386 @@
         },
         {
           "sequence": 8,
+          "shape_name": "Table 3",
+          "shape_type": "table",
+          "timing": "with",
+          "z_index": 0,
+          "layout": {
+            "x": 236,
+            "y": 80,
+            "width": 633,
+            "height": 420,
+            "rotation": 0
+          },
+          "table": {
+            "rows": 2,
+            "cols": 7,
+            "col_widths": [
+              75,
+              78,
+              100,
+              100,
+              100,
+              97,
+              83
+            ],
+            "row_heights": [
+              54,
+              367
+            ],
+            "cells": [
+              [
+                {
+                  "text": "<strong>Mon</strong>",
+                  "font": {
+                    "v_align": "middle",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Tue</strong>",
+                  "font": {
+                    "v_align": "middle",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Wed</strong>",
+                  "font": {
+                    "v_align": "middle",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Thurs</strong>",
+                  "font": {
+                    "v_align": "middle",
+                    "align": "center",
+                    "font_size": 24.2,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Fri</strong>",
+                  "font": {
+                    "v_align": "middle",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Sat</strong>",
+                  "font": {
+                    "v_align": "middle",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "text": "<strong>Sun</strong>",
+                  "font": {
+                    "v_align": "middle",
+                    "align": "center",
+                    "font_size": 25.0,
+                    "bold": true,
+                    "font_name": "Arial",
+                    "color": "#000000"
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                }
+              ],
+              [
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                },
+                {
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000"
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000"
+                    }
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "sequence": 9,
           "shape_name": "Text Box 16",
           "text": "<strong>Matthew 28      </strong>",
           "timing": "click",
@@ -3091,7 +4402,7 @@
           }
         },
         {
-          "sequence": 9,
+          "sequence": 10,
           "shape_name": "Text Box 15",
           "text": "- Sunday - dawn - Christ is gone",
           "timing": "click",
@@ -3109,7 +4420,7 @@
           }
         },
         {
-          "sequence": 10,
+          "sequence": 11,
           "shape_name": "Text Box 39",
           "text": "<strong>Dawn</strong>",
           "timing": "after",
@@ -3133,7 +4444,7 @@
           }
         },
         {
-          "sequence": 11,
+          "sequence": 12,
           "shape_name": "Text Box 39",
           "text": "<strong>Empty</strong><br><strong>Tomb</strong>",
           "timing": "with",
@@ -3154,7 +4465,7 @@
           }
         },
         {
-          "sequence": 12,
+          "sequence": 13,
           "shape_name": "Text Box 16",
           "text": "<strong>Matthew 27     </strong>",
           "timing": "click",
@@ -3179,7 +4490,7 @@
           }
         },
         {
-          "sequence": 13,
+          "sequence": 14,
           "shape_name": "Text Box 17",
           "text": "- Noon nailed to cross - 3<sup>pm</sup> death - <br>    6<sup>pm</sup> off cross",
           "timing": "click",
@@ -3198,7 +4509,7 @@
           "is_scripture": true
         },
         {
-          "sequence": 14,
+          "sequence": 15,
           "shape_name": "Rectangle 65",
           "text": "<strong>John 19:31</strong>",
           "timing": "click",
@@ -3223,7 +4534,7 @@
           }
         },
         {
-          "sequence": 15,
+          "sequence": 16,
           "shape_name": "Text Box 18",
           "text": "- High Sabbath",
           "timing": "click",
@@ -3241,7 +4552,7 @@
           }
         },
         {
-          "sequence": 16,
+          "sequence": 17,
           "shape_name": "TextBox 31",
           "text": "<strong>What day was Christ</strong><br><strong>Crucified?</strong>",
           "timing": "click",
@@ -3267,7 +4578,7 @@
           }
         },
         {
-          "sequence": 17,
+          "sequence": 18,
           "shape_name": "Text Box 21",
           "text": "Follow the Pattern",
           "timing": "click",
@@ -3286,7 +4597,7 @@
           }
         },
         {
-          "sequence": 18,
+          "sequence": 19,
           "shape_name": "Text Box 23",
           "text": "<strong>What day is Lamb Taken?</strong>",
           "timing": "click",
@@ -3310,7 +4621,7 @@
           }
         },
         {
-          "sequence": 19,
+          "sequence": 20,
           "shape_name": "Text Box 12",
           "text": "- Lamb Taken on 10<sup>th</sup> Day",
           "timing": "click",
@@ -3331,7 +4642,7 @@
           }
         },
         {
-          "sequence": 20,
+          "sequence": 21,
           "shape_name": "TextBox 4",
           "text": "<strong>1</strong>",
           "timing": "click",
@@ -3351,7 +4662,7 @@
           }
         },
         {
-          "sequence": 21,
+          "sequence": 22,
           "kind": "exit",
           "shape_name": "TextBox 4",
           "timing": "after",
@@ -3360,7 +4671,7 @@
           "exit_preset_subtype": "0"
         },
         {
-          "sequence": 22,
+          "sequence": 23,
           "shape_name": "TextBox 5",
           "text": "<strong>2</strong>",
           "timing": "after",
@@ -3380,7 +4691,7 @@
           }
         },
         {
-          "sequence": 23,
+          "sequence": 24,
           "kind": "exit",
           "shape_name": "TextBox 5",
           "timing": "after",
@@ -3389,7 +4700,7 @@
           "exit_preset_subtype": "0"
         },
         {
-          "sequence": 24,
+          "sequence": 25,
           "shape_name": "TextBox 6",
           "text": "<strong>3</strong>",
           "timing": "after",
@@ -3409,7 +4720,7 @@
           }
         },
         {
-          "sequence": 25,
+          "sequence": 26,
           "kind": "exit",
           "shape_name": "TextBox 6",
           "timing": "after",
@@ -3418,7 +4729,7 @@
           "exit_preset_subtype": "0"
         },
         {
-          "sequence": 26,
+          "sequence": 27,
           "shape_name": "TextBox 7",
           "text": "<strong>4</strong>",
           "timing": "after",
@@ -3438,7 +4749,7 @@
           }
         },
         {
-          "sequence": 27,
+          "sequence": 28,
           "kind": "exit",
           "shape_name": "TextBox 7",
           "timing": "after",
@@ -3447,7 +4758,7 @@
           "exit_preset_subtype": "0"
         },
         {
-          "sequence": 28,
+          "sequence": 29,
           "shape_name": "TextBox 8",
           "text": "<strong>5</strong>",
           "timing": "after",
@@ -3467,7 +4778,7 @@
           }
         },
         {
-          "sequence": 29,
+          "sequence": 30,
           "kind": "exit",
           "shape_name": "TextBox 8",
           "timing": "after",
@@ -3476,7 +4787,7 @@
           "exit_preset_subtype": "0"
         },
         {
-          "sequence": 30,
+          "sequence": 31,
           "shape_name": "TextBox 9",
           "text": "<strong>6</strong>",
           "timing": "after",
@@ -3496,7 +4807,7 @@
           }
         },
         {
-          "sequence": 31,
+          "sequence": 32,
           "kind": "exit",
           "shape_name": "TextBox 9",
           "timing": "after",
@@ -3505,7 +4816,7 @@
           "exit_preset_subtype": "0"
         },
         {
-          "sequence": 32,
+          "sequence": 33,
           "shape_name": "TextBox 10",
           "text": "<strong>7</strong>",
           "timing": "after",
@@ -3525,7 +4836,7 @@
           }
         },
         {
-          "sequence": 33,
+          "sequence": 34,
           "kind": "exit",
           "shape_name": "TextBox 10",
           "timing": "after",
@@ -3534,7 +4845,7 @@
           "exit_preset_subtype": "0"
         },
         {
-          "sequence": 34,
+          "sequence": 35,
           "shape_name": "TextBox 11",
           "text": "<strong>8</strong>",
           "timing": "after",
@@ -3554,7 +4865,7 @@
           }
         },
         {
-          "sequence": 35,
+          "sequence": 36,
           "kind": "exit",
           "shape_name": "TextBox 11",
           "timing": "after",
@@ -3563,7 +4874,7 @@
           "exit_preset_subtype": "0"
         },
         {
-          "sequence": 36,
+          "sequence": 37,
           "shape_name": "TextBox 12",
           "text": "<strong>9</strong>",
           "timing": "after",
@@ -3583,7 +4894,7 @@
           }
         },
         {
-          "sequence": 37,
+          "sequence": 38,
           "kind": "exit",
           "shape_name": "TextBox 12",
           "timing": "after",
@@ -3592,7 +4903,7 @@
           "exit_preset_subtype": "0"
         },
         {
-          "sequence": 38,
+          "sequence": 39,
           "shape_name": "TextBox 38",
           "text": "<strong>10</strong><sup>th</sup>",
           "timing": "after",
@@ -3608,7 +4919,7 @@
           "is_scripture": true
         },
         {
-          "sequence": 39,
+          "sequence": 40,
           "shape_name": "TextBox 14",
           "text": "<strong>Lamb Taken</strong>",
           "timing": "with",
@@ -3633,7 +4944,7 @@
           }
         },
         {
-          "sequence": 40,
+          "sequence": 41,
           "shape_name": "TextBox 70",
           "text": "Prepare the Passover (1<sup>st</sup> Day of Feast of Unleaven Bread)<br>Jesus retires to Garden Gethsemane<br>Prays to \"let this cup pass\"<br>Judas betrays w/ kiss<br>Peter cuts off ear<br>Jesus taken before high priest @ Sanhedrin<br>Pilates wife has dream<br>Peter denies Christ 3 times<br>Jesus taken to Pilate in early morning<br>Pilate offers Jesus or Barabas<br>",
           "timing": "click",
@@ -3653,7 +4964,7 @@
           "is_scripture": true
         },
         {
-          "sequence": 41,
+          "sequence": 42,
           "shape_name": "TextBox 68",
           "text": "<strong>Why is Pilate setting</strong><br><strong>a prisoner free?</strong>",
           "timing": "click",
@@ -3675,7 +4986,7 @@
           }
         },
         {
-          "sequence": 42,
+          "sequence": 43,
           "shape_name": "Rectangle 71",
           "text": "<strong>debts canceled,  </strong><br><strong>prisoners freed</strong>",
           "timing": "click",
@@ -3698,7 +5009,7 @@
           }
         },
         {
-          "sequence": 43,
+          "sequence": 44,
           "shape_name": "Text Box 79",
           "text": "<strong>High Sabbath,</strong><br><strong>Year of Jubilee.</strong>",
           "timing": "click",
@@ -3727,7 +5038,7 @@
           }
         },
         {
-          "sequence": 44,
+          "sequence": 45,
           "shape_name": "Line 33",
           "timing": "click",
           "z_index": 22,
@@ -3763,7 +5074,7 @@
           }
         },
         {
-          "sequence": 45,
+          "sequence": 46,
           "kind": "exit",
           "shape_name": "TextBox 70",
           "timing": "with",
@@ -3772,7 +5083,7 @@
           "exit_preset_subtype": "0"
         },
         {
-          "sequence": 46,
+          "sequence": 47,
           "kind": "exit",
           "shape_name": "TextBox 68",
           "timing": "with",
@@ -3781,7 +5092,7 @@
           "exit_preset_subtype": "0"
         },
         {
-          "sequence": 47,
+          "sequence": 48,
           "shape_name": "TextBox 63",
           "text": "<strong>Rooster</strong><br><strong>Crows</strong>",
           "timing": "after",
@@ -3802,7 +5113,7 @@
           }
         },
         {
-          "sequence": 48,
+          "sequence": 49,
           "shape_name": "Text Box 11",
           "text": "<strong>12 Noon</strong><br><strong>On Cross</strong>",
           "timing": "click",
@@ -3823,7 +5134,7 @@
           }
         },
         {
-          "sequence": 49,
+          "sequence": 50,
           "shape_name": "Rectangle 30",
           "text": "<strong>3pm </strong><br><strong>Death</strong>",
           "timing": "with",
@@ -3844,7 +5155,7 @@
           }
         },
         {
-          "sequence": 50,
+          "sequence": 51,
           "shape_name": "Rectangle 69",
           "text": "<strong>6</strong>pm<br><strong>------------</strong><br><strong>off cross</strong>",
           "timing": "with",
@@ -3865,7 +5176,7 @@
           }
         },
         {
-          "sequence": 51,
+          "sequence": 52,
           "shape_name": "Text Box 30",
           "text": "<strong>Midnight burial</strong><br><strong>\tBegin Counting Nights</strong>",
           "timing": "click",
@@ -3886,7 +5197,7 @@
           }
         },
         {
-          "sequence": 52,
+          "sequence": 53,
           "shape_name": "Rectangle 24",
           "timing": "after",
           "z_index": 18,
@@ -3901,7 +5212,7 @@
           "fill": "#000000"
         },
         {
-          "sequence": 53,
+          "sequence": 54,
           "shape_name": "Text Box 23",
           "text": "<strong>½</strong><br><strong>Night</strong>",
           "timing": "after",
@@ -3924,7 +5235,7 @@
           }
         },
         {
-          "sequence": 54,
+          "sequence": 55,
           "shape_name": "Rectangle 46",
           "timing": "after",
           "z_index": 37,
@@ -3939,7 +5250,7 @@
           "fill": "#000000"
         },
         {
-          "sequence": 55,
+          "sequence": 56,
           "shape_name": "Text Box 13",
           "text": "<strong>6</strong>am",
           "timing": "with",
@@ -3959,7 +5270,7 @@
           }
         },
         {
-          "sequence": 56,
+          "sequence": 57,
           "shape_name": "Rectangle 16",
           "timing": "click",
           "z_index": 13,
@@ -3974,7 +5285,7 @@
           "fill": "#33CCFF"
         },
         {
-          "sequence": 57,
+          "sequence": 58,
           "shape_name": "Text Box 27",
           "text": "<strong>1</strong>",
           "timing": "after",
@@ -3995,7 +5306,7 @@
           }
         },
         {
-          "sequence": 58,
+          "sequence": 59,
           "shape_name": "Text Box 18",
           "text": "<strong>6</strong>pm",
           "timing": "after",
@@ -4016,7 +5327,7 @@
           }
         },
         {
-          "sequence": 59,
+          "sequence": 60,
           "shape_name": "Rectangle 20",
           "timing": "click",
           "z_index": 16,
@@ -4031,7 +5342,7 @@
           "fill": "#000000"
         },
         {
-          "sequence": 60,
+          "sequence": 61,
           "shape_name": "Text Box 25",
           "text": "<strong>1</strong>",
           "timing": "after",
@@ -4053,7 +5364,7 @@
           }
         },
         {
-          "sequence": 61,
+          "sequence": 62,
           "shape_name": "Rectangle 44",
           "timing": "after",
           "z_index": 35,
@@ -4068,7 +5379,7 @@
           "fill": "#000000"
         },
         {
-          "sequence": 62,
+          "sequence": 63,
           "shape_name": "Text Box 15",
           "text": "<strong>6</strong>am",
           "timing": "after",
@@ -4090,7 +5401,7 @@
           }
         },
         {
-          "sequence": 63,
+          "sequence": 64,
           "shape_name": "Rectangle 17",
           "timing": "click",
           "z_index": 14,
@@ -4105,7 +5416,7 @@
           "fill": "#33CCFF"
         },
         {
-          "sequence": 64,
+          "sequence": 65,
           "shape_name": "Text Box 26",
           "text": "<strong>2</strong>",
           "timing": "after",
@@ -4126,7 +5437,7 @@
           }
         },
         {
-          "sequence": 65,
+          "sequence": 66,
           "shape_name": "Text Box 17",
           "text": "<strong>6</strong>pm",
           "timing": "after",
@@ -4147,7 +5458,7 @@
           }
         },
         {
-          "sequence": 66,
+          "sequence": 67,
           "shape_name": "Rectangle 21",
           "timing": "click",
           "z_index": 17,
@@ -4162,7 +5473,7 @@
           "fill": "#000000"
         },
         {
-          "sequence": 67,
+          "sequence": 68,
           "shape_name": "Text Box 31",
           "text": "<strong>1 </strong>",
           "timing": "after",
@@ -4184,7 +5495,7 @@
           }
         },
         {
-          "sequence": 68,
+          "sequence": 69,
           "shape_name": "Rectangle 43",
           "timing": "after",
           "z_index": 34,
@@ -4199,7 +5510,7 @@
           "fill": "#000000"
         },
         {
-          "sequence": 69,
+          "sequence": 70,
           "shape_name": "Text Box 16",
           "text": "<strong>6</strong>am",
           "timing": "after",
@@ -4221,7 +5532,7 @@
           }
         },
         {
-          "sequence": 70,
+          "sequence": 71,
           "shape_name": "Rectangle 15",
           "timing": "click",
           "z_index": 12,
@@ -4236,7 +5547,7 @@
           "fill": "#33CCFF"
         },
         {
-          "sequence": 71,
+          "sequence": 72,
           "shape_name": "Text Box 32",
           "text": "<strong>3</strong><br><sup>Days</sup>",
           "timing": "after",
@@ -4257,7 +5568,7 @@
           "is_scripture": true
         },
         {
-          "sequence": 72,
+          "sequence": 73,
           "shape_name": "Text Box 30",
           "text": "<strong>6</strong>pm",
           "timing": "after",
@@ -4278,7 +5589,7 @@
           }
         },
         {
-          "sequence": 73,
+          "sequence": 74,
           "shape_name": "Rectangle 18",
           "timing": "click",
           "z_index": 15,
@@ -4293,7 +5604,7 @@
           "fill": "#000000"
         },
         {
-          "sequence": 74,
+          "sequence": 75,
           "shape_name": "Text Box 23",
           "text": "<strong>½ =</strong>",
           "timing": "after",
@@ -4315,7 +5626,7 @@
           }
         },
         {
-          "sequence": 75,
+          "sequence": 76,
           "shape_name": "Rectangle 72",
           "text": "<strong> 3 Nights</strong>",
           "timing": "with",
@@ -4336,7 +5647,7 @@
           }
         },
         {
-          "sequence": 76,
+          "sequence": 77,
           "shape_name": "Text Box 13",
           "text": "- Left Egypt after midnight",
           "timing": "click",
@@ -4354,7 +5665,7 @@
           }
         },
         {
-          "sequence": 77,
+          "sequence": 78,
           "shape_name": "Straight Arrow Connector 22",
           "timing": "after",
           "z_index": 69,
@@ -4395,7 +5706,7 @@
           }
         },
         {
-          "sequence": 78,
+          "sequence": 79,
           "shape_name": "TextBox 19",
           "text": "<strong>\"Out of</strong><br><strong>Egypt I</strong><br><strong>called</strong><br><strong>my son.\"</strong><br><strong>Hosea 11:1</strong>",
           "timing": "after",
@@ -4417,7 +5728,7 @@
           }
         },
         {
-          "sequence": 79,
+          "sequence": 80,
           "shape_name": "Text Box 53",
           "text": "<strong>Does this teaching follow the facts of the Passover?</strong>",
           "timing": "click",
