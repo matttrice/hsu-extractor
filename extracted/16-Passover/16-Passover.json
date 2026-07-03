@@ -1,6 +1,6 @@
 {
-  "file_path": "~/repos/hsu-pptx/15-Passover.pptx",
-  "file_name": "15-Passover.pptx",
+  "file_path": "~/repos/hsu-pptx/16-Passover.pptx",
+  "file_name": "16-Passover.pptx",
   "total_slides": 5,
   "total_custom_shows": 11,
   "total_linked_slides": 14,
@@ -13,7 +13,7 @@
     "height": 540
   },
   "scale_factor": 0.625,
-  "images_folder": "15-Passover",
+  "images_folder": "16-Passover",
   "custom_shows": {
     "0": {
       "name": "Matthew28",
@@ -1049,7 +1049,7 @@
           "sequence": 3,
           "shape_name": "Rectangle 23",
           "timing": "click",
-          "text": "<strong>3</strong><sup>pm </sup><br><strong>Death</strong>",
+          "text": "<strong>3</strong>pm<sup> </sup><br><strong>Death</strong>",
           "z_index": 19,
           "shape_type": "rectangle (1)",
           "layout": {
@@ -1069,7 +1069,7 @@
           "sequence": 4,
           "shape_name": "Rectangle 24",
           "timing": "click",
-          "text": "<strong>6</strong><sup>pm</sup> <br><strong>off</strong><br><strong> cross</strong><br><strong>buried</strong>",
+          "text": "<strong>6</strong>pm <br><strong>off</strong><br><strong> cross</strong><br><strong>buried</strong>",
           "z_index": 37,
           "shape_type": "rectangle (1)",
           "layout": {
@@ -1082,9 +1082,10 @@
           "font": {
             "v_align": "middle",
             "align": "center",
+            "font_size": 26.7,
+            "bold": true,
             "wrap": true
-          },
-          "is_scripture": true
+          }
         },
         {
           "sequence": 5,
@@ -1255,7 +1256,7 @@
           "sequence": 14,
           "shape_name": "Text Box 18",
           "timing": "after",
-          "text": "<strong>6</strong><sup>pm</sup>",
+          "text": "<strong>6</strong>pm",
           "z_index": 10,
           "shape_type": "text_box",
           "layout": {
@@ -1267,9 +1268,10 @@
           },
           "font": {
             "v_align": "middle",
-            "align": "center"
-          },
-          "is_scripture": true
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true
+          }
         },
         {
           "sequence": 15,
@@ -1391,7 +1393,7 @@
           "sequence": 21,
           "shape_name": "Text Box 17",
           "timing": "after",
-          "text": "<strong>6</strong><sup>pm</sup>",
+          "text": "<strong>6</strong>pm",
           "z_index": 9,
           "shape_type": "text_box",
           "layout": {
@@ -1403,9 +1405,10 @@
           },
           "font": {
             "v_align": "middle",
-            "align": "center"
-          },
-          "is_scripture": true
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true
+          }
         },
         {
           "sequence": 22,
@@ -1533,7 +1536,7 @@
           "sequence": 28,
           "shape_name": "Text Box 30",
           "timing": "with",
-          "text": "<strong>6</strong><sup>pm</sup>",
+          "text": "<strong>6</strong>pm",
           "z_index": 16,
           "shape_type": "text_box",
           "layout": {
@@ -1545,9 +1548,10 @@
           },
           "font": {
             "v_align": "middle",
-            "align": "center"
-          },
-          "is_scripture": true
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true
+          }
         },
         {
           "sequence": 29,
@@ -1571,7 +1575,7 @@
           "sequence": 30,
           "shape_name": "Text Box 36",
           "timing": "with",
-          "text": "<strong>Explanation: <em> 3days - 3nights</em></strong><br><strong><em>\t\tare figurative.</em></strong>",
+          "text": "Explanation: <em> 3 days - 3nights</em><br><strong><em>\t\tare figurative.</em></strong>",
           "z_index": 32,
           "shape_type": "text_box",
           "layout": {
@@ -1588,7 +1592,6 @@
           "font": {
             "wrap": true,
             "font_size": 20.0,
-            "bold": true,
             "color": "#000000"
           }
         }
@@ -2031,7 +2034,7 @@
           "sequence": 4,
           "shape_name": "Rectangle 25",
           "timing": "click",
-          "text": "<strong>6</strong><sup>pm</sup><br><strong>Off cross</strong><br><strong>buried</strong>",
+          "text": "<strong>6</strong>pm<br><strong>Off cross</strong><br><strong>buried</strong>",
           "z_index": 35,
           "shape_type": "rectangle (1)",
           "layout": {
@@ -2044,9 +2047,10 @@
           "font": {
             "v_align": "middle",
             "align": "center",
+            "font_size": 26.7,
+            "bold": true,
             "wrap": true
-          },
-          "is_scripture": true
+          }
         },
         {
           "sequence": 5,
@@ -2195,21 +2199,22 @@
           "sequence": 13,
           "shape_name": "Text Box 18",
           "timing": "after",
-          "text": "<strong>6</strong><sup>pm</sup>",
+          "text": "<strong>6</strong>pm",
           "z_index": 9,
           "shape_type": "text_box",
           "layout": {
-            "x": 508,
+            "x": 502,
             "y": 288,
-            "width": 56,
+            "width": 68,
             "height": 40,
             "rotation": 0
           },
           "font": {
             "v_align": "middle",
-            "align": "center"
-          },
-          "is_scripture": true
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true
+          }
         },
         {
           "sequence": 14,
@@ -2325,21 +2330,22 @@
           "sequence": 20,
           "shape_name": "Text Box 17",
           "timing": "after",
-          "text": "<strong>6</strong><sup>pm</sup>",
+          "text": "<strong>6</strong>pm",
           "z_index": 8,
           "shape_type": "text_box",
           "layout": {
-            "x": 607,
+            "x": 601,
             "y": 288,
-            "width": 56,
+            "width": 68,
             "height": 40,
             "rotation": 0
           },
           "font": {
             "v_align": "middle",
-            "align": "center"
-          },
-          "is_scripture": true
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true
+          }
         },
         {
           "sequence": 21,
@@ -2461,21 +2467,22 @@
           "sequence": 27,
           "shape_name": "Text Box 30",
           "timing": "after",
-          "text": "<strong>6</strong><sup>pm</sup>",
+          "text": "<strong>6</strong>pm",
           "z_index": 15,
           "shape_type": "text_box",
           "layout": {
-            "x": 705,
+            "x": 699,
             "y": 288,
-            "width": 56,
+            "width": 68,
             "height": 40,
             "rotation": 0
           },
           "font": {
             "v_align": "middle",
-            "align": "center"
-          },
-          "is_scripture": true
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true
+          }
         },
         {
           "sequence": 28,
@@ -2911,7 +2918,7 @@
           "shape_name": "Text Box 8",
           "text": "<strong>Exodus 12</strong>",
           "timing": "click",
-          "z_index": 65,
+          "z_index": 64,
           "shape_type": "text_box",
           "layout": {
             "x": 95,
@@ -3345,6 +3352,15 @@
         },
         {
           "sequence": 21,
+          "kind": "exit",
+          "shape_name": "TextBox 4",
+          "timing": "after",
+          "exit_effect": "fade",
+          "exit_preset_id": "10",
+          "exit_preset_subtype": "0"
+        },
+        {
+          "sequence": 22,
           "shape_name": "TextBox 5",
           "text": "<strong>2</strong>",
           "timing": "after",
@@ -3364,7 +3380,16 @@
           }
         },
         {
-          "sequence": 22,
+          "sequence": 23,
+          "kind": "exit",
+          "shape_name": "TextBox 5",
+          "timing": "after",
+          "exit_effect": "fade",
+          "exit_preset_id": "10",
+          "exit_preset_subtype": "0"
+        },
+        {
+          "sequence": 24,
           "shape_name": "TextBox 6",
           "text": "<strong>3</strong>",
           "timing": "after",
@@ -3384,7 +3409,16 @@
           }
         },
         {
-          "sequence": 23,
+          "sequence": 25,
+          "kind": "exit",
+          "shape_name": "TextBox 6",
+          "timing": "after",
+          "exit_effect": "fade",
+          "exit_preset_id": "10",
+          "exit_preset_subtype": "0"
+        },
+        {
+          "sequence": 26,
           "shape_name": "TextBox 7",
           "text": "<strong>4</strong>",
           "timing": "after",
@@ -3404,7 +3438,16 @@
           }
         },
         {
-          "sequence": 24,
+          "sequence": 27,
+          "kind": "exit",
+          "shape_name": "TextBox 7",
+          "timing": "after",
+          "exit_effect": "fade",
+          "exit_preset_id": "10",
+          "exit_preset_subtype": "0"
+        },
+        {
+          "sequence": 28,
           "shape_name": "TextBox 8",
           "text": "<strong>5</strong>",
           "timing": "after",
@@ -3424,7 +3467,16 @@
           }
         },
         {
-          "sequence": 25,
+          "sequence": 29,
+          "kind": "exit",
+          "shape_name": "TextBox 8",
+          "timing": "after",
+          "exit_effect": "fade",
+          "exit_preset_id": "10",
+          "exit_preset_subtype": "0"
+        },
+        {
+          "sequence": 30,
           "shape_name": "TextBox 9",
           "text": "<strong>6</strong>",
           "timing": "after",
@@ -3444,7 +3496,16 @@
           }
         },
         {
-          "sequence": 26,
+          "sequence": 31,
+          "kind": "exit",
+          "shape_name": "TextBox 9",
+          "timing": "after",
+          "exit_effect": "fade",
+          "exit_preset_id": "10",
+          "exit_preset_subtype": "0"
+        },
+        {
+          "sequence": 32,
           "shape_name": "TextBox 10",
           "text": "<strong>7</strong>",
           "timing": "after",
@@ -3464,7 +3525,16 @@
           }
         },
         {
-          "sequence": 27,
+          "sequence": 33,
+          "kind": "exit",
+          "shape_name": "TextBox 10",
+          "timing": "after",
+          "exit_effect": "fade",
+          "exit_preset_id": "10",
+          "exit_preset_subtype": "0"
+        },
+        {
+          "sequence": 34,
           "shape_name": "TextBox 11",
           "text": "<strong>8</strong>",
           "timing": "after",
@@ -3484,7 +3554,16 @@
           }
         },
         {
-          "sequence": 28,
+          "sequence": 35,
+          "kind": "exit",
+          "shape_name": "TextBox 11",
+          "timing": "after",
+          "exit_effect": "fade",
+          "exit_preset_id": "10",
+          "exit_preset_subtype": "0"
+        },
+        {
+          "sequence": 36,
           "shape_name": "TextBox 12",
           "text": "<strong>9</strong>",
           "timing": "after",
@@ -3504,7 +3583,16 @@
           }
         },
         {
-          "sequence": 29,
+          "sequence": 37,
+          "kind": "exit",
+          "shape_name": "TextBox 12",
+          "timing": "after",
+          "exit_effect": "fade",
+          "exit_preset_id": "10",
+          "exit_preset_subtype": "0"
+        },
+        {
+          "sequence": 38,
           "shape_name": "TextBox 38",
           "text": "<strong>10</strong><sup>th</sup>",
           "timing": "after",
@@ -3520,11 +3608,11 @@
           "is_scripture": true
         },
         {
-          "sequence": 30,
+          "sequence": 39,
           "shape_name": "TextBox 14",
           "text": "<strong>Lamb Taken</strong>",
           "timing": "with",
-          "z_index": 69,
+          "z_index": 68,
           "shape_type": "text_box",
           "layout": {
             "x": 306,
@@ -3545,16 +3633,16 @@
           }
         },
         {
-          "sequence": 31,
+          "sequence": 40,
           "shape_name": "TextBox 70",
           "text": "Prepare the Passover (1<sup>st</sup> Day of Feast of Unleaven Bread)<br>Jesus retires to Garden Gethsemane<br>Prays to \"let this cup pass\"<br>Judas betrays w/ kiss<br>Peter cuts off ear<br>Jesus taken before high priest @ Sanhedrin<br>Pilates wife has dream<br>Peter denies Christ 3 times<br>Jesus taken to Pilate in early morning<br>Pilate offers Jesus or Barabas<br>",
           "timing": "click",
-          "z_index": 66,
+          "z_index": 65,
           "shape_type": "text_box",
           "layout": {
             "x": 390,
             "y": 133,
-            "width": 367,
+            "width": 395,
             "height": 233,
             "rotation": 0
           },
@@ -3565,11 +3653,11 @@
           "is_scripture": true
         },
         {
-          "sequence": 32,
+          "sequence": 41,
           "shape_name": "TextBox 68",
           "text": "<strong>Why is Pilate setting</strong><br><strong>a prisoner free?</strong>",
           "timing": "click",
-          "z_index": 67,
+          "z_index": 66,
           "shape_type": "text_box",
           "layout": {
             "x": 390,
@@ -3587,11 +3675,11 @@
           }
         },
         {
-          "sequence": 33,
+          "sequence": 42,
           "shape_name": "Rectangle 71",
           "text": "<strong>debts canceled,  </strong><br><strong>prisoners freed</strong>",
           "timing": "click",
-          "z_index": 61,
+          "z_index": 60,
           "shape_type": "rectangle (1)",
           "layout": {
             "x": 219,
@@ -3610,29 +3698,11 @@
           }
         },
         {
-          "sequence": 34,
-          "shape_name": "Left Arrow 73",
-          "timing": "with",
-          "z_index": 60,
-          "shape_type": "arrow",
-          "layout": {
-            "x": 45,
-            "y": 347,
-            "width": 226,
-            "height": 21,
-            "rotation": 0
-          },
-          "fill": "#3D3D3D",
-          "line": {
-            "width": 1
-          }
-        },
-        {
-          "sequence": 35,
+          "sequence": 43,
           "shape_name": "Text Box 79",
           "text": "<strong>High Sabbath,</strong><br><strong>Year of Jubilee.</strong>",
           "timing": "click",
-          "z_index": 68,
+          "z_index": 67,
           "shape_type": "text_box",
           "layout": {
             "x": 60,
@@ -3657,7 +3727,7 @@
           }
         },
         {
-          "sequence": 36,
+          "sequence": 44,
           "shape_name": "Line 33",
           "timing": "click",
           "z_index": 22,
@@ -3693,7 +3763,25 @@
           }
         },
         {
-          "sequence": 37,
+          "sequence": 45,
+          "kind": "exit",
+          "shape_name": "TextBox 70",
+          "timing": "with",
+          "exit_effect": "fade",
+          "exit_preset_id": "10",
+          "exit_preset_subtype": "0"
+        },
+        {
+          "sequence": 46,
+          "kind": "exit",
+          "shape_name": "TextBox 68",
+          "timing": "with",
+          "exit_effect": "fade",
+          "exit_preset_id": "10",
+          "exit_preset_subtype": "0"
+        },
+        {
+          "sequence": 47,
           "shape_name": "TextBox 63",
           "text": "<strong>Rooster</strong><br><strong>Crows</strong>",
           "timing": "after",
@@ -3714,7 +3802,7 @@
           }
         },
         {
-          "sequence": 38,
+          "sequence": 48,
           "shape_name": "Text Box 11",
           "text": "<strong>12 Noon</strong><br><strong>On Cross</strong>",
           "timing": "click",
@@ -3735,11 +3823,11 @@
           }
         },
         {
-          "sequence": 39,
+          "sequence": 49,
           "shape_name": "Rectangle 30",
-          "text": "<strong>3</strong><sup>pm</sup><br><strong>Death</strong>",
+          "text": "<strong>3pm </strong><br><strong>Death</strong>",
           "timing": "with",
-          "z_index": 64,
+          "z_index": 63,
           "shape_type": "rectangle (1)",
           "layout": {
             "x": 393,
@@ -3750,14 +3838,15 @@
           },
           "font": {
             "align": "center",
+            "font_size": 26.7,
+            "bold": true,
             "wrap": true
-          },
-          "is_scripture": true
+          }
         },
         {
-          "sequence": 40,
+          "sequence": 50,
           "shape_name": "Rectangle 69",
-          "text": "<strong>6</strong><sup>pm</sup><br><strong>------------</strong><br><strong>off cross</strong>",
+          "text": "<strong>6</strong>pm<br><strong>------------</strong><br><strong>off cross</strong>",
           "timing": "with",
           "z_index": 57,
           "shape_type": "rectangle (1)",
@@ -3770,16 +3859,17 @@
           },
           "font": {
             "wrap": true,
-            "align": "center"
-          },
-          "is_scripture": true
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true
+          }
         },
         {
-          "sequence": 41,
+          "sequence": 51,
           "shape_name": "Text Box 30",
           "text": "<strong>Midnight burial</strong><br><strong>\tBegin Counting Nights</strong>",
           "timing": "click",
-          "z_index": 62,
+          "z_index": 61,
           "shape_type": "text_box",
           "layout": {
             "x": 108,
@@ -3796,7 +3886,7 @@
           }
         },
         {
-          "sequence": 42,
+          "sequence": 52,
           "shape_name": "Rectangle 24",
           "timing": "after",
           "z_index": 18,
@@ -3811,11 +3901,11 @@
           "fill": "#000000"
         },
         {
-          "sequence": 43,
+          "sequence": 53,
           "shape_name": "Text Box 23",
           "text": "<strong>½</strong><br><strong>Night</strong>",
           "timing": "after",
-          "z_index": 63,
+          "z_index": 62,
           "shape_type": "text_box",
           "layout": {
             "x": 391,
@@ -3834,7 +3924,7 @@
           }
         },
         {
-          "sequence": 44,
+          "sequence": 54,
           "shape_name": "Rectangle 46",
           "timing": "after",
           "z_index": 37,
@@ -3849,26 +3939,27 @@
           "fill": "#000000"
         },
         {
-          "sequence": 45,
+          "sequence": 55,
           "shape_name": "Text Box 13",
-          "text": "<strong>6</strong><sup>am</sup>",
+          "text": "<strong>6</strong>am",
           "timing": "with",
           "z_index": 42,
           "shape_type": "text_box",
           "layout": {
             "x": 500,
             "y": 141,
-            "width": 56,
+            "width": 68,
             "height": 40,
             "rotation": 0
           },
           "font": {
+            "font_size": 26.7,
+            "bold": true,
             "color": "#F4F4F4"
-          },
-          "is_scripture": true
+          }
         },
         {
-          "sequence": 46,
+          "sequence": 56,
           "shape_name": "Rectangle 16",
           "timing": "click",
           "z_index": 13,
@@ -3883,7 +3974,7 @@
           "fill": "#33CCFF"
         },
         {
-          "sequence": 47,
+          "sequence": 57,
           "shape_name": "Text Box 27",
           "text": "<strong>1</strong>",
           "timing": "after",
@@ -3904,27 +3995,28 @@
           }
         },
         {
-          "sequence": 48,
+          "sequence": 58,
           "shape_name": "Text Box 18",
-          "text": "<strong>6</strong><sup>pm</sup>",
+          "text": "<strong>6</strong>pm",
           "timing": "after",
           "z_index": 20,
           "shape_type": "text_box",
           "layout": {
-            "x": 509,
+            "x": 503,
             "y": 307,
-            "width": 56,
+            "width": 68,
             "height": 40,
             "rotation": 0
           },
           "font": {
             "v_align": "middle",
-            "align": "center"
-          },
-          "is_scripture": true
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true
+          }
         },
         {
-          "sequence": 49,
+          "sequence": 59,
           "shape_name": "Rectangle 20",
           "timing": "click",
           "z_index": 16,
@@ -3939,7 +4031,7 @@
           "fill": "#000000"
         },
         {
-          "sequence": 50,
+          "sequence": 60,
           "shape_name": "Text Box 25",
           "text": "<strong>1</strong>",
           "timing": "after",
@@ -3961,7 +4053,7 @@
           }
         },
         {
-          "sequence": 51,
+          "sequence": 61,
           "shape_name": "Rectangle 44",
           "timing": "after",
           "z_index": 35,
@@ -3970,34 +4062,35 @@
             "x": 589,
             "y": 132,
             "width": 100,
-            "height": 114,
+            "height": 46,
             "rotation": 0
           },
           "fill": "#000000"
         },
         {
-          "sequence": 52,
+          "sequence": 62,
           "shape_name": "Text Box 15",
-          "text": "<strong>6</strong><sup>am</sup>",
+          "text": "<strong>6</strong>am",
           "timing": "after",
           "z_index": 40,
           "shape_type": "text_box",
           "layout": {
-            "x": 600,
+            "x": 594,
             "y": 142,
-            "width": 56,
+            "width": 68,
             "height": 40,
             "rotation": 0
           },
           "font": {
             "v_align": "middle",
             "align": "center",
+            "font_size": 26.7,
+            "bold": true,
             "color": "#F4F4F4"
-          },
-          "is_scripture": true
+          }
         },
         {
-          "sequence": 53,
+          "sequence": 63,
           "shape_name": "Rectangle 17",
           "timing": "click",
           "z_index": 14,
@@ -4012,7 +4105,7 @@
           "fill": "#33CCFF"
         },
         {
-          "sequence": 54,
+          "sequence": 64,
           "shape_name": "Text Box 26",
           "text": "<strong>2</strong>",
           "timing": "after",
@@ -4033,27 +4126,28 @@
           }
         },
         {
-          "sequence": 55,
+          "sequence": 65,
           "shape_name": "Text Box 17",
-          "text": "<strong>6</strong><sup>pm</sup>",
+          "text": "<strong>6</strong>pm",
           "timing": "after",
           "z_index": 25,
           "shape_type": "text_box",
           "layout": {
-            "x": 616,
+            "x": 609,
             "y": 307,
-            "width": 56,
+            "width": 68,
             "height": 40,
             "rotation": 0
           },
           "font": {
             "v_align": "middle",
-            "align": "center"
-          },
-          "is_scripture": true
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true
+          }
         },
         {
-          "sequence": 56,
+          "sequence": 66,
           "shape_name": "Rectangle 21",
           "timing": "click",
           "z_index": 17,
@@ -4068,7 +4162,7 @@
           "fill": "#000000"
         },
         {
-          "sequence": 57,
+          "sequence": 67,
           "shape_name": "Text Box 31",
           "text": "<strong>1 </strong>",
           "timing": "after",
@@ -4090,7 +4184,7 @@
           }
         },
         {
-          "sequence": 58,
+          "sequence": 68,
           "shape_name": "Rectangle 43",
           "timing": "after",
           "z_index": 34,
@@ -4099,15 +4193,15 @@
             "x": 687,
             "y": 132,
             "width": 99,
-            "height": 114,
+            "height": 46,
             "rotation": 0
           },
           "fill": "#000000"
         },
         {
-          "sequence": 59,
+          "sequence": 69,
           "shape_name": "Text Box 16",
-          "text": "<strong>6</strong><sup>am</sup>",
+          "text": "<strong>6</strong>am",
           "timing": "after",
           "z_index": 41,
           "shape_type": "text_box",
@@ -4121,12 +4215,13 @@
           "font": {
             "v_align": "middle",
             "align": "center",
+            "font_size": 26.7,
+            "bold": true,
             "color": "#F4F4F4"
-          },
-          "is_scripture": true
+          }
         },
         {
-          "sequence": 60,
+          "sequence": 70,
           "shape_name": "Rectangle 15",
           "timing": "click",
           "z_index": 12,
@@ -4141,7 +4236,7 @@
           "fill": "#33CCFF"
         },
         {
-          "sequence": 61,
+          "sequence": 71,
           "shape_name": "Text Box 32",
           "text": "<strong>3</strong><br><sup>Days</sup>",
           "timing": "after",
@@ -4162,27 +4257,28 @@
           "is_scripture": true
         },
         {
-          "sequence": 62,
+          "sequence": 72,
           "shape_name": "Text Box 30",
-          "text": "<strong>6</strong><sup>pm</sup>",
+          "text": "<strong>6</strong>pm",
           "timing": "after",
           "z_index": 21,
           "shape_type": "text_box",
           "layout": {
-            "x": 709,
+            "x": 702,
             "y": 307,
-            "width": 56,
+            "width": 68,
             "height": 40,
             "rotation": 0
           },
           "font": {
             "v_align": "middle",
-            "align": "center"
-          },
-          "is_scripture": true
+            "align": "center",
+            "font_size": 26.7,
+            "bold": true
+          }
         },
         {
-          "sequence": 63,
+          "sequence": 73,
           "shape_name": "Rectangle 18",
           "timing": "click",
           "z_index": 15,
@@ -4197,7 +4293,7 @@
           "fill": "#000000"
         },
         {
-          "sequence": 64,
+          "sequence": 74,
           "shape_name": "Text Box 23",
           "text": "<strong>½ =</strong>",
           "timing": "after",
@@ -4219,7 +4315,7 @@
           }
         },
         {
-          "sequence": 65,
+          "sequence": 75,
           "shape_name": "Rectangle 72",
           "text": "<strong> 3 Nights</strong>",
           "timing": "with",
@@ -4240,7 +4336,7 @@
           }
         },
         {
-          "sequence": 66,
+          "sequence": 76,
           "shape_name": "Text Box 13",
           "text": "- Left Egypt after midnight",
           "timing": "click",
@@ -4258,10 +4354,10 @@
           }
         },
         {
-          "sequence": 67,
+          "sequence": 77,
           "shape_name": "Straight Arrow Connector 22",
           "timing": "after",
-          "z_index": 70,
+          "z_index": 69,
           "shape_type": "connector",
           "layout": {
             "x": 315,
@@ -4299,11 +4395,11 @@
           }
         },
         {
-          "sequence": 68,
+          "sequence": 78,
           "shape_name": "TextBox 19",
           "text": "<strong>\"Out of</strong><br><strong>Egypt I</strong><br><strong>called</strong><br><strong>my son.\"</strong><br><strong>Hosea 11:1</strong>",
           "timing": "after",
-          "z_index": 71,
+          "z_index": 70,
           "shape_type": "text_box",
           "layout": {
             "x": 793,
@@ -4313,6 +4409,7 @@
             "rotation": 0
           },
           "font": {
+            "align": "center",
             "font_size": 16.7,
             "bold": true,
             "color": "#0000FF",
@@ -4320,7 +4417,7 @@
           }
         },
         {
-          "sequence": 69,
+          "sequence": 79,
           "shape_name": "Text Box 53",
           "text": "<strong>Does this teaching follow the facts of the Passover?</strong>",
           "timing": "click",
