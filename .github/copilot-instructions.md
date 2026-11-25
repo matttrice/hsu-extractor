@@ -174,7 +174,7 @@ The `animation_sequence` array lists text elements in the order they appear duri
   - **rotation**: Optional rotation in degrees
 - **font**: Typography settings (only present if shape has text content):
   - **font_size**: Size in CSS pixels (PowerPoint points × 1.333). May be omitted if the text uses PowerPoint theme defaults.
-  - **font_name**: Font family name
+  - **font_name**: Font family name (raw PowerPoint typeface, including theme refs like `+mj-lt`). MBS renders slides in bundled Arial-metric Arimo, so conversion omits this except for `Arial Black` (→ `'Archivo Black'`).
   - **bold**, **italic**: Boolean flags
   - **color**: Hex color (e.g., `"#0000CC"`)
   - **align**: `"left"`, `"center"`, or `"right"` (horizontal alignment)

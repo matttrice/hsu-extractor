@@ -9,7 +9,6 @@
 - 1-corinthians-15-49/ → Slide 24
 - 1-john-5-7/ → Slide 33
 - 2-corinthians-11-2/ → Slide 9
-- acts-1-1/ → Slide 17
 - acts-1-4/ → Slide 16
 - acts-2-38/ → Slide 19
 - acts-10-24/ → Slide 20

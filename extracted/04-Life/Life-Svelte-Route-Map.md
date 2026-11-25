@@ -4,7 +4,6 @@
 - 1corinthians-5-5/ → Slide 18
 - 1corinthians-6-15/ → Slide 19
 - 1thessalonians-5-23/ → Slide 20
-- 2peter-2-12/ → Slide 17
 - ecclesiastes-12-7/ → Slide 13
 - ecclesiastes-3-19/ → Slide 12
 - ezekiel-18-4/ → Slide 14
@@ -17,7 +16,7 @@
 - hebrews-9-27/ → Slide 21
 - house-for-spirits/ → Slide 27
 - james-2-26/ → Slide 22
-- jude-1-10/ → Slide 23
+- spirit-rules/ → Slide 23, Slide 17
 - leviticus-17-11/ → Slide 10
 - luke-11-24/ → Slide 16
 - matthew-16-26/ → Slide 15
