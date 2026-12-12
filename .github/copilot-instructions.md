@@ -513,7 +513,7 @@ Pictures (images) use Fragment's `layout` prop for positioning with a simple `<i
   line={{ width: 1 }}
   animate="fade"
 >
-  <img src="/images/ark/image1.jpg" alt="ark2.jpg" class="slide-image" />
+  <img src="/images/ark/ark.webp" alt="Ark" class="slide-image" />
 </Fragment>
 ```
 
@@ -523,12 +523,12 @@ Pictures (images) use Fragment's `layout` prop for positioning with a simple `<i
   layout={{ x: 0, y: 318, width: 960, height: 222 }}
   line={{ width: 1 }}
 >
-  <img src="/images/ark/image5.jpeg" alt="Underwater" class="slide-image" />
+  <img src="/images/ark/underwater.jpeg" alt="Underwater" class="slide-image" />
 </Fragment>
 ```
 
 **Image conversion steps:**
-1. Find image in `mbs/static/images/{presentation}/`
+1. Copy the image from `hsu-extractor/extracted/{folder}/` into `mbs/static/images/{presentation}/` (or `mbs/static/images/shared/` when reused across multiple lessons) using a descriptive 1–2 word kebab-case filename. Never put production slide images in `mbs/dev-assets/export/` (reserved for dev-only `ReferenceOverlay` screenshots).
 2. Use Fragment's `layout` prop with the JSON coordinates
 3. Use `description` field for the `alt` attribute (falls back to image filename)
 4. Add `class="slide-image"` for proper sizing within Fragment
