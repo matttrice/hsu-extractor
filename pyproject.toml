@@ -46,7 +46,6 @@ packages = ["src/hsu_extractor"]
 target-version = "py312"
 line-length = 100
 exclude = [
-    "tests/parity/_oracle.py",
     "extractor.py",
 ]
 
@@ -59,7 +58,6 @@ pythonVersion = "3.12"
 typeCheckingMode = "standard"
 include = ["src", "tests"]
 exclude = [
-    "tests/parity/_oracle.py",
     "extractor.py",
     ".venv",
     "**/__pycache__",
