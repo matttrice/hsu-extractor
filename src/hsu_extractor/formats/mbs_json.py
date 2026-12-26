@@ -163,8 +163,6 @@ def _serialize_stroke(
     )
     if theme_color is not None and color_hex is None:
         data["theme_color"] = theme_color
-    elif stroke.theme_color is not None:
-        data["theme_color"] = stroke.theme_color
 
     if stroke.dash is not None:
         data["dash"] = stroke.dash
@@ -257,8 +255,6 @@ def _serialize_font(
     )
     if theme_color is not None and color_hex is None:
         data["theme_color"] = theme_color
-    elif font.theme_color is not None:
-        data["theme_color"] = font.theme_color
     if font.wrap is not None:
         data["wrap"] = font.wrap
     if include_mbs_extensions and color_token is not None:
@@ -271,7 +267,9 @@ def _serialize_hyperlink(
     hyperlink: Hyperlink,
     *,
     include_mbs_extensions: bool,
-) -> dict[str, Any]:
+) -> dict[str, Any] | None:
+    if not include_mbs_extensions and hyperlink.type == "url":
+        return None
     data: dict[str, Any] = {"type": hyperlink.type}
     if hyperlink.id is not None:
         data["id"] = hyperlink.id
@@ -283,7 +281,7 @@ def _serialize_hyperlink(
         data["r_id"] = hyperlink.r_id
     if hyperlink.action is not None:
         data["action"] = hyperlink.action
-    if hyperlink.url is not None:
+    if include_mbs_extensions and hyperlink.url is not None:
         data["url"] = hyperlink.url
 
     if include_mbs_extensions:
@@ -628,10 +626,12 @@ def _serialize_shape_element(
             entry["polygon_points"] = [{"x": pt.x, "y": pt.y} for pt in elem.polygon_points]
 
     if elem.hyperlink is not None:
-        entry["hyperlink"] = _serialize_hyperlink(
+        serialized_hlink = _serialize_hyperlink(
             elem.hyperlink,
             include_mbs_extensions=include_mbs_extensions,
         )
+        if serialized_hlink is not None:
+            entry["hyperlink"] = serialized_hlink
 
     if elem.is_scripture:
         entry["is_scripture"] = True
@@ -689,10 +689,12 @@ def _serialize_picture_element(
         if serialized_line:
             entry["line"] = serialized_line
     if elem.hyperlink is not None:
-        entry["hyperlink"] = _serialize_hyperlink(
+        serialized_hlink = _serialize_hyperlink(
             elem.hyperlink,
             include_mbs_extensions=include_mbs_extensions,
         )
+        if serialized_hlink is not None:
+            entry["hyperlink"] = serialized_hlink
 
     _attach_animation_fields(
         entry,

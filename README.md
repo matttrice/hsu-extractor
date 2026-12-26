@@ -1,78 +1,120 @@
-## PowerPoint Extractor for Master Bible Study
+# hsu-extractor
 
-Utility tool that parses PowerPoint files and extracts presentation data for [Master Bible Study (MBS)](https://github.com/matttrice/mbs).
+Typed Python 3.12+ PowerPoint (`.pptx`) extraction engine, JSON Schema contract, CLI, and optional FastAPI service for [Master Bible Study (MBS)](https://github.com/matttrice/mbs).
 
-Extracts:
+## Capabilities
 
-- **Animation sequences** - Ordered list of elements as they appear during presentation
-- **Layout data** - Exact positions, dimensions, and styling (font, color, borders)
-- **Custom shows** - Hyperlinked drill content with full slide data
-- **Static content** - Non-animated elements that appear immediately
-- **Images** - Automatically extracted to a folder with the same name as the JSON
+- **Canonical 960×540 Coordinates**: Scales all layout boxes, connector endpoints, cubic-bezier and preset arc paths, preset block arrow geometry, motion path deltas, and table grids uniformly onto MBS's fixed 960×540 canvas.
+- **Unified Typography**: Converts PowerPoint font sizes from points to canvas-scaled CSS pixels (`pt × (96 / 72) × scale_factor`), emits explicit display font names such as `Arial Black`, deduplicates whole-block bold markup, and sets `font.wrap: true` whenever inline HTML flow markup is present.
+- **Animation & Timing Fidelity**: Preserves click/with/after sequencing, `afterGroup` delay accumulation, entrance presets and durations, inline `kind: "exit"` events, `p:animMotion` deltas, and animated group child expansion sharing a sequence slot.
+- **Scripture & Overlay Hints**: Flags scripture blocks (`is_scripture: true`), strips block-level `font_size`/`bold`, extracts titles and translation versions, and derives stacked highlight-overlay `PenSpan` hints.
+- **Authoritative Hidden-Slide Partition**: Routes visible slides (`show != "0"`) to `slides[]`, hidden slides (`show="0"`) to `linked_slides{}`, and `p:custShow` definitions to `custom_shows{}`.
+- **Language-Agnostic IR & JSON Schema**: Produces a Pydantic v2 `DeckDocument` IR validated against the standalone Draft 2020-12 JSON Schema at [`schemas/deck-document.schema.json`](schemas/deck-document.schema.json), with binary media blobs separated from JSON metadata.
+- **Optional HTTP Service**: Provides `/healthz`, `/v1/schema/deck-document`, `/v1/extract`, and `/v1/export` endpoints via FastAPI and Uvicorn.
 
-**Automatic Conversions:**
-- **Coordinates**: All layout coordinates (x, y, width, height) are automatically scaled from the source PowerPoint dimensions to a 960×540 pixel canvas (16:9 aspect ratio). No manual scaling needed.
-- **Font sizes**: Automatically converted from PowerPoint points to CSS pixels (× 1.333).
-- **Metadata**: The JSON includes `source_dimensions`, `target_canvas`, and `scale_factor` for reference.
+## Installation
 
-## Install
-    
-```bash
-# install and activate venv
-$ python -m venv .venv
-$ source .venv/bin/activate
-
-# install packages
-$ pip install -r requirements.txt
-```
-
-## Usage
-
-Add a directory named `pptx` (or `hsu-pptx`) at the same level, next to this repo. Add PowerPoint files to be parsed by the extractor in that folder. Then run the script.
+`hsu-extractor` is managed with [`uv`](https://docs.astral.sh/uv/) and requires Python 3.12+.
 
 ```bash
-python extractor.py
+# Core package and CLI
+uv sync
+
+# Include optional FastAPI/Uvicorn HTTP service dependencies
+uv sync --extra service
+
+# Full development environment (tests, coverage, ruff, pyright, service extra)
+uv sync --all-extras --dev
 ```
 
-You will be presented with the list of pptx files in the directory. Select the file you want to parse and the script will generate a `.json` file in `extracted/{name}/`.
+## CLI Usage
 
+The package installs the `hsu` and `hsu-extractor` commands, and the root `extractor.py` entry point delegates to the same CLI.
+
+```bash
+# Interactive deck picker (discovers ../hsu-pptx or ../pptx, or HSU_PPTX_DIR)
+uv run hsu extract
+
+# Extract a single deck to extracted/{deck_name}/
+uv run hsu extract ../hsu-pptx/14-Exodus.pptx
+
+# Extract both MBS JSON (.json) and DeckDocument IR (.ir.json)
+uv run hsu extract ../hsu-pptx/14-Exodus.pptx --format both --output-dir extracted
+
+# Extract every non-lock .pptx deck in the default corpus directory
+uv run hsu extract --all
+
+# Extract embedded media files only
+uv run hsu extract-images ../hsu-pptx/14-Exodus.pptx --output-dir ./images
+
+# Print or export the standalone Draft 2020-12 DeckDocument JSON Schema
+uv run hsu schema
+uv run hsu schema --output schemas/deck-document.schema.json
+
+# Verify extraction and IR schema compliance across a PPTX corpus directory
+uv run hsu verify-parity --corpus-dir ../hsu-pptx
+
+# Start the optional FastAPI HTTP service
+uv run hsu serve --host 127.0.0.1 --port 8000
+
+# Root script compatibility entry point
+uv run python extractor.py ../hsu-pptx/14-Exodus.pptx
 ```
+
+## Output Layout
+
+Each extracted deck writes its JSON payload and media assets under `extracted/{deck_name}/`:
+
+```text
 hsu-extractor/
 ├── extractor.py
+├── schemas/
+│   └── deck-document.schema.json
+├── src/hsu_extractor/
 ├── extracted/
 │   ├── 09-The_Promises/
-│   │   ├── 09-The_Promises.json   ← JSON output
-│   │   ├── image1.jpg             ← Images extracted from the PPTX
-│   │   ├── image2.png
-│   │   └── ...
-│   ├── 08-The_Ark/
-│   │   ├── 08-The_Ark.json
+│   │   ├── 09-The_Promises.json
+│   │   ├── image1.jpg
 │   │   └── ...
 │   └── ...
+└── tests/
 ```
 
-## Prompt for Reproduction to MBS
-Steps to reproduce Power Point to Svelte [MBS](https://github.com/matttrice/mbs). 
+## Python SDK
 
-The prompt will reference copilot-instructions from both the mbs repo and hsu-extractor.
+```python
+from pathlib import Path
+from hsu_extractor import DeckService, extract_pptx, serialize_mbs_json
 
-1. Pre-scale pptx to 16:9 WideScreen:
-    -  PPTX -> Design -> Slide Size -> Widescreen, scale up/down for uniformity if prompted.
-2. Before extraction, mark all **non-top-level** drill/linked slides as **Hidden** in PowerPoint.
-	- This applies to both decks using `custom_shows` and decks using pure hyperlink chains.
-	- Extractor classification is deterministic: Hidden → `linked_slides`, Non-hidden → `slides[]`.
-4. Run `extractor.py` for pptx to json and image extraction.
-	- AI assitant will move images to static/export/
-5. Add json to context.
-	- For decks with `custom_shows`, treat each `custom_shows[id].slide_numbers[]` value as a reference to a `linked_slides` `slide_number`.
-6. Prompt: [/create-presentation](https://github.com/matttrice/mbs/blob/main/.github/prompts/create-lesson.prompt.md) route-name.
+# Direct extraction from a path, bytes, or BinaryIO stream
+result = extract_pptx(Path("../hsu-pptx/14-Exodus.pptx"))
+mbs_payload = serialize_mbs_json(result.document)
+
+# Service orchestration
+service = DeckService()
+result, json_path = service.extract_to_directory(
+    Path("../hsu-pptx/14-Exodus.pptx"),
+    Path("extracted/14-Exodus"),
+    write_mbs=True,
+    write_ir=True,
+)
+```
+
+## MBS Conversion Workflow
+
+1. Set the PowerPoint slide size to 16:9 Widescreen (`Design -> Slide Size -> Widescreen`).
+2. Mark every non-top-level drill/linked slide as **Hidden** in PowerPoint (`slides[]` holds visible slides; `linked_slides{}` holds hidden slides).
+3. Run `uv run hsu extract <deck.pptx>` to emit `extracted/{deck_name}/{deck_name}.json` and embedded media assets.
+4. Copy any extracted images from `extracted/{deck_name}/` into `../mbs/static/images/{lesson}/` and convert the deck using the `mbs` `create-lesson` skill.
+
+## Development & Verification
+
+```bash
+uv run ruff check
+uv run pyright
+uv run pytest --cov=hsu_extractor --cov-report=term-missing
+```
 
 ## License
 
-This project is licensed under the Creative Commons Attribution 4.0 International License (CC-BY 4.0).
-
-You are free to use, modify, and distribute this work with proper attribution to the original source.
-
-**How to attribute:** Include a link to this repository and reference the CC-BY 4.0 license. This allows anyone to compare your version with the original if modifications are made.
-
-See the [LICENSE](LICENSE) file for complete details.
+This project is licensed under the Creative Commons Attribution 4.0 International License (CC-BY 4.0). See the [LICENSE](LICENSE) file for complete details.

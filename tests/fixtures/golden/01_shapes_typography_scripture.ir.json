@@ -1,0 +1,429 @@
+{
+  "schema_version": "1.0.0",
+  "deck_id": "01_shapes_typography_scripture",
+  "title": null,
+  "file_path": null,
+  "file_name": "01_shapes_typography_scripture.pptx",
+  "images_folder": "01_shapes_typography_scripture",
+  "total_slides": 1,
+  "total_custom_shows": 0,
+  "total_linked_slides": 0,
+  "source_dimensions": {
+    "width": 1280,
+    "height": 720
+  },
+  "target_canvas": {
+    "width": 960,
+    "height": 540
+  },
+  "scale_factor": 0.75,
+  "theme_colors": {
+    "TEXT_1 (13)": "#000000",
+    "BACKGROUND_1 (14)": "#FFFFFF",
+    "TEXT_2 (15)": "#1F497D",
+    "BACKGROUND_2 (16)": "#EEECE1",
+    "ACCENT_1 (5)": "#4F81BD",
+    "ACCENT_2 (6)": "#C0504D",
+    "ACCENT_3 (7)": "#9BBB59",
+    "ACCENT_4 (8)": "#8064A2",
+    "ACCENT_5 (9)": "#4BACC6",
+    "ACCENT_6 (10)": "#F79646",
+    "HYPERLINK (11)": "#0000FF",
+    "FOLLOWED_HYPERLINK (12)": "#800080"
+  },
+  "custom_shows": {},
+  "linked_slides": {},
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": null,
+      "hidden": false,
+      "background": null,
+      "transition": null,
+      "animation_sequence": [
+        {
+          "kind": "shape",
+          "shape_id": "6",
+          "shape_name": "Scripture Overlay",
+          "shape_type": "text_box",
+          "preset_geometry": "rect",
+          "static": false,
+          "z_index": 4,
+          "group_id": null,
+          "layout": {
+            "x": 58,
+            "y": 144,
+            "width": 806,
+            "height": 230,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": "<sup>1</sup> In the beginning God created the <u>heavens</u> and the <strong>earth</strong>. <sup>2</sup> The earth was without form and void. (NKJV)",
+          "font": {
+            "font_name": null,
+            "font_size": null,
+            "bold": null,
+            "italic": null,
+            "underline": null,
+            "color": "#000000",
+            "color_value": {
+              "hex": "#000000",
+              "theme_color": null,
+              "mbs_token": "--text-level-0",
+              "opacity": null
+            },
+            "theme_color": null,
+            "align": null,
+            "v_align": null,
+            "wrap": true
+          },
+          "fill": null,
+          "fill_color": null,
+          "line": null,
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": null,
+          "line_endpoints": null,
+          "arc_path": null,
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": true,
+          "scripture": {
+            "is_scripture": true,
+            "title": "Genesis 1:1-3",
+            "version": "NKJV",
+            "scale": "lg",
+            "inline": false,
+            "overlay_hint": {
+              "role": "overlay",
+              "paired_shape_id": "5",
+              "paired_shape_name": "Scripture Base",
+              "added_tags": [
+                "strong",
+                "u"
+              ]
+            },
+            "pens": [
+              {
+                "text": "heavens",
+                "start_offset": 35,
+                "end_offset": 42,
+                "step": 1,
+                "exit_step": null,
+                "highlight": true,
+                "underline": false,
+                "bold": false,
+                "italic": false,
+                "color": null
+              },
+              {
+                "text": "earth",
+                "start_offset": 51,
+                "end_offset": 56,
+                "step": 1,
+                "exit_step": null,
+                "highlight": false,
+                "underline": false,
+                "bold": true,
+                "italic": false,
+                "color": null
+              }
+            ]
+          },
+          "animation": {
+            "sequence": 1,
+            "step": null,
+            "timing": "click",
+            "delay": 0,
+            "entrance_effect": "fade",
+            "entrance_preset_id": "10",
+            "entrance_preset_subtype": "0",
+            "duration": 500,
+            "easing": null,
+            "exit_step": null,
+            "exit_effect": null,
+            "exit_preset_id": null,
+            "exit_preset_subtype": null,
+            "motion_path": null,
+            "keyframes": [],
+            "transition": null
+          }
+        }
+      ],
+      "static_content": [
+        {
+          "kind": "shape",
+          "shape_id": "2",
+          "shape_name": "Title 1",
+          "shape_type": "rectangle (1)",
+          "preset_geometry": "rect",
+          "static": true,
+          "z_index": 0,
+          "group_id": null,
+          "layout": {
+            "x": 58,
+            "y": 29,
+            "width": 360,
+            "height": 65,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": "Genesis 1:1-3",
+          "font": {
+            "font_name": "Arial Black",
+            "font_size": 28.0,
+            "bold": null,
+            "italic": null,
+            "underline": null,
+            "color": "#FFFFFF",
+            "color_value": {
+              "hex": "#FFFFFF",
+              "theme_color": null,
+              "mbs_token": "--text-ghost",
+              "opacity": null
+            },
+            "theme_color": null,
+            "align": "center",
+            "v_align": "middle",
+            "wrap": null
+          },
+          "fill": "#00AAFF",
+          "fill_color": {
+            "hex": "#00AAFF",
+            "theme_color": null,
+            "mbs_token": "--bg-level-2",
+            "opacity": null
+          },
+          "line": {
+            "width": 3,
+            "color": "#FD8017",
+            "color_value": {
+              "hex": "#FD8017",
+              "theme_color": null,
+              "mbs_token": "--stroke-cmd-law",
+              "opacity": null
+            },
+            "theme_color": null,
+            "dash": null,
+            "linecap": null,
+            "linejoin": null
+          },
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": null,
+          "line_endpoints": null,
+          "arc_path": null,
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": false,
+          "scripture": null,
+          "animation": null
+        },
+        {
+          "kind": "shape",
+          "shape_id": "3",
+          "shape_name": "Bold Label",
+          "shape_type": "text_box",
+          "preset_geometry": "rect",
+          "static": true,
+          "z_index": 1,
+          "group_id": null,
+          "layout": {
+            "x": 446,
+            "y": 29,
+            "width": 180,
+            "height": 43,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": "Creation",
+          "font": {
+            "font_name": null,
+            "font_size": 24.0,
+            "bold": true,
+            "italic": null,
+            "underline": null,
+            "color": "#000000",
+            "color_value": {
+              "hex": "#000000",
+              "theme_color": null,
+              "mbs_token": "--text-level-0",
+              "opacity": null
+            },
+            "theme_color": null,
+            "align": null,
+            "v_align": null,
+            "wrap": null
+          },
+          "fill": null,
+          "fill_color": null,
+          "line": null,
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": null,
+          "line_endpoints": null,
+          "arc_path": null,
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": false,
+          "scripture": null,
+          "animation": null
+        },
+        {
+          "kind": "shape",
+          "shape_id": "4",
+          "shape_name": "Mixed Markup",
+          "shape_type": "text_box",
+          "preset_geometry": "rect",
+          "static": true,
+          "z_index": 2,
+          "group_id": null,
+          "layout": {
+            "x": 648,
+            "y": 29,
+            "width": 230,
+            "height": 65,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": "<strong>Moses</strong><br><em>Leader &amp; Mediator</em>",
+          "font": {
+            "font_name": null,
+            "font_size": 20.0,
+            "bold": true,
+            "italic": null,
+            "underline": null,
+            "color": null,
+            "color_value": null,
+            "theme_color": null,
+            "align": null,
+            "v_align": null,
+            "wrap": true
+          },
+          "fill": null,
+          "fill_color": null,
+          "line": null,
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": null,
+          "line_endpoints": null,
+          "arc_path": null,
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": false,
+          "scripture": null,
+          "animation": null
+        },
+        {
+          "kind": "shape",
+          "shape_id": "5",
+          "shape_name": "Scripture Base",
+          "shape_type": "text_box",
+          "preset_geometry": "rect",
+          "static": true,
+          "z_index": 3,
+          "group_id": null,
+          "layout": {
+            "x": 58,
+            "y": 144,
+            "width": 806,
+            "height": 230,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": "<sup>1</sup> In the beginning God created the heavens and the earth. <sup>2</sup> The earth was without form and void. (NKJV)",
+          "font": {
+            "font_name": null,
+            "font_size": null,
+            "bold": null,
+            "italic": null,
+            "underline": null,
+            "color": "#000000",
+            "color_value": {
+              "hex": "#000000",
+              "theme_color": null,
+              "mbs_token": "--text-level-0",
+              "opacity": null
+            },
+            "theme_color": null,
+            "align": null,
+            "v_align": null,
+            "wrap": true
+          },
+          "fill": null,
+          "fill_color": null,
+          "line": null,
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": null,
+          "line_endpoints": null,
+          "arc_path": null,
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": true,
+          "scripture": {
+            "is_scripture": true,
+            "title": "Genesis 1:1-3",
+            "version": "NKJV",
+            "scale": "lg",
+            "inline": false,
+            "overlay_hint": {
+              "role": "base",
+              "paired_shape_id": "6",
+              "paired_shape_name": "Scripture Overlay",
+              "added_tags": [
+                "strong",
+                "u"
+              ]
+            },
+            "pens": [
+              {
+                "text": "heavens",
+                "start_offset": 35,
+                "end_offset": 42,
+                "step": 1,
+                "exit_step": null,
+                "highlight": true,
+                "underline": false,
+                "bold": false,
+                "italic": false,
+                "color": null
+              },
+              {
+                "text": "earth",
+                "start_offset": 51,
+                "end_offset": 56,
+                "step": 1,
+                "exit_step": null,
+                "highlight": false,
+                "underline": false,
+                "bold": true,
+                "italic": false,
+                "color": null
+              }
+            ]
+          },
+          "animation": null
+        }
+      ],
+      "error": null
+    }
+  ],
+  "assets": [],
+  "diagnostics": []
+}

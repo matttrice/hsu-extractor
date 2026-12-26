@@ -465,8 +465,17 @@ def test_zero_pptx_imports_in_formats_service_cli() -> None:
 
 
 def test_pptx_reader_not_eagerly_imported() -> None:
-    """Importing formats, service, and cli never eagerly imports hsu_extractor.pptx.reader."""
-    assert "hsu_extractor.pptx.reader" not in sys.modules
+    """Importing hsu_extractor, formats, service, and cli never eagerly imports pptx.reader."""
+    import subprocess
+
+    code = (
+        "import sys, hsu_extractor, hsu_extractor.formats, "
+        "hsu_extractor.service.engine, hsu_extractor.cli.app; "
+        "assert 'hsu_extractor.pptx.reader' not in sys.modules; "
+        "assert 'pptx' not in sys.modules"
+    )
+    proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=False)
+    assert proc.returncode == 0, proc.stderr
 
 
 # ---------------------------------------------------------------------------
@@ -1001,7 +1010,9 @@ def test_deck_service_extract_images_archive_and_mock(tmp_path: Path) -> None:
     assert [p.name for p in mock_written] == ["image1.png"]
 
 
-def test_deck_service_export_and_lazy_reader_boundary() -> None:
+def test_deck_service_export_and_lazy_reader_boundary(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """Default export raises NotImplementedError; custom writer works; lazy reader is deferred."""
     doc = _make_sample_document()
     default_service = DeckService()
@@ -1010,9 +1021,19 @@ def test_deck_service_export_and_lazy_reader_boundary() -> None:
     with pytest.raises(NotImplementedError):
         default_service.export(ExportRequest(document=doc))
 
-    if "hsu_extractor.pptx.reader" not in sys.modules:
-        with pytest.raises(RuntimeError, match="PptxDeckReader"):
-            default_service.extract(b"abc")
+    with pytest.raises(zipfile.BadZipFile):
+        default_service.extract(b"abc")
+
+    real_import = importlib.import_module
+
+    def _missing_reader(name: str, *args: Any, **kwargs: Any) -> Any:
+        if name == "hsu_extractor.pptx.reader":
+            raise ModuleNotFoundError("No module named 'hsu_extractor.pptx.reader'")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(importlib, "import_module", _missing_reader)
+    with pytest.raises(RuntimeError, match="PptxDeckReader"):
+        DeckService().extract(b"abc")
 
     writer = MockDeckWriter()
     export_service = DeckService(writer=writer)

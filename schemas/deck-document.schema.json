@@ -1,0 +1,3050 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/matttrice/hsu-extractor/schemas/deck-document-v1.0.0.schema.json",
+  "$defs": {
+    "AnimationSpec": {
+      "description": "Timing, entrance/exit effect, motion path, and keyframe metadata for an element.",
+      "properties": {
+        "sequence": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sequence"
+        },
+        "step": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Step"
+        },
+        "timing": {
+          "default": "click",
+          "enum": [
+            "click",
+            "with",
+            "after"
+          ],
+          "title": "Timing",
+          "type": "string"
+        },
+        "delay": {
+          "default": 0,
+          "title": "Delay",
+          "type": "integer"
+        },
+        "entrance_effect": {
+          "anyOf": [
+            {
+              "enum": [
+                "fade",
+                "fly-up",
+                "fly-down",
+                "fly-left",
+                "fly-right",
+                "scale",
+                "wipe",
+                "wipe-up",
+                "wipe-down",
+                "wipe-left",
+                "wipe-right",
+                "draw",
+                "none"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entrance Effect"
+        },
+        "entrance_preset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entrance Preset Id"
+        },
+        "entrance_preset_subtype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entrance Preset Subtype"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration"
+        },
+        "easing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Easing"
+        },
+        "exit_step": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exit Step"
+        },
+        "exit_effect": {
+          "anyOf": [
+            {
+              "enum": [
+                "fade",
+                "fly-up",
+                "fly-down",
+                "fly-left",
+                "fly-right",
+                "scale",
+                "wipe",
+                "wipe-up",
+                "wipe-down",
+                "wipe-left",
+                "wipe-right",
+                "draw",
+                "none"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exit Effect"
+        },
+        "exit_preset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exit Preset Id"
+        },
+        "exit_preset_subtype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exit Preset Subtype"
+        },
+        "motion_path": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MotionPath"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "keyframes": {
+          "items": {
+            "$ref": "#/$defs/KeyframeSpec"
+          },
+          "title": "Keyframes",
+          "type": "array"
+        },
+        "transition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TransitionSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "AnimationSpec",
+      "type": "object"
+    },
+    "ArcPath": {
+      "description": "Arc geometry matching MBS Arc props (quadratic bezier or SVG elliptical arc).",
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/Point2D"
+        },
+        "end": {
+          "$ref": "#/$defs/Point2D"
+        },
+        "curve": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "default": 0,
+          "title": "Curve"
+        },
+        "shift": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shift"
+        },
+        "large_arc": {
+          "default": false,
+          "title": "Large Arc",
+          "type": "boolean"
+        },
+        "rx": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rx"
+        },
+        "ry": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ry"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "ArcPath",
+      "type": "object"
+    },
+    "ArrowEnds": {
+      "description": "Arrowhead configuration at the start (head) and end (tail) of a connector or arc.",
+      "properties": {
+        "head_end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Head End"
+        },
+        "tail_end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tail End"
+        },
+        "head_size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Head Size"
+        }
+      },
+      "title": "ArrowEnds",
+      "type": "object"
+    },
+    "AssetRef": {
+      "description": "Serializable metadata for an extracted media asset referenced by DeckDocument.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "filename": {
+          "title": "Filename",
+          "type": "string"
+        },
+        "media_path": {
+          "title": "Media Path",
+          "type": "string"
+        },
+        "mime_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mime Type"
+        },
+        "byte_size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Byte Size"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height"
+        }
+      },
+      "required": [
+        "id",
+        "filename",
+        "media_path"
+      ],
+      "title": "AssetRef",
+      "type": "object"
+    },
+    "BoundingBox": {
+      "description": "Absolute position, size, rotation, and optional padding on the 960x540 canvas.",
+      "properties": {
+        "x": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "X"
+        },
+        "y": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Y"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Width"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Height"
+        },
+        "rotation": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "default": 0,
+          "title": "Rotation"
+        },
+        "padding": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Padding"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "BoundingBox",
+      "type": "object"
+    },
+    "CellBorders": {
+      "description": "Per-side stroke definitions for a table cell.",
+      "properties": {
+        "left": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrokeSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "right": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrokeSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "top": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrokeSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "bottom": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrokeSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "CellBorders",
+      "type": "object"
+    },
+    "CircleMarker": {
+      "description": "Endpoint circle marker matching MBS Line startMarker and endMarker props.",
+      "properties": {
+        "radius": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Radius"
+        },
+        "fill": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fill"
+        }
+      },
+      "required": [
+        "radius"
+      ],
+      "title": "CircleMarker",
+      "type": "object"
+    },
+    "ColorValue": {
+      "description": "Color value carrying resolved hex, source theme color, and optional MBS palette token.",
+      "properties": {
+        "hex": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hex"
+        },
+        "theme_color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Theme Color"
+        },
+        "mbs_token": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mbs Token"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        }
+      },
+      "title": "ColorValue",
+      "type": "object"
+    },
+    "CustomShowDef": {
+      "description": "Named PowerPoint custom show metadata referencing linked slide numbers.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "slide_numbers": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Slide Numbers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "CustomShowDef",
+      "type": "object"
+    },
+    "Diagnostic": {
+      "description": "Structured diagnostic message attached to a deck extraction or export result.",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "default": "warning",
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "slide_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slide Number"
+        },
+        "shape_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shape Name"
+        },
+        "shape_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shape Id"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "Dimensions": {
+      "description": "Width and height dimensions in pixels.",
+      "properties": {
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "title": "Height",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "Dimensions",
+      "type": "object"
+    },
+    "ExitEvent": {
+      "description": "Inline animation exit event tied to an existing slide element.",
+      "properties": {
+        "kind": {
+          "const": "exit",
+          "default": "exit",
+          "title": "Kind",
+          "type": "string"
+        },
+        "shape_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shape Id"
+        },
+        "shape_name": {
+          "title": "Shape Name",
+          "type": "string"
+        },
+        "sequence": {
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "timing": {
+          "default": "click",
+          "enum": [
+            "click",
+            "with",
+            "after"
+          ],
+          "title": "Timing",
+          "type": "string"
+        },
+        "delay": {
+          "default": 0,
+          "title": "Delay",
+          "type": "integer"
+        },
+        "exit_effect": {
+          "default": "fade",
+          "enum": [
+            "fade",
+            "fly-up",
+            "fly-down",
+            "fly-left",
+            "fly-right",
+            "scale",
+            "wipe",
+            "wipe-up",
+            "wipe-down",
+            "wipe-left",
+            "wipe-right",
+            "draw",
+            "none"
+          ],
+          "title": "Exit Effect",
+          "type": "string"
+        },
+        "exit_preset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exit Preset Id"
+        },
+        "exit_preset_subtype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exit Preset Subtype"
+        }
+      },
+      "required": [
+        "shape_name",
+        "sequence"
+      ],
+      "title": "ExitEvent",
+      "type": "object"
+    },
+    "FontSpec": {
+      "description": "Block-level typography and text-box alignment settings.",
+      "properties": {
+        "font_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font Name"
+        },
+        "font_size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font Size"
+        },
+        "bold": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bold"
+        },
+        "italic": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Italic"
+        },
+        "underline": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Underline"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "color_value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ColorValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "theme_color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Theme Color"
+        },
+        "align": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Align"
+        },
+        "v_align": {
+          "anyOf": [
+            {
+              "enum": [
+                "top",
+                "middle",
+                "bottom"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "V Align"
+        },
+        "wrap": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wrap"
+        }
+      },
+      "title": "FontSpec",
+      "type": "object"
+    },
+    "Hyperlink": {
+      "description": "Typed navigation hyperlink supporting PPTX actions and MBS drill targets.",
+      "properties": {
+        "type": {
+          "enum": [
+            "customshow",
+            "slide",
+            "action",
+            "url"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "slide_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slide Number"
+        },
+        "r_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "R Id"
+        },
+        "action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "drill_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Drill To"
+        },
+        "click_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Click To"
+        },
+        "return_here": {
+          "default": false,
+          "title": "Return Here",
+          "type": "boolean"
+        },
+        "auto_drill": {
+          "default": false,
+          "title": "Auto Drill",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Hyperlink",
+      "type": "object"
+    },
+    "KeyframeSpec": {
+      "description": "Step-triggered additive transform or style keyframe matching MBS Fragment keyframes.",
+      "properties": {
+        "step": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Step"
+        },
+        "x": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "X"
+        },
+        "y": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Y"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height"
+        },
+        "rotation": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rotation"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration"
+        },
+        "easing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Easing"
+        }
+      },
+      "required": [
+        "step"
+      ],
+      "title": "KeyframeSpec",
+      "type": "object"
+    },
+    "LineEndpoints": {
+      "description": "Resolved start and end points of a line or connector in 960x540 canvas pixels.",
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/Point2D"
+        },
+        "end": {
+          "$ref": "#/$defs/Point2D"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "LineEndpoints",
+      "type": "object"
+    },
+    "MotionPath": {
+      "description": "Forward translation delta in 960x540 canvas pixels relative to starting layout.",
+      "properties": {
+        "dx": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Dx"
+        },
+        "dy": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Dy"
+        },
+        "duration": {
+          "default": 500,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "easing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Easing"
+        },
+        "path_edit_mode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path Edit Mode"
+        }
+      },
+      "required": [
+        "dx",
+        "dy"
+      ],
+      "title": "MotionPath",
+      "type": "object"
+    },
+    "PenSpan": {
+      "description": "Inline step-aware highlight, underline, or emphasis span matching MBS Pen.",
+      "properties": {
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "start_offset": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Offset"
+        },
+        "end_offset": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Offset"
+        },
+        "step": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Step"
+        },
+        "exit_step": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exit Step"
+        },
+        "highlight": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": true,
+          "title": "Highlight"
+        },
+        "underline": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": false,
+          "title": "Underline"
+        },
+        "bold": {
+          "default": false,
+          "title": "Bold",
+          "type": "boolean"
+        },
+        "italic": {
+          "default": false,
+          "title": "Italic",
+          "type": "boolean"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        }
+      },
+      "title": "PenSpan",
+      "type": "object"
+    },
+    "PictureElement": {
+      "description": "Image element positioned on the 960x540 slide canvas.",
+      "properties": {
+        "kind": {
+          "const": "picture",
+          "default": "picture",
+          "title": "Kind",
+          "type": "string"
+        },
+        "shape_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shape Id"
+        },
+        "shape_name": {
+          "title": "Shape Name",
+          "type": "string"
+        },
+        "shape_type": {
+          "const": "picture",
+          "default": "picture",
+          "title": "Shape Type",
+          "type": "string"
+        },
+        "image": {
+          "title": "Image",
+          "type": "string"
+        },
+        "asset_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssetRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "fit": {
+          "anyOf": [
+            {
+              "enum": [
+                "cover",
+                "contain",
+                "fill"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fit"
+        },
+        "static": {
+          "default": false,
+          "title": "Static",
+          "type": "boolean"
+        },
+        "z_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Z Index"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Id"
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BoundingBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "line": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrokeSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "hyperlink": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Hyperlink"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "animation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnimationSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "shape_name",
+        "image"
+      ],
+      "title": "PictureElement",
+      "type": "object"
+    },
+    "Point2D": {
+      "description": "2D coordinate point in 960x540 canvas pixel space.",
+      "properties": {
+        "x": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "X"
+        },
+        "y": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Y"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Point2D",
+      "type": "object"
+    },
+    "RectStroke": {
+      "description": "Rectangle stroke specification supporting optional per-side overrides.",
+      "properties": {
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "color_value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ColorValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dash"
+        },
+        "linecap": {
+          "anyOf": [
+            {
+              "enum": [
+                "butt",
+                "round",
+                "square"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Linecap"
+        },
+        "linejoin": {
+          "anyOf": [
+            {
+              "enum": [
+                "miter",
+                "round",
+                "bevel"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Linejoin"
+        },
+        "top": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrokeSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "right": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrokeSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "bottom": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrokeSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "left": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrokeSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "RectStroke",
+      "type": "object"
+    },
+    "ScriptureMeta": {
+      "description": "Structured scripture metadata matching MBS ScriptureBlock and nested Pen tags.",
+      "properties": {
+        "is_scripture": {
+          "default": true,
+          "title": "Is Scripture",
+          "type": "boolean"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "enum": [
+                "sm",
+                "md",
+                "lg"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "inline": {
+          "default": false,
+          "title": "Inline",
+          "type": "boolean"
+        },
+        "overlay_hint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScriptureOverlayHint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pens": {
+          "items": {
+            "$ref": "#/$defs/PenSpan"
+          },
+          "title": "Pens",
+          "type": "array"
+        }
+      },
+      "title": "ScriptureMeta",
+      "type": "object"
+    },
+    "ScriptureOverlayHint": {
+      "description": "Detected base/overlay relationship between stacked PowerPoint scripture text boxes.",
+      "properties": {
+        "role": {
+          "enum": [
+            "base",
+            "overlay"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "paired_shape_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paired Shape Id"
+        },
+        "paired_shape_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paired Shape Name"
+        },
+        "added_tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Added Tags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "title": "ScriptureOverlayHint",
+      "type": "object"
+    },
+    "ShapeElement": {
+      "description": "Text box, rectangle, ellipse, connector, arrow, arc, path, or freeform shape.",
+      "properties": {
+        "kind": {
+          "const": "shape",
+          "default": "shape",
+          "title": "Kind",
+          "type": "string"
+        },
+        "shape_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shape Id"
+        },
+        "shape_name": {
+          "title": "Shape Name",
+          "type": "string"
+        },
+        "shape_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shape Type"
+        },
+        "preset_geometry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preset Geometry"
+        },
+        "static": {
+          "default": false,
+          "title": "Static",
+          "type": "boolean"
+        },
+        "z_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Z Index"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Id"
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BoundingBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "font": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FontSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fill": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fill"
+        },
+        "fill_color": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ColorValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "line": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StrokeSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rect_stroke": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RectStroke"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "corner_radius": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Corner Radius"
+        },
+        "arrow_ends": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArrowEnds"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "line_endpoints": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LineEndpoints"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "arc_path": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArcPath"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "start_marker": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CircleMarker"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "end_marker": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CircleMarker"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "svg_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Svg Path"
+        },
+        "polygon_points": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Point2D"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Polygon Points"
+        },
+        "hyperlink": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Hyperlink"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "is_scripture": {
+          "default": false,
+          "title": "Is Scripture",
+          "type": "boolean"
+        },
+        "scripture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScriptureMeta"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "animation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnimationSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "shape_name"
+      ],
+      "title": "ShapeElement",
+      "type": "object"
+    },
+    "SlideBackground": {
+      "description": "Stage background layer matching MBS SlideBg and OOXML p:bg.",
+      "properties": {
+        "fill": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fill"
+        },
+        "fill_color": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ColorValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "image": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image"
+        },
+        "image_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssetRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "alt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alt"
+        },
+        "fit": {
+          "default": "cover",
+          "enum": [
+            "cover",
+            "contain"
+          ],
+          "title": "Fit",
+          "type": "string"
+        },
+        "transition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SlideTransition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "elements": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "exit": "#/$defs/ExitEvent",
+                "picture": "#/$defs/PictureElement",
+                "shape": "#/$defs/ShapeElement",
+                "table": "#/$defs/TableElement"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ShapeElement"
+              },
+              {
+                "$ref": "#/$defs/PictureElement"
+              },
+              {
+                "$ref": "#/$defs/TableElement"
+              },
+              {
+                "$ref": "#/$defs/ExitEvent"
+              }
+            ]
+          },
+          "title": "Elements",
+          "type": "array"
+        }
+      },
+      "title": "SlideBackground",
+      "type": "object"
+    },
+    "SlideNode": {
+      "description": "Single presentation or linked slide in canonical 960x540 canvas coordinates.",
+      "properties": {
+        "slide_number": {
+          "title": "Slide Number",
+          "type": "integer"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "hidden": {
+          "default": false,
+          "title": "Hidden",
+          "type": "boolean"
+        },
+        "background": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SlideBackground"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "transition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SlideTransition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "animation_sequence": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "exit": "#/$defs/ExitEvent",
+                "picture": "#/$defs/PictureElement",
+                "shape": "#/$defs/ShapeElement",
+                "table": "#/$defs/TableElement"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ShapeElement"
+              },
+              {
+                "$ref": "#/$defs/PictureElement"
+              },
+              {
+                "$ref": "#/$defs/TableElement"
+              },
+              {
+                "$ref": "#/$defs/ExitEvent"
+              }
+            ]
+          },
+          "title": "Animation Sequence",
+          "type": "array"
+        },
+        "static_content": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "picture": "#/$defs/PictureElement",
+                "shape": "#/$defs/ShapeElement",
+                "table": "#/$defs/TableElement"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ShapeElement"
+              },
+              {
+                "$ref": "#/$defs/PictureElement"
+              },
+              {
+                "$ref": "#/$defs/TableElement"
+              }
+            ]
+          },
+          "title": "Static Content",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "slide_number"
+      ],
+      "title": "SlideNode",
+      "type": "object"
+    },
+    "SlideTransition": {
+      "description": "Slide-entry transition extracted from OOXML p:transition or MBS SlideBg.",
+      "properties": {
+        "effect": {
+          "default": "none",
+          "enum": [
+            "fade",
+            "fly-up",
+            "fly-down",
+            "fly-left",
+            "fly-right",
+            "scale",
+            "wipe",
+            "wipe-up",
+            "wipe-down",
+            "wipe-left",
+            "wipe-right",
+            "draw",
+            "none"
+          ],
+          "title": "Effect",
+          "type": "string"
+        },
+        "raw_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Type"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direction"
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Ms"
+        },
+        "advance_on_click": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Advance On Click"
+        }
+      },
+      "title": "SlideTransition",
+      "type": "object"
+    },
+    "StrokeSpec": {
+      "description": "Uniform stroke specification for lines, arrows, arcs, borders, and shapes.",
+      "properties": {
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "color_value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ColorValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "theme_color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Theme Color"
+        },
+        "dash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dash"
+        },
+        "linecap": {
+          "anyOf": [
+            {
+              "enum": [
+                "butt",
+                "round",
+                "square"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Linecap"
+        },
+        "linejoin": {
+          "anyOf": [
+            {
+              "enum": [
+                "miter",
+                "round",
+                "bevel"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Linejoin"
+        }
+      },
+      "title": "StrokeSpec",
+      "type": "object"
+    },
+    "TableCell": {
+      "description": "Single cell inside a PowerPoint or MBS grid table.",
+      "properties": {
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "font": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FontSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fill": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fill"
+        },
+        "fill_color": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ColorValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "borders": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CellBorders"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "col_span": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Col Span"
+        },
+        "row_span": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row Span"
+        },
+        "h_merge": {
+          "default": false,
+          "title": "H Merge",
+          "type": "boolean"
+        },
+        "v_merge": {
+          "default": false,
+          "title": "V Merge",
+          "type": "boolean"
+        }
+      },
+      "title": "TableCell",
+      "type": "object"
+    },
+    "TableData": {
+      "description": "Grid geometry and cell contents for a table element.",
+      "properties": {
+        "rows": {
+          "title": "Rows",
+          "type": "integer"
+        },
+        "cols": {
+          "title": "Cols",
+          "type": "integer"
+        },
+        "col_widths": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Col Widths",
+          "type": "array"
+        },
+        "row_heights": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Row Heights",
+          "type": "array"
+        },
+        "cells": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/TableCell"
+            },
+            "type": "array"
+          },
+          "title": "Cells",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rows",
+        "cols"
+      ],
+      "title": "TableData",
+      "type": "object"
+    },
+    "TableElement": {
+      "description": "Table grid element positioned on the 960x540 slide canvas.",
+      "properties": {
+        "kind": {
+          "const": "table",
+          "default": "table",
+          "title": "Kind",
+          "type": "string"
+        },
+        "shape_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shape Id"
+        },
+        "shape_name": {
+          "title": "Shape Name",
+          "type": "string"
+        },
+        "shape_type": {
+          "const": "table",
+          "default": "table",
+          "title": "Shape Type",
+          "type": "string"
+        },
+        "static": {
+          "default": false,
+          "title": "Static",
+          "type": "boolean"
+        },
+        "z_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Z Index"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Id"
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BoundingBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "table": {
+          "$ref": "#/$defs/TableData"
+        },
+        "animation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnimationSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "shape_name",
+        "table"
+      ],
+      "title": "TableElement",
+      "type": "object"
+    },
+    "TransitionSpec": {
+      "description": "Duration and easing configuration matching MBS Fragment TransitionConfig.",
+      "properties": {
+        "duration": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration"
+        },
+        "easing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Easing"
+        }
+      },
+      "title": "TransitionSpec",
+      "type": "object"
+    }
+  },
+  "description": "Language-agnostic, JSON-serializable presentation deck IR on the 960x540 canvas.",
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "deck_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Deck Id"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "file_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "File Path"
+    },
+    "file_name": {
+      "title": "File Name",
+      "type": "string"
+    },
+    "images_folder": {
+      "title": "Images Folder",
+      "type": "string"
+    },
+    "total_slides": {
+      "title": "Total Slides",
+      "type": "integer"
+    },
+    "total_custom_shows": {
+      "default": 0,
+      "title": "Total Custom Shows",
+      "type": "integer"
+    },
+    "total_linked_slides": {
+      "default": 0,
+      "title": "Total Linked Slides",
+      "type": "integer"
+    },
+    "source_dimensions": {
+      "$ref": "#/$defs/Dimensions"
+    },
+    "target_canvas": {
+      "$ref": "#/$defs/Dimensions"
+    },
+    "scale_factor": {
+      "title": "Scale Factor",
+      "type": "number"
+    },
+    "theme_colors": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Theme Colors",
+      "type": "object"
+    },
+    "custom_shows": {
+      "additionalProperties": {
+        "$ref": "#/$defs/CustomShowDef"
+      },
+      "title": "Custom Shows",
+      "type": "object"
+    },
+    "linked_slides": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SlideNode"
+      },
+      "title": "Linked Slides",
+      "type": "object"
+    },
+    "slides": {
+      "items": {
+        "$ref": "#/$defs/SlideNode"
+      },
+      "title": "Slides",
+      "type": "array"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/AssetRef"
+      },
+      "title": "Assets",
+      "type": "array"
+    },
+    "diagnostics": {
+      "items": {
+        "$ref": "#/$defs/Diagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    }
+  },
+  "required": [
+    "file_name",
+    "images_folder",
+    "total_slides",
+    "source_dimensions",
+    "scale_factor"
+  ],
+  "title": "DeckDocument",
+  "type": "object"
+}

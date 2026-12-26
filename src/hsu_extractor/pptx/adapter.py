@@ -396,14 +396,7 @@ class AdaptedShape:
             linecap = xml_stroke.linecap if xml_stroke is not None else None
             linejoin = xml_stroke.linejoin if xml_stroke is not None else None
 
-            if (
-                width_px is None
-                and color_hex is None
-                and theme_color is None
-                and dash is None
-                and linecap is None
-                and linejoin is None
-            ):
+            if width_px is None and color_hex is None and theme_color is None and dash is None:
                 return None
 
             return StrokeSpec(

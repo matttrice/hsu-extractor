@@ -1,0 +1,425 @@
+{
+  "schema_version": "1.0.0",
+  "deck_id": "02_connectors_arcs_arrows",
+  "title": null,
+  "file_path": null,
+  "file_name": "02_connectors_arcs_arrows.pptx",
+  "images_folder": "02_connectors_arcs_arrows",
+  "total_slides": 1,
+  "total_custom_shows": 0,
+  "total_linked_slides": 0,
+  "source_dimensions": {
+    "width": 1280,
+    "height": 720
+  },
+  "target_canvas": {
+    "width": 960,
+    "height": 540
+  },
+  "scale_factor": 0.75,
+  "theme_colors": {
+    "TEXT_1 (13)": "#000000",
+    "BACKGROUND_1 (14)": "#FFFFFF",
+    "TEXT_2 (15)": "#1F497D",
+    "BACKGROUND_2 (16)": "#EEECE1",
+    "ACCENT_1 (5)": "#4F81BD",
+    "ACCENT_2 (6)": "#C0504D",
+    "ACCENT_3 (7)": "#9BBB59",
+    "ACCENT_4 (8)": "#8064A2",
+    "ACCENT_5 (9)": "#4BACC6",
+    "ACCENT_6 (10)": "#F79646",
+    "HYPERLINK (11)": "#0000FF",
+    "FOLLOWED_HYPERLINK (12)": "#800080"
+  },
+  "custom_shows": {},
+  "linked_slides": {},
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": null,
+      "hidden": false,
+      "background": null,
+      "transition": null,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "kind": "shape",
+          "shape_id": "2",
+          "shape_name": "Up Arrow 1",
+          "shape_type": "arrow",
+          "preset_geometry": "upArrow",
+          "static": true,
+          "z_index": 0,
+          "group_id": null,
+          "layout": {
+            "x": 634,
+            "y": 86,
+            "width": 58,
+            "height": 173,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": null,
+          "font": null,
+          "fill": "#0000CC",
+          "fill_color": {
+            "hex": "#0000CC",
+            "theme_color": null,
+            "mbs_token": "--bg-level-3",
+            "opacity": null
+          },
+          "line": null,
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": {
+            "head_end": null,
+            "tail_end": "triangle",
+            "head_size": null
+          },
+          "line_endpoints": {
+            "start": {
+              "x": 663,
+              "y": 259
+            },
+            "end": {
+              "x": 663,
+              "y": 86
+            }
+          },
+          "arc_path": null,
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": false,
+          "scripture": null,
+          "animation": null
+        },
+        {
+          "kind": "shape",
+          "shape_id": "3",
+          "shape_name": "Curved Up Arrow 1",
+          "shape_type": "arrow",
+          "preset_geometry": "curvedUpArrow",
+          "static": true,
+          "z_index": 1,
+          "group_id": null,
+          "layout": {
+            "x": 734,
+            "y": 86,
+            "width": 101,
+            "height": 173,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": null,
+          "font": null,
+          "fill": "#B01A1A",
+          "fill_color": {
+            "hex": "#B01A1A",
+            "theme_color": null,
+            "mbs_token": "--bg-blood",
+            "opacity": null
+          },
+          "line": null,
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": {
+            "head_end": null,
+            "tail_end": "triangle",
+            "head_size": null
+          },
+          "line_endpoints": null,
+          "arc_path": {
+            "start": {
+              "x": 835,
+              "y": 86
+            },
+            "end": {
+              "x": 734,
+              "y": 86
+            },
+            "curve": -346,
+            "shift": null,
+            "large_arc": false,
+            "rx": null,
+            "ry": null
+          },
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": false,
+          "scripture": null,
+          "animation": null
+        },
+        {
+          "kind": "shape",
+          "shape_id": "52",
+          "shape_name": "Bezier Arc 1",
+          "shape_type": "freeform",
+          "preset_geometry": null,
+          "static": true,
+          "z_index": 4,
+          "group_id": null,
+          "layout": {
+            "x": 288,
+            "y": 72,
+            "width": 216,
+            "height": 108,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": null,
+          "font": null,
+          "fill": null,
+          "fill_color": null,
+          "line": {
+            "width": 4,
+            "color": "#FD8017",
+            "color_value": {
+              "hex": "#FD8017",
+              "theme_color": null,
+              "mbs_token": "--stroke-cmd-law",
+              "opacity": null
+            },
+            "theme_color": null,
+            "dash": null,
+            "linecap": null,
+            "linejoin": null
+          },
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": {
+            "head_end": null,
+            "tail_end": "triangle",
+            "head_size": null
+          },
+          "line_endpoints": null,
+          "arc_path": {
+            "start": {
+              "x": 288,
+              "y": 180
+            },
+            "end": {
+              "x": 504,
+              "y": 180
+            },
+            "curve": -162,
+            "shift": null,
+            "large_arc": false,
+            "rx": null,
+            "ry": null
+          },
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": "M 0,108 C 54,0 162,0 216,108",
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": false,
+          "scripture": null,
+          "animation": null
+        },
+        {
+          "kind": "shape",
+          "shape_id": "53",
+          "shape_name": "Preset Arc Large",
+          "shape_type": "arc (25)",
+          "preset_geometry": "arc",
+          "static": true,
+          "z_index": 5,
+          "group_id": null,
+          "layout": {
+            "x": 288,
+            "y": 252,
+            "width": 144,
+            "height": 144,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": null,
+          "font": null,
+          "fill": null,
+          "fill_color": null,
+          "line": {
+            "width": 3,
+            "color": "#00AAFF",
+            "color_value": {
+              "hex": "#00AAFF",
+              "theme_color": null,
+              "mbs_token": "--stroke-level-2",
+              "opacity": null
+            },
+            "theme_color": null,
+            "dash": null,
+            "linecap": null,
+            "linejoin": null
+          },
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": {
+            "head_end": null,
+            "tail_end": "triangle",
+            "head_size": null
+          },
+          "line_endpoints": null,
+          "arc_path": {
+            "start": {
+              "x": 288,
+              "y": 324
+            },
+            "end": {
+              "x": 360,
+              "y": 396
+            },
+            "curve": 123,
+            "shift": null,
+            "large_arc": true,
+            "rx": 72,
+            "ry": 72
+          },
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": false,
+          "scripture": null,
+          "animation": null
+        },
+        {
+          "kind": "shape",
+          "shape_id": "50",
+          "shape_name": "Diagonal Connector FlipH",
+          "shape_type": "connector",
+          "preset_geometry": "straightConnector1",
+          "static": true,
+          "z_index": 2,
+          "group_id": null,
+          "layout": {
+            "x": 72,
+            "y": 72,
+            "width": 144,
+            "height": 72,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": null,
+          "font": null,
+          "fill": null,
+          "fill_color": null,
+          "line": {
+            "width": 4,
+            "color": "#0000CC",
+            "color_value": {
+              "hex": "#0000CC",
+              "theme_color": null,
+              "mbs_token": "--stroke-level-3",
+              "opacity": null
+            },
+            "theme_color": null,
+            "dash": null,
+            "linecap": "round",
+            "linejoin": null
+          },
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": {
+            "head_end": null,
+            "tail_end": "triangle",
+            "head_size": null
+          },
+          "line_endpoints": {
+            "start": {
+              "x": 216,
+              "y": 72
+            },
+            "end": {
+              "x": 72,
+              "y": 144
+            }
+          },
+          "arc_path": null,
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": false,
+          "scripture": null,
+          "animation": null
+        },
+        {
+          "kind": "shape",
+          "shape_id": "51",
+          "shape_name": "Rotated Connector Markers",
+          "shape_type": "connector",
+          "preset_geometry": "straightConnector1",
+          "static": true,
+          "z_index": 3,
+          "group_id": null,
+          "layout": {
+            "x": 72,
+            "y": 216,
+            "width": 144,
+            "height": 72,
+            "rotation": 90.0,
+            "padding": null
+          },
+          "text": null,
+          "font": null,
+          "fill": null,
+          "fill_color": null,
+          "line": {
+            "width": 3,
+            "color": "#000000",
+            "color_value": {
+              "hex": "#000000",
+              "theme_color": null,
+              "mbs_token": "--stroke-level-0",
+              "opacity": null
+            },
+            "theme_color": null,
+            "dash": "sysDash",
+            "linecap": null,
+            "linejoin": null
+          },
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": {
+            "head_end": "oval",
+            "tail_end": "stealth",
+            "head_size": 4
+          },
+          "line_endpoints": {
+            "start": {
+              "x": 108,
+              "y": 180
+            },
+            "end": {
+              "x": 180,
+              "y": 324
+            }
+          },
+          "arc_path": null,
+          "start_marker": {
+            "radius": 4,
+            "fill": "#000000"
+          },
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": false,
+          "scripture": null,
+          "animation": null
+        }
+      ],
+      "error": null
+    }
+  ],
+  "assets": [],
+  "diagnostics": []
+}

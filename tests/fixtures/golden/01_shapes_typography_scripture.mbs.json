@@ -1,0 +1,221 @@
+{
+  "file_name": "01_shapes_typography_scripture.pptx",
+  "images_folder": "01_shapes_typography_scripture",
+  "total_slides": 1,
+  "total_custom_shows": 0,
+  "total_linked_slides": 0,
+  "source_dimensions": {
+    "width": 1280,
+    "height": 720
+  },
+  "target_canvas": {
+    "width": 960,
+    "height": 540
+  },
+  "scale_factor": 0.75,
+  "theme_colors": {
+    "TEXT_1 (13)": "#000000",
+    "BACKGROUND_1 (14)": "#FFFFFF",
+    "TEXT_2 (15)": "#1F497D",
+    "BACKGROUND_2 (16)": "#EEECE1",
+    "ACCENT_1 (5)": "#4F81BD",
+    "ACCENT_2 (6)": "#C0504D",
+    "ACCENT_3 (7)": "#9BBB59",
+    "ACCENT_4 (8)": "#8064A2",
+    "ACCENT_5 (9)": "#4BACC6",
+    "ACCENT_6 (10)": "#F79646",
+    "HYPERLINK (11)": "#0000FF",
+    "FOLLOWED_HYPERLINK (12)": "#800080"
+  },
+  "custom_shows": {},
+  "linked_slides": {},
+  "slides": [
+    {
+      "slide_number": 1,
+      "animation_sequence": [
+        {
+          "sequence": 1,
+          "shape_name": "Scripture Overlay",
+          "text": "<sup>1</sup> In the beginning God created the <u>heavens</u> and the <strong>earth</strong>. <sup>2</sup> The earth was without form and void. (NKJV)",
+          "timing": "click",
+          "z_index": 4,
+          "shape_type": "text_box",
+          "preset_geometry": "rect",
+          "layout": {
+            "x": 58,
+            "y": 144,
+            "width": 806,
+            "height": 230,
+            "rotation": 0
+          },
+          "font": {
+            "color": "#000000",
+            "wrap": true,
+            "color_token": "--text-level-0"
+          },
+          "is_scripture": true,
+          "scripture": {
+            "title": "Genesis 1:1-3",
+            "version": "NKJV",
+            "scale": "lg",
+            "overlay_hint": {
+              "role": "overlay",
+              "paired_shape_id": "5",
+              "paired_shape_name": "Scripture Base",
+              "added_tags": [
+                "strong",
+                "u"
+              ]
+            },
+            "pens": [
+              {
+                "text": "heavens",
+                "start_offset": 35,
+                "end_offset": 42,
+                "step": 1,
+                "highlight": true
+              },
+              {
+                "text": "earth",
+                "start_offset": 51,
+                "end_offset": 56,
+                "step": 1,
+                "highlight": false,
+                "bold": true
+              }
+            ]
+          },
+          "entrance_effect": "fade",
+          "entrance_preset_id": "10",
+          "entrance_preset_subtype": "0",
+          "entrance_duration": 500
+        }
+      ],
+      "static_content": [
+        {
+          "shape_name": "Title 1",
+          "static": true,
+          "text": "Genesis 1:1-3",
+          "z_index": 0,
+          "shape_type": "rectangle (1)",
+          "preset_geometry": "rect",
+          "layout": {
+            "x": 58,
+            "y": 29,
+            "width": 360,
+            "height": 65,
+            "rotation": 0
+          },
+          "fill": "#00AAFF",
+          "fill_token": "--bg-level-2",
+          "line": {
+            "width": 3,
+            "color": "#FD8017",
+            "color_token": "--stroke-cmd-law"
+          },
+          "font": {
+            "v_align": "middle",
+            "align": "center",
+            "font_name": "Arial Black",
+            "font_size": 28.0,
+            "color": "#FFFFFF",
+            "color_token": "--text-ghost"
+          }
+        },
+        {
+          "shape_name": "Bold Label",
+          "static": true,
+          "text": "Creation",
+          "z_index": 1,
+          "shape_type": "text_box",
+          "preset_geometry": "rect",
+          "layout": {
+            "x": 446,
+            "y": 29,
+            "width": 180,
+            "height": 43,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 24.0,
+            "bold": true,
+            "color": "#000000",
+            "color_token": "--text-level-0"
+          }
+        },
+        {
+          "shape_name": "Mixed Markup",
+          "static": true,
+          "text": "<strong>Moses</strong><br><em>Leader &amp; Mediator</em>",
+          "z_index": 2,
+          "shape_type": "text_box",
+          "preset_geometry": "rect",
+          "layout": {
+            "x": 648,
+            "y": 29,
+            "width": 230,
+            "height": 65,
+            "rotation": 0
+          },
+          "font": {
+            "font_size": 20.0,
+            "bold": true,
+            "wrap": true
+          }
+        },
+        {
+          "shape_name": "Scripture Base",
+          "static": true,
+          "text": "<sup>1</sup> In the beginning God created the heavens and the earth. <sup>2</sup> The earth was without form and void. (NKJV)",
+          "z_index": 3,
+          "shape_type": "text_box",
+          "preset_geometry": "rect",
+          "layout": {
+            "x": 58,
+            "y": 144,
+            "width": 806,
+            "height": 230,
+            "rotation": 0
+          },
+          "font": {
+            "color": "#000000",
+            "wrap": true,
+            "color_token": "--text-level-0"
+          },
+          "is_scripture": true,
+          "scripture": {
+            "title": "Genesis 1:1-3",
+            "version": "NKJV",
+            "scale": "lg",
+            "overlay_hint": {
+              "role": "base",
+              "paired_shape_id": "6",
+              "paired_shape_name": "Scripture Overlay",
+              "added_tags": [
+                "strong",
+                "u"
+              ]
+            },
+            "pens": [
+              {
+                "text": "heavens",
+                "start_offset": 35,
+                "end_offset": 42,
+                "step": 1,
+                "highlight": true
+              },
+              {
+                "text": "earth",
+                "start_offset": 51,
+                "end_offset": 56,
+                "step": 1,
+                "highlight": false,
+                "bold": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

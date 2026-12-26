@@ -421,7 +421,7 @@ def sanitize_scripture_block_font(
     if not is_scripture:
         return element
 
-    if element.hyperlink is not None:
+    if element.hyperlink is not None and element.hyperlink.type != "url":
         return element
 
     if is_title_placeholder_or_label(element.shape_type, element.shape_name):

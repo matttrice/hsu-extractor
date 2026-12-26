@@ -351,7 +351,7 @@ def should_force_font_wrap(
     if not isinstance(width, (int, float)) or width <= 0:
         return False
 
-    compact_text = " ".join(normalized_text.split())
+    compact_text = " ".join(html.unescape(normalized_text).split())
     if len(compact_text) < WRAP_MIN_TEXT_LENGTH:
         return False
 

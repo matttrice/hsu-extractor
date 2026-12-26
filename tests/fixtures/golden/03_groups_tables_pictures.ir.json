@@ -1,0 +1,391 @@
+{
+  "schema_version": "1.0.0",
+  "deck_id": "03_groups_tables_pictures",
+  "title": null,
+  "file_path": null,
+  "file_name": "03_groups_tables_pictures.pptx",
+  "images_folder": "03_groups_tables_pictures",
+  "total_slides": 1,
+  "total_custom_shows": 0,
+  "total_linked_slides": 1,
+  "source_dimensions": {
+    "width": 1280,
+    "height": 720
+  },
+  "target_canvas": {
+    "width": 960,
+    "height": 540
+  },
+  "scale_factor": 0.75,
+  "theme_colors": {
+    "TEXT_1 (13)": "#000000",
+    "BACKGROUND_1 (14)": "#FFFFFF",
+    "TEXT_2 (15)": "#1F497D",
+    "BACKGROUND_2 (16)": "#EEECE1",
+    "ACCENT_1 (5)": "#4F81BD",
+    "ACCENT_2 (6)": "#C0504D",
+    "ACCENT_3 (7)": "#9BBB59",
+    "ACCENT_4 (8)": "#8064A2",
+    "ACCENT_5 (9)": "#4BACC6",
+    "ACCENT_6 (10)": "#F79646",
+    "HYPERLINK (11)": "#0000FF",
+    "FOLLOWED_HYPERLINK (12)": "#800080"
+  },
+  "custom_shows": {},
+  "linked_slides": {
+    "2": {
+      "slide_number": 2,
+      "title": null,
+      "hidden": true,
+      "background": null,
+      "transition": null,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "kind": "shape",
+          "shape_id": "2",
+          "shape_name": "Hidden Grouped Label",
+          "shape_type": "text_box",
+          "preset_geometry": "rect",
+          "static": true,
+          "z_index": 0,
+          "group_id": null,
+          "layout": {
+            "x": 72,
+            "y": 72,
+            "width": 288,
+            "height": 58,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": "Linked Drill Detail",
+          "font": {
+            "font_name": null,
+            "font_size": 24.0,
+            "bold": null,
+            "italic": null,
+            "underline": null,
+            "color": null,
+            "color_value": null,
+            "theme_color": null,
+            "align": null,
+            "v_align": null,
+            "wrap": null
+          },
+          "fill": null,
+          "fill_color": null,
+          "line": null,
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": null,
+          "line_endpoints": null,
+          "arc_path": null,
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": false,
+          "scripture": null,
+          "animation": null
+        }
+      ],
+      "error": null
+    }
+  },
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": null,
+      "hidden": false,
+      "background": null,
+      "transition": null,
+      "animation_sequence": [],
+      "static_content": [
+        {
+          "kind": "picture",
+          "shape_id": "2",
+          "shape_name": "Grouped Photo",
+          "shape_type": "picture",
+          "image": "image1.png",
+          "asset_ref": {
+            "id": "image1.png",
+            "filename": "image1.png",
+            "media_path": "media/image1.png",
+            "mime_type": "image/png",
+            "byte_size": 83,
+            "sha256": "49bb0914c7e180cc0aa6ae4008d6d2f8b7045d0b3ddf024795da33b3ec19274c",
+            "width": 16,
+            "height": 12
+          },
+          "description": "Sample diagram image",
+          "fit": null,
+          "static": true,
+          "z_index": 0,
+          "group_id": "60",
+          "layout": {
+            "x": 72,
+            "y": 72,
+            "width": 144,
+            "height": 108,
+            "rotation": 0,
+            "padding": null
+          },
+          "line": {
+            "width": 3,
+            "color": "#000000",
+            "color_value": {
+              "hex": "#000000",
+              "theme_color": null,
+              "mbs_token": "--stroke-level-0",
+              "opacity": null
+            },
+            "theme_color": null,
+            "dash": null,
+            "linecap": null,
+            "linejoin": null
+          },
+          "hyperlink": {
+            "type": "slide",
+            "id": null,
+            "name": null,
+            "slide_number": 2,
+            "r_id": null,
+            "action": null,
+            "url": null,
+            "drill_to": null,
+            "click_to": null,
+            "return_here": false,
+            "auto_drill": false
+          },
+          "animation": null
+        },
+        {
+          "kind": "table",
+          "shape_id": "70",
+          "shape_name": "Calendar Grid",
+          "shape_type": "table",
+          "static": true,
+          "z_index": 1,
+          "group_id": "60",
+          "layout": {
+            "x": 252,
+            "y": 72,
+            "width": 180,
+            "height": 108,
+            "rotation": 0,
+            "padding": null
+          },
+          "table": {
+            "rows": 2,
+            "cols": 2,
+            "col_widths": [
+              90,
+              90
+            ],
+            "row_heights": [
+              54,
+              54
+            ],
+            "cells": [
+              [
+                {
+                  "text": "Week Header",
+                  "font": {
+                    "font_name": null,
+                    "font_size": 12.0,
+                    "bold": true,
+                    "italic": null,
+                    "underline": null,
+                    "color": "#000000",
+                    "color_value": {
+                      "hex": "#000000",
+                      "theme_color": null,
+                      "mbs_token": "--text-level-0",
+                      "opacity": null
+                    },
+                    "theme_color": null,
+                    "align": "center",
+                    "v_align": "middle",
+                    "wrap": null
+                  },
+                  "fill": "#E8E8E8",
+                  "fill_color": {
+                    "hex": "#E8E8E8",
+                    "theme_color": null,
+                    "mbs_token": "--bg-light",
+                    "opacity": null
+                  },
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000",
+                      "color_value": {
+                        "hex": "#000000",
+                        "theme_color": null,
+                        "mbs_token": "--stroke-level-0",
+                        "opacity": null
+                      },
+                      "theme_color": null,
+                      "dash": null,
+                      "linecap": null,
+                      "linejoin": null
+                    },
+                    "right": {
+                      "width": 1,
+                      "color": "#000000",
+                      "color_value": {
+                        "hex": "#000000",
+                        "theme_color": null,
+                        "mbs_token": "--stroke-level-0",
+                        "opacity": null
+                      },
+                      "theme_color": null,
+                      "dash": null,
+                      "linecap": null,
+                      "linejoin": null
+                    },
+                    "top": {
+                      "width": 1,
+                      "color": "#000000",
+                      "color_value": {
+                        "hex": "#000000",
+                        "theme_color": null,
+                        "mbs_token": "--stroke-level-0",
+                        "opacity": null
+                      },
+                      "theme_color": null,
+                      "dash": null,
+                      "linecap": null,
+                      "linejoin": null
+                    },
+                    "bottom": {
+                      "width": 1,
+                      "color": "#000000",
+                      "color_value": {
+                        "hex": "#000000",
+                        "theme_color": null,
+                        "mbs_token": "--stroke-level-0",
+                        "opacity": null
+                      },
+                      "theme_color": null,
+                      "dash": null,
+                      "linecap": null,
+                      "linejoin": null
+                    }
+                  },
+                  "col_span": 2,
+                  "row_span": null,
+                  "h_merge": false,
+                  "v_merge": false
+                },
+                {
+                  "text": null,
+                  "font": null,
+                  "fill": null,
+                  "fill_color": null,
+                  "borders": null,
+                  "col_span": null,
+                  "row_span": null,
+                  "h_merge": true,
+                  "v_merge": false
+                }
+              ],
+              [
+                {
+                  "text": "Day 1<br>Light",
+                  "font": {
+                    "font_name": null,
+                    "font_size": 9.0,
+                    "bold": null,
+                    "italic": null,
+                    "underline": null,
+                    "color": "#000000",
+                    "color_value": {
+                      "hex": "#000000",
+                      "theme_color": null,
+                      "mbs_token": "--text-level-0",
+                      "opacity": null
+                    },
+                    "theme_color": null,
+                    "align": "left",
+                    "v_align": "top",
+                    "wrap": true
+                  },
+                  "fill": null,
+                  "fill_color": null,
+                  "borders": {
+                    "left": {
+                      "width": 1,
+                      "color": "#000000",
+                      "color_value": {
+                        "hex": "#000000",
+                        "theme_color": null,
+                        "mbs_token": "--stroke-level-0",
+                        "opacity": null
+                      },
+                      "theme_color": null,
+                      "dash": null,
+                      "linecap": null,
+                      "linejoin": null
+                    },
+                    "right": null,
+                    "top": null,
+                    "bottom": null
+                  },
+                  "col_span": null,
+                  "row_span": null,
+                  "h_merge": false,
+                  "v_merge": false
+                },
+                {
+                  "text": "Day 2",
+                  "font": {
+                    "font_name": null,
+                    "font_size": 9.0,
+                    "bold": null,
+                    "italic": null,
+                    "underline": null,
+                    "color": "#0000CC",
+                    "color_value": {
+                      "hex": "#0000CC",
+                      "theme_color": null,
+                      "mbs_token": "--text-level-3",
+                      "opacity": null
+                    },
+                    "theme_color": null,
+                    "align": null,
+                    "v_align": null,
+                    "wrap": null
+                  },
+                  "fill": null,
+                  "fill_color": null,
+                  "borders": null,
+                  "col_span": null,
+                  "row_span": null,
+                  "h_merge": false,
+                  "v_merge": false
+                }
+              ]
+            ]
+          },
+          "animation": null
+        }
+      ],
+      "error": null
+    }
+  ],
+  "assets": [
+    {
+      "id": "image1.png",
+      "filename": "image1.png",
+      "media_path": "media/image1.png",
+      "mime_type": "image/png",
+      "byte_size": 83,
+      "sha256": "49bb0914c7e180cc0aa6ae4008d6d2f8b7045d0b3ddf024795da33b3ec19274c",
+      "width": 16,
+      "height": 12
+    }
+  ],
+  "diagnostics": []
+}
