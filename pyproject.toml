@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hsu-extractor"
+version = "0.2.0"
+description = "Typed PowerPoint and MBS presentation deck extraction and conversion engine"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+    "python-pptx>=1.0.2",
+    "lxml>=5.3.0",
+    "pydantic>=2.10.0",
+    "pillow>=11.0.0",
+    "typer>=0.15.0",
+    "rich>=13.9.0",
+]
+
+[project.optional-dependencies]
+service = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.34.0",
+    "python-multipart>=0.0.20",
+]
+
+[project.scripts]
+hsu = "hsu_extractor.cli.app:main"
+hsu-extractor = "hsu_extractor.cli.app:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "httpx>=0.28.0",
+    "ruff>=0.9.0",
+    "pyright>=1.1.390",
+    "lxml-stubs>=0.5.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hsu_extractor"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = [
+    "tests/parity/_oracle.py",
+    "extractor.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+include = ["src", "tests"]
+exclude = [
+    "tests/parity/_oracle.py",
+    "extractor.py",
+    ".venv",
+    "**/__pycache__",
+]
+reportMissingTypeStubs = false
+reportUnusedImport = "error"
+reportUnusedVariable = "error"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "parity: 20-deck corpus parity and diff audit tests against /Users/badger/repos/hsu-pptx",
+    "integration: portable golden fixture integration tests",
+]
