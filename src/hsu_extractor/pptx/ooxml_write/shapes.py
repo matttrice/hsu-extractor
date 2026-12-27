@@ -70,6 +70,7 @@ TABLE_GRAPHIC_URI = "http://schemas.openxmlformats.org/drawingml/2006/table"
 _SVG_TOKEN_RE = re.compile(
     r"[MmLlHhVvCcSsQqTtAaZz]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?"
 )
+_DASH_NUM_RE = re.compile(r"\d+(?:\.\d+)?")
 
 _DASH_TO_PRST: dict[str, str] = {
     "solid": "solid",
@@ -80,9 +81,13 @@ _DASH_TO_PRST: dict[str, str] = {
     "lgDashDot": "lgDashDot",
     "lgDashDotDot": "lgDashDotDot",
     "sysDash": "sysDash",
+    "sysDashDot": "sysDashDot",
+    "sysDashDotDot": "sysDashDotDot",
     "dot": "dot",
     "sysDot": "sysDot",
 }
+
+_DASH_LOWER_TO_PRST: dict[str, str] = {k.lower(): v for k, v in _DASH_TO_PRST.items()}
 
 _CAP_TO_OOXML: dict[StrokeLineCap, str] = {
     "butt": "flat",
@@ -306,9 +311,46 @@ def _arrow_dim_from_head_size(head_size: float | None) -> str:
         return "med"
     if head_size <= 2.2:
         return "sm"
-    if head_size >= 3.6:
+    if head_size >= 2.8:
         return "lg"
     return "med"
+
+
+def _resolve_prst_dash(raw_dash: str | None, stroke_width_px: float) -> str | None:
+    """Map an OOXML dash name or SVG numeric stroke-dasharray onto ST_PresetLineDashVal."""
+    if not raw_dash:
+        return None
+    cleaned = raw_dash.strip()
+    if not cleaned:
+        return None
+
+    direct = _DASH_TO_PRST.get(cleaned) or _DASH_LOWER_TO_PRST.get(cleaned.lower())
+    if direct is not None:
+        return None if direct == "solid" else direct
+
+    nums = [float(tok) for tok in _DASH_NUM_RE.findall(cleaned)]
+    if not nums or all(val <= 0.0 for val in nums):
+        return None
+
+    eff_w = max(stroke_width_px, 1.0)
+    dashes = nums[0::2]
+    gaps = nums[1::2] if len(nums) > 1 else dashes
+
+    if len(dashes) >= 2 and max(dashes) > 1.5 * max(min(dashes), 1e-6):
+        if len(dashes) >= 3:
+            return "lgDashDotDot"
+        if max(dashes) / eff_w >= 5.0:
+            return "lgDashDot"
+        return "dashDot"
+
+    dash_len = dashes[0]
+    gap_len = gaps[0]
+    ratio = dash_len / eff_w
+    if ratio <= 1.8:
+        return "sysDot" if gap_len <= 2.0 * dash_len else "dot"
+    if ratio <= 5.5:
+        return "dash"
+    return "lgDash"
 
 
 def _arrow_dim_from_marker(marker: CircleMarker, stroke_width: float) -> str:
@@ -370,9 +412,11 @@ def _build_ln_element(
     else:
         etree.SubElement(ln, qn("a:noFill"))
 
+    eff_stroke_w = width_px if (width_px is not None and width_px > 0) else 3.0
+
     if stroke is not None and stroke.dash:
-        dash_val = _DASH_TO_PRST.get(stroke.dash, stroke.dash)
-        if dash_val and dash_val != "solid":
+        dash_val = _resolve_prst_dash(stroke.dash, eff_stroke_w)
+        if dash_val is not None:
             etree.SubElement(ln, qn("a:prstDash"), val=dash_val)
 
     if stroke is not None and stroke.linejoin:
@@ -382,8 +426,6 @@ def _build_ln_element(
             etree.SubElement(ln, qn("a:bevel"))
         elif stroke.linejoin == "miter":
             etree.SubElement(ln, qn("a:miter"))
-
-    eff_stroke_w = width_px if (width_px is not None and width_px > 0) else 3.0
 
     # Head end (start)
     head_type: str | None = None
@@ -1437,17 +1479,137 @@ def _build_standard_shape(
     return sp
 
 
+def _is_heavy_straight_arrow(elem: ShapeElement) -> bool:
+    """Return True for bold straight MBS Arrows rendered best as native block arrows."""
+    if elem.shape_type != "arrow" or elem.line_endpoints is None or elem.arc_path is not None:
+        return False
+    if elem.preset_geometry in BLOCK_ARROW_PRESETS:
+        return False
+    if elem.arrow_ends is None or elem.arrow_ends.tail_end != "triangle":
+        return False
+    if elem.arrow_ends.head_end and elem.arrow_ends.head_end != "none":
+        return False
+    if elem.start_marker is not None or elem.end_marker is not None:
+        return False
+    if elem.line is None or elem.line.width is None or elem.line.dash:
+        return False
+    return float(elem.line.width) >= 8.0
+
+
+def _build_heavy_block_arrow(
+    spid: str,
+    elem: ShapeElement,
+    ctx: SlideBuildContext,
+) -> XmlElement:
+    """Emit a rotated native ``rightArrow`` matching Arrow.svelte shaft and head geometry."""
+    assert elem.line_endpoints is not None
+    assert elem.line is not None and elem.line.width is not None
+
+    sx, sy = float(elem.line_endpoints.start.x), float(elem.line_endpoints.start.y)
+    ex, ey = float(elem.line_endpoints.end.x), float(elem.line_endpoints.end.y)
+    dx, dy = ex - sx, ey - sy
+    length = max(math.hypot(dx, dy), 1.0)
+    angle_deg = math.degrees(math.atan2(dy, dx)) % 360.0
+
+    stroke_w = float(elem.line.width)
+    head_size = (
+        float(elem.arrow_ends.head_size)
+        if (elem.arrow_ends is not None and elem.arrow_ends.head_size is not None)
+        else 3.0
+    )
+    head_len = min(stroke_w * head_size, length * 0.85)
+    head_full_w = max(stroke_w * head_size * 1.2, stroke_w * 1.5)
+
+    ss = max(min(length, head_full_w), 1e-6)
+    adj1 = max(5000, min(100000, round((stroke_w / head_full_w) * 100000.0)))
+    max_adj2 = round((length / ss) * 100000.0)
+    adj2 = max(0, min(max_adj2, round((head_len / ss) * 100000.0)))
+
+    mx, my = (sx + ex) / 2.0, (sy + ey) / 2.0
+    box_x = mx - length / 2.0
+    box_y = my - head_full_w / 2.0
+
+    fill_hex, fill_opacity = resolve_color(
+        elem.line.color,
+        elem.line.color_value,
+        theme_colors=ctx.theme_map,
+        default_hex="#000000",
+    )
+
+    sp = etree.Element(qn("p:sp"))
+    nv = etree.SubElement(sp, qn("p:nvSpPr"))
+    cnvpr = etree.SubElement(nv, qn("p:cNvPr"), id=spid, name=sanitize_xml_text(elem.shape_name))
+    _attach_hyperlink(cnvpr, elem.hyperlink, ctx)
+    etree.SubElement(nv, qn("p:cNvSpPr"))
+    etree.SubElement(nv, qn("p:nvPr"))
+
+    sp_pr = etree.SubElement(sp, qn("p:spPr"))
+    sp_pr.append(
+        _build_xfrm(
+            ctx.metrics.x_emu(box_x),
+            ctx.metrics.y_emu(box_y),
+            ctx.metrics.w_emu(length),
+            ctx.metrics.h_emu(head_full_w),
+            rotation=angle_deg,
+        )
+    )
+    prst = etree.SubElement(sp_pr, qn("a:prstGeom"), prst="rightArrow")
+    av_lst = etree.SubElement(prst, qn("a:avLst"))
+    etree.SubElement(av_lst, qn("a:gd"), name="adj1", fmla=f"val {adj1}")
+    etree.SubElement(av_lst, qn("a:gd"), name="adj2", fmla=f"val {adj2}")
+
+    if fill_hex is not None:
+        sp_pr.append(build_solid_fill(fill_hex, fill_opacity))
+    else:
+        etree.SubElement(sp_pr, qn("a:noFill"))
+
+    ln_none = etree.SubElement(sp_pr, qn("a:ln"))
+    etree.SubElement(ln_none, qn("a:noFill"))
+    return sp
+
+
+def _resolve_pen_overlay_fill(
+    elem: ShapeElement,
+    ctx: SlideBuildContext,
+) -> tuple[str | None, float | None]:
+    """Resolve opaque backing fill for cumulative Pen overlays (None on photo backgrounds)."""
+    elem_hex, elem_op = resolve_color(elem.fill, elem.fill_color, theme_colors=ctx.theme_map)
+    if elem_hex is not None and (elem_op is None or elem_op >= 0.99):
+        return elem_hex, None
+
+    bg = ctx.slide.background
+    if bg is not None and bg.image:
+        return None, None
+    if bg is not None:
+        bg_hex, bg_op = resolve_color(bg.fill, bg.fill_color, theme_colors=ctx.theme_map)
+        if bg_hex is not None and (bg_op is None or bg_op >= 0.99):
+            return bg_hex, None
+
+    lt1_hex, _ = resolve_color(
+        ctx.theme_map.resolve("lt1"),
+        None,
+        theme_colors=ctx.theme_map,
+        default_hex="#FFFFFF",
+    )
+    return lt1_hex, None
+
+
 def _emit_stepped_pen_overlays(
+    base_spid: str,
     elem: ShapeElement,
     ctx: SlideBuildContext,
     sp_tree: XmlElement,
     *,
     prepend_scripture_title: bool,
+    base_is_animated: bool = False,
 ) -> None:
-    """Emit step-sequenced overlay shapes for stepped PenSpans and schedule their animations."""
+    """Emit cumulative full-state overlay shapes for stepped PenSpans and schedule handoffs."""
     groups = collect_stepped_pen_groups(elem)
     if not groups:
         return
+
+    ov_fill_hex, ov_fill_op = _resolve_pen_overlay_fill(elem, ctx)
+    prev_ov_spid: str | None = None
 
     for idx, grp in enumerate(groups, start=1):
         ov_spid = ctx.alloc_spid()
@@ -1462,7 +1624,10 @@ def _emit_stepped_pen_overlays(
         sp_pr.append(_build_xfrm_from_box(elem.layout, ctx.metrics))
         prst = etree.SubElement(sp_pr, qn("a:prstGeom"), prst="rect")
         etree.SubElement(prst, qn("a:avLst"))
-        etree.SubElement(sp_pr, qn("a:noFill"))
+        if ov_fill_hex is not None:
+            sp_pr.append(build_solid_fill(ov_fill_hex, ov_fill_op))
+        else:
+            etree.SubElement(sp_pr, qn("a:noFill"))
         ln_none = etree.SubElement(sp_pr, qn("a:ln"))
         etree.SubElement(ln_none, qn("a:noFill"))
 
@@ -1473,27 +1638,58 @@ def _emit_stepped_pen_overlays(
                 theme_colors=ctx.theme_map,
                 prepend_scripture_title=prepend_scripture_title,
                 active_pens=grp.pens,
-                transparent_non_active=True,
+                transparent_non_active=False,
             )
         )
         sp_tree.append(sp)
+
+        hide_spid: str | None = None
+        if grp.hide_previous and prev_ov_spid is not None:
+            hide_spid = prev_ov_spid
+        elif idx == 1 and (ov_fill_hex is None or base_is_animated):
+            hide_spid = base_spid
+
         ctx.overlay_events.append(
             ScheduledOverlayEvent(
                 spid=ov_spid,
                 step=grp.step,
                 exit_step=grp.exit_step,
+                hide_spid=hide_spid,
             )
         )
+        prev_ov_spid = ov_spid
 
 
-def _emit_shape_element(elem: ShapeElement, ctx: SlideBuildContext, sp_tree: XmlElement) -> None:
+def _emit_shape_element(
+    elem: ShapeElement,
+    ctx: SlideBuildContext,
+    sp_tree: XmlElement,
+    *,
+    is_animated: bool = False,
+) -> None:
     """Dispatch a ShapeElement to the appropriate OOXML geometry builder and append to spTree."""
     spid = ctx.alloc_spid()
     preset = elem.preset_geometry
     is_block_arrow = preset in BLOCK_ARROW_PRESETS
     is_curved_block_arrow = preset in CURVED_BLOCK_ARROWS
 
-    # 1. Connectors / straight lines (not block arrows)
+    # 1. Heavy straight MBS <Arrow> (width >= 8, no markers/dash) -> native rotated rightArrow
+    if _is_heavy_straight_arrow(elem):
+        assert elem.line_endpoints is not None
+        start = elem.line_endpoints.start
+        end = elem.line_endpoints.end
+        node = _build_heavy_block_arrow(spid, elem, ctx)
+        sp_tree.append(node)
+        ctx.register_binding(
+            elem,
+            spid,
+            draw_direction=_direction_from_delta(
+                float(end.x) - float(start.x), float(end.y) - float(start.y)
+            ),
+        )
+        return
+
+    # 2. Connectors / straight lines (not block arrows)
     if elem.line_endpoints is not None and not is_block_arrow and elem.arc_path is None:
         start = elem.line_endpoints.start
         end = elem.line_endpoints.end
@@ -1574,7 +1770,14 @@ def _emit_shape_element(elem: ShapeElement, ctx: SlideBuildContext, sp_tree: Xml
     ctx.register_binding(elem, spid, companion_spids=companion_spids)
 
     # 6. Synthesize stepped <Pen> overlays when applicable
-    _emit_stepped_pen_overlays(elem, ctx, sp_tree, prepend_scripture_title=prepend_title)
+    _emit_stepped_pen_overlays(
+        spid,
+        elem,
+        ctx,
+        sp_tree,
+        prepend_scripture_title=prepend_title,
+        base_is_animated=is_animated,
+    )
 
 
 def _emit_picture_element(
@@ -1733,10 +1936,16 @@ def _emit_table_element(
     ctx.register_binding(elem, spid)
 
 
-def _emit_slide_element(elem: SlideElement, ctx: SlideBuildContext, sp_tree: XmlElement) -> None:
+def _emit_slide_element(
+    elem: SlideElement,
+    ctx: SlideBuildContext,
+    sp_tree: XmlElement,
+    *,
+    is_animated: bool = False,
+) -> None:
     """Emit any visual SlideElement (ShapeElement, PictureElement, or TableElement)."""
     if isinstance(elem, ShapeElement):
-        _emit_shape_element(elem, ctx, sp_tree)
+        _emit_shape_element(elem, ctx, sp_tree, is_animated=is_animated)
     elif isinstance(elem, PictureElement):
         _emit_picture_element(elem, ctx, sp_tree)
     elif isinstance(elem, TableElement):
@@ -1805,20 +2014,20 @@ def build_slide_xml(ctx: SlideBuildContext) -> tuple[XmlElement, SlideRelationsh
             _emit_slide_element(bg_el_item, ctx, sp_tree)
 
     # 2. Regular slide elements (static + animated) sorted stably by (z_index or 0, original_order).
-    visual_items: list[tuple[int, int, SlideElement]] = []
+    visual_items: list[tuple[int, int, SlideElement, bool]] = []
     order_idx = 0
     for el in ctx.slide.static_content:
-        visual_items.append((el.z_index if el.z_index is not None else 0, order_idx, el))
+        visual_items.append((el.z_index if el.z_index is not None else 0, order_idx, el, False))
         order_idx += 1
     for el in ctx.slide.animation_sequence:
         if isinstance(el, ExitEvent):
             continue
-        visual_items.append((el.z_index if el.z_index is not None else 0, order_idx, el))
+        visual_items.append((el.z_index if el.z_index is not None else 0, order_idx, el, True))
         order_idx += 1
 
     visual_items.sort(key=lambda item: (item[0], item[1]))
-    for _, _, item_el in visual_items:
-        _emit_slide_element(item_el, ctx, sp_tree)
+    for _, _, item_el, item_is_animated in visual_items:
+        _emit_slide_element(item_el, ctx, sp_tree, is_animated=item_is_animated)
 
     # 3. Color map override (mandatory before p:transition / p:timing in ECMA-376)
     clr_map_ovr = etree.SubElement(sld, qn("p:clrMapOvr"))

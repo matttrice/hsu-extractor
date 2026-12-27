@@ -44,7 +44,7 @@ _ENTRANCE_PRESET_MAP: dict[AnimationPreset, tuple[str, str, _BehaviorKind, str |
 
 # Inverse mapping of pptx/animations.py map_exit_preset() -> (id, subtype, kind, filter).
 _EXIT_PRESET_MAP: dict[AnimationPreset, tuple[str, str, _BehaviorKind, str | None]] = {
-    "none": ("10", "0", "animEffect", "fade"),
+    "none": ("1", "0", "appear", None),
     "fade": ("10", "0", "animEffect", "fade"),
     "draw": ("10", "0", "animEffect", "fade"),
     "fly-down": ("2", "1", "anim", None),
@@ -89,12 +89,13 @@ class ShapeAnimationBinding:
 
 @dataclass(frozen=True)
 class ScheduledOverlayEvent:
-    """Step-triggered animation registration for a synthesized stepped Pen overlay shape."""
+    """Step-triggered animation registration for a cumulative stepped Pen overlay shape."""
 
     spid: str
     step: float
     exit_step: float | None = None
-    effect: AnimationPreset = "fade"
+    hide_spid: str | None = None
+    effect: AnimationPreset = "none"
     duration: int = DEFAULT_EFFECT_DURATION_MS
 
 
@@ -350,7 +351,10 @@ def _build_effect_par(
         )
         if beh_node is not None:
             child_lst.append(beh_node)
-        child_lst.append(_build_visibility_set(ids, spid, visible=False, delay=str(max(1, dur_ms))))
+            hide_delay = str(max(1, dur_ms))
+        else:
+            hide_delay = "0"
+        child_lst.append(_build_visibility_set(ids, spid, visible=False, delay=hide_delay))
         return par
 
     # Entrance effect
@@ -476,7 +480,21 @@ def _collect_actions_for_slide(
             )
         )
 
-        has_entrance = anim is None or anim.entrance_effect is not None or anim.motion_path is None
+        has_translating_keyframes = bool(
+            anim is not None
+            and any(kf.x is not None or kf.y is not None for kf in anim.keyframes)
+        )
+        entrance_motion = (
+            None
+            if has_translating_keyframes
+            else (anim.motion_path if anim is not None else None)
+        )
+
+        has_entrance = (
+            anim is None
+            or anim.entrance_effect is not None
+            or entrance_motion is None
+        )
         if has_entrance:
             actions.append(
                 _TimelineAction(
@@ -493,23 +511,23 @@ def _collect_actions_for_slide(
                     preset_subtype=anim.entrance_preset_subtype if anim is not None else None,
                     duration=eff_dur,
                     easing=eff_easing,
-                    motion_path=anim.motion_path if anim is not None else None,
+                    motion_path=entrance_motion,
                     draw_direction=binding.draw_direction,
                     step=step_val,
                     order=order,
                 )
             )
             order += 1
-        elif anim is not None and anim.motion_path is not None:
+        elif entrance_motion is not None:
             actions.append(
                 _TimelineAction(
                     spids=binding.all_spids,
                     kind="path",
                     timing=timing,
                     delay=delay,
-                    duration=anim.motion_path.duration,
-                    easing=anim.motion_path.easing or eff_easing,
-                    motion_path=anim.motion_path,
+                    duration=entrance_motion.duration,
+                    easing=entrance_motion.easing or eff_easing,
+                    motion_path=entrance_motion,
                     step=step_val,
                     order=order,
                 )
@@ -595,6 +613,20 @@ def _collect_actions_for_slide(
             )
         )
         order += 1
+        if ov.hide_spid is not None:
+            extra_actions.append(
+                _TimelineAction(
+                    spids=(ov.hide_spid,),
+                    kind="exit",
+                    timing="with",
+                    delay=0,
+                    effect="none",
+                    duration=1,
+                    step=float(ov.step),
+                    order=order,
+                )
+            )
+            order += 1
         if ov.exit_step is not None:
             extra_actions.append(
                 _TimelineAction(
@@ -602,8 +634,8 @@ def _collect_actions_for_slide(
                     kind="exit",
                     timing="click",
                     delay=0,
-                    effect="fade",
-                    duration=ov.duration,
+                    effect="none",
+                    duration=1,
                     step=float(ov.exit_step),
                     order=order,
                 )

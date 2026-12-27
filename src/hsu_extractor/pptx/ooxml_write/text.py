@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import math
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -71,6 +70,7 @@ class SlideMetrics:
     slide_height_emu: int = DEFAULT_SLIDE_HEIGHT_EMU
     canvas_width: int = TARGET_CANVAS_WIDTH
     canvas_height: int = TARGET_CANVAS_HEIGHT
+    stroke_emu_per_px: float = float(EMU_PER_STROKE_PX)
 
     @property
     def emu_per_x(self) -> float:
@@ -108,8 +108,8 @@ class SlideMetrics:
         return max(0, round(float(value) * self.emu_per_y))
 
     def stroke_emu(self, width_px: Number) -> int:
-        """Convert a stroke width in 96-DPI pixels to non-negative EMU."""
-        return max(0, round(float(width_px) * EMU_PER_STROKE_PX))
+        """Convert a stroke width to non-negative slide EMU."""
+        return max(0, round(float(width_px) * self.stroke_emu_per_px))
 
     def padding_emu(self, px: float) -> int:
         """Convert a text-box padding value in canvas pixels to non-negative EMU."""
@@ -128,11 +128,12 @@ class SlideMetrics:
 
 @dataclass(frozen=True)
 class SteppedPenGroup:
-    """Group of stepped PenSpans sharing the same activation step and optional exit step."""
+    """Cumulative full-state PenSpan snapshot active starting at a given slide step."""
 
     step: float
     exit_step: float | None
     pens: tuple[PenSpan, ...]
+    hide_previous: bool = False
 
 
 @dataclass(frozen=True)
@@ -689,37 +690,72 @@ def _apply_pens_to_paragraphs(
 
 
 def collect_stepped_pen_groups(element: ShapeElement) -> list[SteppedPenGroup]:
-    """Return ordered stepped PenSpan groups requiring separate PowerPoint overlay shapes.
+    """Return ordered cumulative full-state PenSpan snapshots for stepped overlay emission.
 
-    Shapes carrying an existing ``overlay_hint`` come from a PPTX source that already has
-    explicit base/overlay shapes on the slide, so no duplicate overlay shapes are generated.
+    Each snapshot includes all static pens plus every stepped pen active at that timestamp
+    (respecting ``step`` and ``exit_step``). Shapes carrying an existing ``overlay_hint``
+    come from a PPTX source that already has explicit base/overlay shapes on the slide,
+    so no duplicate overlay shapes are generated.
     """
     meta = element.scripture
     if meta is None or meta.overlay_hint is not None or not meta.pens:
         return []
 
-    grouped: dict[tuple[float, float | None], list[PenSpan]] = {}
-    for pen in meta.pens:
-        if pen.step is None:
-            continue
-        key = (
-            float(pen.step),
-            float(pen.exit_step) if pen.exit_step is not None else None,
-        )
-        grouped.setdefault(key, []).append(pen)
+    static_pens = tuple(pen for pen in meta.pens if pen.step is None)
+    stepped_pens = [pen for pen in meta.pens if pen.step is not None]
+    if not stepped_pens:
+        return []
 
-    ordered_keys = sorted(
-        grouped.keys(),
-        key=lambda item: (item[0], math.inf if item[1] is None else item[1]),
-    )
-    return [
-        SteppedPenGroup(
-            step=step_val,
-            exit_step=exit_val,
-            pens=tuple(grouped[(step_val, exit_val)]),
+    raw_timestamps: set[float] = set()
+    for pen in stepped_pens:
+        assert pen.step is not None
+        raw_timestamps.add(float(pen.step))
+        if pen.exit_step is not None:
+            raw_timestamps.add(float(pen.exit_step))
+
+    timestamps = sorted(raw_timestamps)
+    states: list[SteppedPenGroup] = []
+    showing_overlay = False
+    last_active: tuple[PenSpan, ...] = static_pens
+
+    for ts in timestamps:
+        active_stepped = tuple(
+            pen
+            for pen in stepped_pens
+            if pen.step is not None
+            and float(pen.step) <= ts + 1e-9
+            and (pen.exit_step is None or float(pen.exit_step) > ts + 1e-9)
         )
-        for step_val, exit_val in ordered_keys
-    ]
+        active = static_pens + active_stepped
+        if active == last_active:
+            continue
+
+        if not active_stepped:
+            # All stepped pens deactivated at `ts`: exit the active overlay to reveal base.
+            if showing_overlay and states:
+                prev = states[-1]
+                states[-1] = SteppedPenGroup(
+                    step=prev.step,
+                    exit_step=ts,
+                    pens=prev.pens,
+                    hide_previous=prev.hide_previous,
+                )
+            showing_overlay = False
+            last_active = static_pens
+            continue
+
+        states.append(
+            SteppedPenGroup(
+                step=ts,
+                exit_step=None,
+                pens=active,
+                hide_previous=showing_overlay,
+            )
+        )
+        showing_overlay = True
+        last_active = active
+
+    return states
 
 
 def collect_static_pens(element: ShapeElement) -> list[PenSpan]:

@@ -32,6 +32,7 @@ from hsu_extractor.pptx.ooxml_write.shapes import SlideBuildContext, build_slide
 from hsu_extractor.pptx.ooxml_write.text import (
     DEFAULT_SLIDE_HEIGHT_EMU,
     DEFAULT_SLIDE_WIDTH_EMU,
+    EMU_PER_STROKE_PX,
     SlideMetrics,
     sanitize_xml_text,
 )
@@ -707,11 +708,26 @@ def build_pptx_package(
     emitted_slides, orig_to_emitted = _order_slides_for_emission(document)
     hidden_count = sum(1 for _, _, is_hidden in emitted_slides if is_hidden)
 
+    is_canvas_native = (
+        document.source_dimensions.width == document.target_canvas.width
+        and document.source_dimensions.height == document.target_canvas.height
+        and abs(document.scale_factor - 1.0) < 1e-3
+    )
+    stroke_emu_per_px = (
+        min(
+            slide_width_emu / max(document.target_canvas.width, 1),
+            slide_height_emu / max(document.target_canvas.height, 1),
+        )
+        if is_canvas_native
+        else float(EMU_PER_STROKE_PX)
+    )
+
     metrics = SlideMetrics(
         slide_width_emu=slide_width_emu,
         slide_height_emu=slide_height_emu,
         canvas_width=document.target_canvas.width,
         canvas_height=document.target_canvas.height,
+        stroke_emu_per_px=stroke_emu_per_px,
     )
 
     pres_xml, pres_rels_xml = _build_presentation_xml_and_rels(

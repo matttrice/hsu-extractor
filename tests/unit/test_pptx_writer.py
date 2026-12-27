@@ -850,25 +850,40 @@ def test_scripture_title_static_pen_and_stepped_pen_overlays() -> None:
     base_hl = find(base_sp, ".//a:highlight/a:srgbClr")
     assert base_hl is not None and base_hl.get("val") == "FFFF00"
 
-    # Verify Overlay 1 has green highlight on "the world" and alpha=0 on non-active spans.
+    # Verify Overlay 1 has opaque backing fill (#F4F4F4 theme lt1), green highlight on
+    # "the world", static yellow highlight retained, and full-opacity text (zero alpha="0").
     ov1_sp = _find_shape_by_name(s1, "Scripture Block Pen Overlay 1")
-    ov1_hl = find(ov1_sp, ".//a:highlight/a:srgbClr")
-    assert ov1_hl is not None and ov1_hl.get("val") == "00FF00"
+    ov1_fill = find(ov1_sp, "p:spPr/a:solidFill/a:srgbClr")
+    assert ov1_fill is not None and ov1_fill.get("val") == "F4F4F4"
+    ov1_hls = [el.get("val") for el in findall(ov1_sp, ".//a:highlight/a:srgbClr")]
+    assert "00FF00" in ov1_hls
+    assert "FFFF00" in ov1_hls
     ov1_alphas = [a.get("val") for a in findall(ov1_sp, ".//a:alpha")]
-    assert "0" in ov1_alphas
+    assert "0" not in ov1_alphas
+
+    # Verify Overlay 2 retains static pen and activates step 2 pen after step 1 pen exited.
+    ov2_sp = _find_shape_by_name(s1, "Scripture Block Pen Overlay 2")
+    ov2_fill = find(ov2_sp, "p:spPr/a:solidFill/a:srgbClr")
+    assert ov2_fill is not None and ov2_fill.get("val") == "F4F4F4"
+    ov2_hls = [el.get("val") for el in findall(ov2_sp, ".//a:highlight/a:srgbClr")]
+    assert "00FF00" not in ov2_hls
+    assert "FFFF00" in ov2_hls
 
     # Verify Inline Scripture prepended inline title on paragraph 1.
     inline_sp = _find_shape_by_name(s1, "Inline Scripture")
     inline_texts = [t.text for t in findall(inline_sp, ".//a:t") if t.text]
     assert inline_texts[0] == "Romans 3:23 (NIV) "
 
-    # Verify timing registered Overlay 1 entrance/exit and Overlay 2 entrance.
+    # Verify timing registered Overlay 1 entrance, Overlay 2 entrance, and withEffect hide of Ov1.
     rt = PptxDeckReader().read(ExtractRequest(source=pptx_bytes)).document
+    assert any(el.shape_name == "Scripture Block" for el in rt.slides[0].static_content)
     anim_names = [e.shape_name for e in rt.slides[0].animation_sequence]
     assert "Scripture Block Pen Overlay 1" in anim_names
     assert "Scripture Block Pen Overlay 2" in anim_names
     exits = [e for e in rt.slides[0].animation_sequence if isinstance(e, ExitEvent)]
-    assert any(ex.shape_name == "Scripture Block Pen Overlay 1" for ex in exits)
+    ov1_exits = [ex for ex in exits if ex.shape_name == "Scripture Block Pen Overlay 1"]
+    assert len(ov1_exits) == 1
+    assert ov1_exits[0].timing == "with"
 
 
 def test_animations_all_presets_exits_motion_paths_and_keyframes() -> None:
@@ -912,7 +927,7 @@ def test_animations_all_presets_exits_motion_paths_and_keyframes() -> None:
             )
         )
 
-    # Connector with draw animation + motion path + keyframes + exit_step
+    # Connector with draw animation + entrance motion path + exit_step
     animated.append(
         ShapeElement(
             shape_id="200",
@@ -928,12 +943,28 @@ def test_animations_all_presets_exits_motion_paths_and_keyframes() -> None:
                 entrance_effect="draw",
                 transition=TransitionSpec(duration=700, easing="ease-out"),
                 motion_path=MotionPath(dx=120, dy=-60, duration=900, easing="ease-in-out"),
+                exit_step=14,
+                exit_effect="fly-down",
+            ),
+        )
+    )
+    # Element with BOTH motion_path and translating keyframes deduplicates to keyframes only.
+    animated.append(
+        ShapeElement(
+            shape_id="201",
+            shape_name="Keyframe Mover",
+            layout=BoundingBox(x=100, y=360, width=120, height=40),
+            text="Moves Twice",
+            animation=AnimationSpec(
+                sequence=21,
+                step=12,
+                timing="with",
+                entrance_effect="fade",
+                motion_path=MotionPath(dx=80, dy=40, duration=500),
                 keyframes=[
                     KeyframeSpec(step=13, x=80, y=40, duration=500, easing="ease-in"),
                     KeyframeSpec(step=13.5, x=160, y=40, duration=400),
                 ],
-                exit_step=14,
-                exit_effect="fly-down",
             ),
         )
     )
@@ -942,7 +973,7 @@ def test_animations_all_presets_exits_motion_paths_and_keyframes() -> None:
         ExitEvent(
             shape_id="101",
             shape_name="Preset fade",
-            sequence=21,
+            sequence=22,
             timing="click",
             delay=100,
             exit_effect="wipe-left",
@@ -956,10 +987,12 @@ def test_animations_all_presets_exits_motion_paths_and_keyframes() -> None:
 
     s1 = etree.fromstring(parts["ppt/slides/slide1.xml"])
     motions = findall(s1, ".//p:animMotion")
-    assert len(motions) >= 3  # motion_path + 2 keyframes
+    # 1 from Drawn Arrow motion_path + 2 from Keyframe Mover keyframes (not 3, deduplicated!)
+    assert len(motions) == 3
     assert all(m.get("origin") == "layout" and m.get("ptsTypes") == "AA" for m in motions)
 
     rt = PptxDeckReader().read(ExtractRequest(source=pptx_bytes)).document
+    # Single-keyframe shape never triggers MULTIPLE_MOTION_PATHS on re-extraction.
     by_name = {
         e.shape_name: e
         for e in rt.slides[0].animation_sequence
@@ -977,6 +1010,13 @@ def test_animations_all_presets_exits_motion_paths_and_keyframes() -> None:
     assert drawn.animation.motion_path is not None
     assert drawn.animation.motion_path.dx == 120
     assert drawn.animation.motion_path.dy == -60
+
+    # Keyframe Mover received its keyframe delta cleanly without entrance duplication.
+    kf_el = by_name["Keyframe Mover"]
+    assert kf_el.animation is not None
+    assert kf_el.animation.motion_path is not None
+    assert kf_el.animation.motion_path.dx == 80
+    assert kf_el.animation.motion_path.dy == 40
 
     exits = [e for e in rt.slides[0].animation_sequence if isinstance(e, ExitEvent)]
     exit_by_name = {e.shape_name: e for e in exits}
@@ -1096,6 +1136,165 @@ def test_hidden_slides_interleaved_numbering_custom_shows_and_hyperlinks() -> No
     h2_el = rt.linked_slides["3"].static_content[0]
     assert isinstance(h2_el, ShapeElement)
     assert h2_el.hyperlink is not None and h2_el.hyperlink.slide_number == 2
+
+
+def test_svg_dasharrays_heavy_block_arrows_and_cumulative_pen_states() -> None:
+    """SVG dasharrays map to ECMA-376 presets, heavy arrows emit rightArrow, pens accumulate."""
+    png_bytes = _make_png_bytes()
+    assets = [_make_media_blob("photo_bg.png", png_bytes, "image/png")]
+
+    slide1 = SlideNode(
+        slide_number=1,
+        static_content=[
+            ShapeElement(
+                shape_name="Dot Line 5_5",
+                shape_type="line",
+                line_endpoints=LineEndpoints(start=Point2D(x=40, y=40), end=Point2D(x=240, y=40)),
+                line=StrokeSpec(width=3, color="#000000", dash="5,5"),
+            ),
+            ShapeElement(
+                shape_name="Dash Line 8_4",
+                shape_type="line",
+                line_endpoints=LineEndpoints(start=Point2D(x=40, y=80), end=Point2D(x=240, y=80)),
+                line=StrokeSpec(width=4, color="#FFFFFF", dash="8,4"),
+            ),
+            ShapeElement(
+                shape_name="Long Dash Line",
+                shape_type="line",
+                line_endpoints=LineEndpoints(start=Point2D(x=40, y=120), end=Point2D(x=240, y=120)),
+                line=StrokeSpec(width=2, color="#000000", dash="14,4"),
+            ),
+            ShapeElement(
+                shape_name="DashDot Line",
+                shape_type="line",
+                line_endpoints=LineEndpoints(start=Point2D(x=40, y=160), end=Point2D(x=240, y=160)),
+                line=StrokeSpec(width=2, color="#000000", dash="8,4,2,4"),
+            ),
+            ShapeElement(
+                shape_name="Heavy Vertical Arrow",
+                shape_type="arrow",
+                preset_geometry="straightConnector1",
+                line_endpoints=LineEndpoints(start=Point2D(x=360, y=430), end=Point2D(x=360, y=80)),
+                line=StrokeSpec(width=20, color="#0000CC"),
+                arrow_ends=ArrowEnds(tail_end="triangle", head_size=3),
+            ),
+            ShapeElement(
+                shape_name="Heavy Diagonal Arrow",
+                shape_type="arrow",
+                preset_geometry="straightConnector1",
+                line_endpoints=LineEndpoints(
+                    start=Point2D(x=600, y=130),
+                    end=Point2D(x=680, y=200),
+                ),
+                line=StrokeSpec(width=8, color="#000000"),
+                arrow_ends=ArrowEnds(tail_end="triangle", head_size=3),
+            ),
+            ShapeElement(
+                shape_name="Thin MBS Arrow",
+                shape_type="arrow",
+                preset_geometry="straightConnector1",
+                line_endpoints=LineEndpoints(
+                    start=Point2D(x=450, y=120),
+                    end=Point2D(x=520, y=120),
+                ),
+                line=StrokeSpec(width=4, color="#0000CC"),
+                arrow_ends=ArrowEnds(tail_end="triangle", head_size=3),
+            ),
+            ShapeElement(
+                shape_name="Cumulative Scripture",
+                shape_type="text_box",
+                layout=BoundingBox(x=40, y=220, width=280, height=160),
+                text="<sup>1</sup> The first word and the second word.",
+                is_scripture=True,
+                scripture=ScriptureMeta(
+                    is_scripture=True,
+                    scale="md",
+                    pens=[
+                        PenSpan(text="first word", step=1, highlight="#FFFF00", bold=True),
+                        PenSpan(text="second word", step=2, highlight="#00AAFF", italic=True),
+                    ],
+                ),
+            ),
+        ],
+    )
+    # Photo-backed slide with stepped Pen uses noFill + hides base at step 1, and returns to base.
+    slide2 = SlideNode(
+        slide_number=2,
+        background=SlideBackground(image="photo_bg.png"),
+        static_content=[
+            ShapeElement(
+                shape_name="Photo Scripture",
+                shape_type="text_box",
+                layout=BoundingBox(x=40, y=40, width=300, height=100),
+                text="<sup>1</sup> Light shines in darkness.",
+                is_scripture=True,
+                scripture=ScriptureMeta(
+                    is_scripture=True,
+                    scale="md",
+                    pens=[PenSpan(text="Light", step=1, exit_step=2, highlight=True)],
+                ),
+            )
+        ],
+    )
+
+    doc = _make_doc(slides=[slide1, slide2])
+    pptx_bytes, prs, parts, diags = _write_and_open(doc, assets=assets)
+    assert diags == []
+    assert len(prs.slides) == 2
+
+    s1 = etree.fromstring(parts["ppt/slides/slide1.xml"])
+    # Dash presets are valid ECMA-376 tokens (never raw "5,5" or "8,4").
+    for name, expected_dash in (
+        ("Dot Line 5_5", "sysDot"),
+        ("Dash Line 8_4", "dash"),
+        ("Long Dash Line", "lgDash"),
+        ("DashDot Line", "dashDot"),
+    ):
+        el = _find_shape_by_name(s1, name)
+        prst_dash = find(el, ".//a:prstDash")
+        assert prst_dash is not None and prst_dash.get("val") == expected_dash
+
+    # Heavy arrows emit native rotated rightArrow with adj1/adj2 and solid fill.
+    heavy_v = _find_shape_by_name(s1, "Heavy Vertical Arrow")
+    assert find(heavy_v, './/a:prstGeom[@prst="rightArrow"]') is not None
+    gds = {gd.get("name"): gd.get("fmla") for gd in findall(heavy_v, ".//a:avLst/a:gd")}
+    assert "adj1" in gds and "adj2" in gds
+    fill_clr = find(heavy_v, "p:spPr/a:solidFill/a:srgbClr")
+    assert fill_clr is not None and fill_clr.get("val") == "0000CC"
+
+    # Thin MBS arrow uses lg head on straightConnector1 with 12,700 EMU/canvas-px stroke width.
+    thin_a = _find_shape_by_name(s1, "Thin MBS Arrow")
+    tail = find(thin_a, ".//a:tailEnd")
+    assert tail is not None and tail.get("w") == "lg" and tail.get("len") == "lg"
+    ln = find(thin_a, "p:spPr/a:ln")
+    assert ln is not None and ln.get("w") == str(4 * EMU_PER_CANVAS_PX)
+
+    # Cumulative Scripture Overlay 2 carries BOTH step 1 and step 2 highlights.
+    cum_ov2 = _find_shape_by_name(s1, "Cumulative Scripture Pen Overlay 2")
+    cum_hls = {el.get("val") for el in findall(cum_ov2, ".//a:highlight/a:srgbClr")}
+    assert cum_hls == {"FFFF00", "00AAFF"}
+
+    # Photo-backed slide overlay omits opaque fill so the photo remains visible.
+    s2 = etree.fromstring(parts["ppt/slides/slide2.xml"])
+    photo_ov1 = _find_shape_by_name(s2, "Photo Scripture Pen Overlay 1")
+    assert find(photo_ov1, "p:spPr/a:noFill") is not None
+
+    # Round-trip verifies heavy arrows keep exact start->end endpoints and triangle tail.
+    rt = PptxDeckReader().read(ExtractRequest(source=pptx_bytes)).document
+    rt_s1 = {
+        el.shape_name: el
+        for el in rt.slides[0].static_content
+        if isinstance(el, ShapeElement)
+    }
+    assert rt_s1["Heavy Vertical Arrow"].line_endpoints == LineEndpoints(
+        start=Point2D(x=360, y=430), end=Point2D(x=360, y=80)
+    )
+    diag_ep = rt_s1["Heavy Diagonal Arrow"].line_endpoints
+    assert diag_ep is not None
+    assert abs(float(diag_ep.start.x) - 600) <= 1 and abs(float(diag_ep.start.y) - 130) <= 1
+    assert abs(float(diag_ep.end.x) - 680) <= 1 and abs(float(diag_ep.end.y) - 200) <= 1
+    assert rt_s1["Dot Line 5_5"].line is not None and rt_s1["Dot Line 5_5"].line.dash == "dot"
+    assert rt_s1["Dash Line 8_4"].line is not None and rt_s1["Dash Line 8_4"].line.dash == "dash"
 
 
 def test_ooxml_write_contains_zero_pptx_imports() -> None:
