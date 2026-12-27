@@ -25,12 +25,14 @@ def create_app(service: DeckService | None = None) -> "FastAPI":
     - ``GET /v1/schema/deck-document``: standalone Draft 2020-12 ``DeckDocument`` JSON Schema.
     - ``POST /v1/extract``: multipart ``.pptx`` upload returning MBS JSON or IR JSON with
       serializable asset metadata (no binary payloads).
+    - ``POST /v1/preview``: multipart ``.pptx`` upload returning a self-contained interactive
+      960x540 HTML preview.
     - ``POST /v1/export``: accepts evaluated ``DeckDocument`` JSON validated by Pydantic,
       returning HTTP 501 for the Phase 2 export boundary or PPTX bytes when a writer is active.
     """
     try:
         from fastapi import FastAPI, File, HTTPException, Query, Response, UploadFile
-        from fastapi.responses import JSONResponse
+        from fastapi.responses import HTMLResponse, JSONResponse
     except ImportError as exc:
         raise ImportError(SERVICE_EXTRA_HINT) from exc
 
@@ -96,6 +98,38 @@ def create_app(service: DeckService | None = None) -> "FastAPI":
             "assets": asset_refs,
             "diagnostics": diagnostics,
         }
+
+    @app.post("/v1/preview", response_class=HTMLResponse)
+    async def preview_deck(
+        file: UploadFile = File(...),
+        slide: int | None = Query(default=None, ge=1),
+        step: int | None = Query(default=None, ge=0),
+        include_linked: bool = Query(default=True),
+    ) -> HTMLResponse:
+        filename = file.filename or "presentation.pptx"
+        if not filename.lower().endswith(".pptx"):
+            raise HTTPException(
+                status_code=400,
+                detail=f"Uploaded file must have a .pptx extension (got {filename!r}).",
+            )
+
+        payload = await file.read()
+        if not payload:
+            raise HTTPException(status_code=400, detail="Uploaded .pptx file is empty.")
+
+        try:
+            html_output = deck_service.render_preview_html(
+                payload,
+                file_name=filename,
+                slide_numbers=[slide] if slide is not None else None,
+                include_linked=include_linked,
+                initial_slide=slide,
+                initial_step=step,
+            )
+        except (ValueError, zipfile.BadZipFile) as exc:
+            raise HTTPException(status_code=400, detail=f"Preview failed: {exc}") from exc
+
+        return HTMLResponse(content=html_output, media_type="text/html; charset=utf-8")
 
     @app.post("/v1/export")
     def export_deck(document: DeckDocument) -> Any:

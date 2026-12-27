@@ -12,7 +12,7 @@ When modifying `src/hsu_extractor/` or `extractor.py`, uphold the package archit
 
 - **Quarantined `python-pptx`**: Only `src/hsu_extractor/pptx/adapter.py` and `src/hsu_extractor/pptx/reader.py` may import or touch `python-pptx`. All pure OOXML modules (`namespaces.py`, `archive.py`, `theme.py`, `geometry.py`, `paths.py`, `text.py`, `scripture.py`, `tables.py`, `pictures.py`, `links.py`, `animations.py`, `writer.py`), plus `domain/`, `formats/`, `service/`, and `cli/`, must stay 100% free of `import pptx`.
 - **Lazy Reader Loading**: Importing `hsu_extractor`, `formats`, `service`, or `cli` must not eagerly import `hsu_extractor.pptx.reader` or `python-pptx`.
-- **Binary-Free JSON IR**: `DeckDocument` and all nested `domain/` models must serialize cleanly to JSON without raw `bytes` or `MediaBlob` fields. Keep `schemas/deck-document.schema.json` synchronized with `generate_deck_document_schema()` (Draft 2020-12).
+- **Binary-Free JSON IR & Self-Contained Previews**: `DeckDocument` and all nested `domain/` models serialize cleanly to JSON without raw `bytes` or `MediaBlob` fields. Keep `schemas/deck-document.schema.json` synchronized with `generate_deck_document_schema()` (Draft 2020-12). `formats/preview.py` is pure Python (zero `import pptx`) and embeds extracted media as base64 `data:` URIs strictly inside the generated HTML preview without mutating `DeckDocument`.
 - **Compatibility Shim**: Root `extractor.py` remains a minimal shim delegating to `hsu_extractor.cli.app:main`.
 
 ## Top-Level Metadata & Slide Partition
@@ -35,10 +35,11 @@ When modifying `src/hsu_extractor/` or `extractor.py`, uphold the package archit
   - Emit `font_name` for explicit non-default display fonts (e.g. `Arial Black`) while omitting default slide/theme fonts (`Arial`, `Helvetica`, `+mj-*`, `+mn-*`).
   - Omit `font` completely on shapes and table cells without text.
   - Deduplicate redundant whole-block `<strong>...</strong>` when block-level `font.bold` is `true` on non-scripture elements, preserving partial `<strong>` runs.
+  - Emit structured `paragraphs` (`[{ align?, runs: [{ text, font_size?, font_name?, bold?, italic?, underline?, superscript?, subscript?, color? }] }]`) on shapes with mixed run or paragraph formatting so downstream renderers and `formats/preview.py` preserve exact per-run styles.
   - Set `font.wrap: true` whenever extracted `text` contains inline HTML flow markup (`<br>`, `<em>`, `<strong>`, `<u>`, `<sup>`, `<sub>`).
 - **Timing, Entrances, Exits & Motion Paths**:
   - Emit 1-indexed `sequence` (shared across children of an animated group), `timing` (`"click"`, `"with"`, `"after"`), `delay` (accumulating `afterGroup` delays in ms), and additive entrance metadata (`entrance_effect`, `entrance_preset_id`, `entrance_preset_subtype`, `entrance_duration`, `entrance_easing`).
-  - Emit exit animations inline in `animation_sequence` as `kind: "exit"` referencing the target by `shape_name`, with `exit_effect` mapped to MBS vocabulary (`fade`, `fly-*`, `wipe-*`, `scale`; unknown presets fall back to `fade` with a `Diagnostic`).
+  - Emit exit animations inline in `animation_sequence` as `kind: "exit"` referencing the target by `shape_id` and `shape_name`, with `exit_effect` mapped to MBS vocabulary (`fade`, `fly-*`, `wipe-*`, `scale`; unknown presets fall back to `fade` with a `Diagnostic`). Preview playback matches exits by `shape_id` first and falls back to `shape_name` when `shape_id` is absent.
   - Keep `layout` as the start position for `p:animMotion` and emit `motion_path: { dx, dy, duration, easing?, path_edit_mode? }` in 960×540 canvas pixels, recording `Diagnostic` warnings for non-relative edit modes or approximated curved/multi-segment paths.
 - **Slide Metadata & Semantic Tokens**: Extract slide `title`, `background` (`p:bg`), and `transition` (`p:transition`), and attach optional MBS semantic color tokens (`fill_token`, `color_token`) via `formats/mbs_theme.py`.
 - **Scripture & Overlays**: Set `is_scripture: true` on non-title, non-drill-link scripture blocks (external footnote URLs do not suppress scripture classification), strip block-level `font_size`/`bold`, and attach `scripture` metadata (`title`, `version`, `scale`, `overlay_hint`, `pens`).

@@ -59,6 +59,7 @@ description: Structure reference for hsu-extractor MBS JSON and DeckDocument IR 
 - `entrance_effect` / `entrance_duration` / `entrance_easing`: Mapped MBS entrance preset (`fade`, `fly-*`, `wipe-*`, `scale`, `none`), visual duration in ms, and CSS easing (`ease-in`, `ease-out`, `ease-in-out`), plus raw `entrance_preset_id` / `entrance_preset_subtype`.
 - `layout`: `{ x, y, width, height, rotation? }` — pre-scaled to 960×540 canvas with enclosing `p:grpSp` affine transforms applied.
 - `text`: Present only when the shape has text; may contain inline `<br>`, `<strong>`, `<em>`, `<u>`, `<sup>`, `<sub>`. Whole-block `<strong>` is omitted when `font.bold` is `true` on non-scripture shapes.
+- `paragraphs`: Optional array emitted on shapes containing mixed run or paragraph styling (`font_size`, `font_name`, `bold`, `italic`, `underline`, `superscript`, `subscript`, `color`, or `align`). Each item has `{ align?, runs: [{ text, font_size?, font_name?, bold?, italic?, underline?, superscript?, subscript?, color? }] }`, omitting `null` fields and inheriting unspecified properties from block-level `font`.
 - `font`: Present only when `text` is non-empty: `{ font_size?, font_name?, bold?, italic?, underline?, color?, color_token?, theme_color?, align?, v_align?, wrap? }`. `font_size` is canvas-scaled CSS px (`pt × (96 / 72) × scale_factor`). `font_name` appears only for explicit non-default fonts (e.g. `Arial Black`). `wrap` is `true` whenever `text` contains inline flow markup or overflows.
 - `fill` / `fill_token`: Hex fill color and optional matching MBS `theme.css` background token.
 - `line`: `{ width?, color?, color_token?, theme_color?, dash?, linecap?, linejoin? }`. `theme_color` appears only when hex resolution is unavailable.
@@ -73,12 +74,13 @@ description: Structure reference for hsu-extractor MBS JSON and DeckDocument IR 
 
 ## Exit Entries (`kind: "exit"`)
 
-Inline entries in `animation_sequence` referencing an existing shape or picture by `shape_name`:
+Inline entries in `animation_sequence` referencing an existing shape or picture by `shape_id` and `shape_name`:
 
 ```jsonc
 {
   "sequence": 18,
   "kind": "exit",
+  "shape_id": "42",
   "shape_name": "Rectangle 26",
   "timing": "click",
   "exit_effect": "fade",
@@ -87,7 +89,7 @@ Inline entries in `animation_sequence` referencing an existing shape or picture 
 }
 ```
 
-`exit_effect` maps to MBS `exitAnimate` (`"fade"`, `"fly-*"`, `"wipe-*"`, `"scale"`). Trailing exit-only clicks advance the click counter and extend `maxStep`.
+`shape_id` uniquely identifies the target shape when multiple shapes share a `shape_name` (`shape_name` serves as display label and fallback when `shape_id` is omitted). `exit_effect` maps to MBS `exitAnimate` (`"fade"`, `"fly-*"`, `"wipe-*"`, `"scale"`). Trailing exit-only clicks advance the click counter and extend `maxStep`.
 
 ## Picture Entries (`shape_type: "picture"`)
 

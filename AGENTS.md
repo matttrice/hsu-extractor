@@ -16,8 +16,8 @@ PPTX (Path | bytes | BinaryIO)
 | --- | --- |
 | `src/hsu_extractor/domain/` | JSON-serializable Pydantic v2 IR (`DeckDocument`, `SlideNode`, `SlideBackground`, `ShapeElement`, `PictureElement`, `TableElement`, `ExitEvent`, `ScriptureMeta`, `PenSpan`, `AssetRef`, `MediaBlob`, `Diagnostic`) |
 | `src/hsu_extractor/pptx/` | Pure `lxml` OOXML parsers (`namespaces.py`, `archive.py`, `theme.py`, `geometry.py`, `paths.py`, `text.py`, `scripture.py`, `tables.py`, `pictures.py`, `links.py`, `animations.py`), quarantined `python-pptx` `adapter.py`, unified `reader.py`, and `writer.py` protocol |
-| `src/hsu_extractor/formats/` | `mbs_json.py` serializer, `mbs_theme.py` bidirectional MBS `theme.css` token registry, and `schema.py` Draft 2020-12 JSON Schema generator/validator |
-| `src/hsu_extractor/service/` | `ports.py` (`DeckReader`/`DeckWriter` protocols), `engine.py` (`DeckService`), and optional FastAPI `http.py` (`/healthz`, `/v1/schema/deck-document`, `/v1/extract`, `/v1/export`) |
+| `src/hsu_extractor/formats/` | `mbs_json.py` serializer, `mbs_theme.py` bidirectional MBS `theme.css` token registry, `preview.py` self-contained 960×540 HTML/SVG preview renderer, and `schema.py` Draft 2020-12 JSON Schema generator/validator |
+| `src/hsu_extractor/service/` | `ports.py` (`DeckReader`/`DeckWriter` protocols), `engine.py` (`DeckService`), and optional FastAPI `http.py` (`/healthz`, `/v1/schema/deck-document`, `/v1/extract`, `/v1/preview`, `/v1/export`) |
 | `src/hsu_extractor/cli/app.py` | Typer/Rich CLI (`hsu`, `hsu-extractor`, and root `extractor.py` shim) |
 | `schemas/deck-document.schema.json` | Committed standalone Draft 2020-12 JSON Schema for `DeckDocument` |
 | `tests/fixtures/golden/` | Portable synthetic `.pptx` + `.mbs.json` + `.ir.json` golden conformance pairs |
@@ -44,6 +44,7 @@ uv sync --all-extras --dev
 uv run hsu extract                         # Interactive picker (../hsu-pptx or ../pptx)
 uv run hsu extract ../hsu-pptx/14-Exodus.pptx
 uv run hsu extract-images ../hsu-pptx/14-Exodus.pptx
+uv run hsu preview ../hsu-pptx/14-Exodus.pptx --open
 uv run hsu schema --output schemas/deck-document.schema.json
 uv run hsu verify-parity --corpus-dir ../hsu-pptx
 uv run hsu serve --host 127.0.0.1 --port 8000

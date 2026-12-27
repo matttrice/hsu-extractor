@@ -5,12 +5,13 @@ Typed Python 3.12+ PowerPoint (`.pptx`) extraction engine, JSON Schema contract,
 ## Capabilities
 
 - **Canonical 960×540 Coordinates**: Scales all layout boxes, connector endpoints, cubic-bezier and preset arc paths, preset block arrow geometry, motion path deltas, and table grids uniformly onto MBS's fixed 960×540 canvas.
-- **Unified Typography**: Converts PowerPoint font sizes from points to canvas-scaled CSS pixels (`pt × (96 / 72) × scale_factor`), emits explicit display font names such as `Arial Black`, deduplicates whole-block bold markup, and sets `font.wrap: true` whenever inline HTML flow markup is present.
-- **Animation & Timing Fidelity**: Preserves click/with/after sequencing, `afterGroup` delay accumulation, entrance presets and durations, inline `kind: "exit"` events, `p:animMotion` deltas, and animated group child expansion sharing a sequence slot.
+- **Unified Typography**: Converts PowerPoint font sizes from points to canvas-scaled CSS pixels (`pt × (96 / 72) × scale_factor`), emits explicit display font names such as `Arial Black`, preserves mixed-style per-paragraph and per-run formatting via `paragraphs`, deduplicates whole-block bold markup, and sets `font.wrap: true` whenever inline HTML flow markup is present.
+- **Animation & Timing Fidelity**: Preserves click/with/after sequencing, `afterGroup` delay accumulation, entrance presets and durations, inline `kind: "exit"` events referencing targets by `shape_id` and `shape_name`, `p:animMotion` deltas, and animated group child expansion sharing a sequence slot.
 - **Scripture & Overlay Hints**: Flags scripture blocks (`is_scripture: true`), strips block-level `font_size`/`bold`, extracts titles and translation versions, and derives stacked highlight-overlay `PenSpan` hints.
 - **Authoritative Hidden-Slide Partition**: Routes visible slides (`show != "0"`) to `slides[]`, hidden slides (`show="0"`) to `linked_slides{}`, and `p:custShow` definitions to `custom_shows{}`.
+- **Interactive 960×540 HTML Preview**: Generates self-contained, offline HTML5/SVG previews (`hsu preview` and `POST /v1/preview`) with embedded base64 media, visible and linked slide navigation, clickable custom-show/slide links with history back-navigation, click-step scrubbing, `motion_path` transitions, `ExitEvent.shape_id` hiding, and bounding-box/link/scripture inspection toggles.
 - **Language-Agnostic IR & JSON Schema**: Produces a Pydantic v2 `DeckDocument` IR validated against the standalone Draft 2020-12 JSON Schema at [`schemas/deck-document.schema.json`](schemas/deck-document.schema.json), with binary media blobs separated from JSON metadata.
-- **Optional HTTP Service**: Provides `/healthz`, `/v1/schema/deck-document`, `/v1/extract`, and `/v1/export` endpoints via FastAPI and Uvicorn.
+- **Optional HTTP Service**: Provides `/healthz`, `/v1/schema/deck-document`, `/v1/extract`, `/v1/preview`, and `/v1/export` endpoints via FastAPI and Uvicorn.
 
 ## Installation
 
@@ -46,6 +47,11 @@ uv run hsu extract --all
 
 # Extract embedded media files only
 uv run hsu extract-images ../hsu-pptx/14-Exodus.pptx --output-dir ./images
+
+# Render a self-contained 960x540 interactive HTML preview
+uv run hsu preview ../hsu-pptx/14-Exodus.pptx --open
+uv run hsu preview ../hsu-pptx/14-Exodus.pptx --slide 1 --step 5 --output preview.html
+uv run hsu preview ../hsu-pptx/14-Exodus.pptx --no-linked
 
 # Print or export the standalone Draft 2020-12 DeckDocument JSON Schema
 uv run hsu schema
@@ -98,6 +104,10 @@ result, json_path = service.extract_to_directory(
     write_mbs=True,
     write_ir=True,
 )
+_, preview_path = service.preview_to_file(
+    Path("../hsu-pptx/14-Exodus.pptx"),
+    Path(".tmp/previews/14-Exodus-preview.html"),
+)
 ```
 
 ## MBS Conversion Workflow
@@ -105,7 +115,8 @@ result, json_path = service.extract_to_directory(
 1. Set the PowerPoint slide size to 16:9 Widescreen (`Design -> Slide Size -> Widescreen`).
 2. Mark every non-top-level drill/linked slide as **Hidden** in PowerPoint (`slides[]` holds visible slides; `linked_slides{}` holds hidden slides).
 3. Run `uv run hsu extract <deck.pptx>` to emit `extracted/{deck_name}/{deck_name}.json` and embedded media assets.
-4. Copy any extracted images from `extracted/{deck_name}/` into `../mbs/static/images/{lesson}/` and convert the deck using the `mbs` `create-lesson` skill.
+4. Run `uv run hsu preview <deck.pptx> --open` to visually inspect the 960×540 canvas layout, animation steps, and drill links.
+5. Copy any extracted images from `extracted/{deck_name}/` into `../mbs/static/images/{lesson}/` and convert the deck using the `mbs` `create-lesson` skill.
 
 ## Development & Verification
 

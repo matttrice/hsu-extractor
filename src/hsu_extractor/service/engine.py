@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import importlib
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
 from hsu_extractor.domain.assets import MediaBlob
 from hsu_extractor.domain.document import DeckDocument
 from hsu_extractor.formats.mbs_json import serialize_mbs_json, write_mbs_json
+from hsu_extractor.formats.preview import render_deck_preview_html, write_deck_preview_html
 from hsu_extractor.formats.schema import generate_deck_document_schema, validate_deck_document
 from hsu_extractor.pptx.archive import PptxArchive
 from hsu_extractor.pptx.writer import PptxDeckWriter
@@ -204,6 +205,55 @@ class DeckService:
     ) -> dict[str, Any]:
         """Serialize a ``DeckDocument`` into an MBS Extractor JSON dictionary."""
         return serialize_mbs_json(document, include_mbs_extensions=include_mbs_extensions)
+
+    def render_preview_html(
+        self,
+        source: PptxSource,
+        *,
+        file_name: str | None = None,
+        options: ExtractOptions | None = None,
+        slide_numbers: Sequence[int] | None = None,
+        include_linked: bool = True,
+        initial_slide: int | None = None,
+        initial_step: int | None = None,
+        title: str | None = None,
+    ) -> str:
+        """Extract a PPTX source and render a self-contained 960x540 interactive HTML preview."""
+        result = self.extract(source, file_name=file_name, options=options)
+        return render_deck_preview_html(
+            result,
+            slide_numbers=slide_numbers,
+            include_linked=include_linked,
+            initial_slide=initial_slide,
+            initial_step=initial_step,
+            title=title,
+        )
+
+    def preview_to_file(
+        self,
+        source: PptxSource,
+        output_path: Path | str,
+        *,
+        file_name: str | None = None,
+        options: ExtractOptions | None = None,
+        slide_numbers: Sequence[int] | None = None,
+        include_linked: bool = True,
+        initial_slide: int | None = None,
+        initial_step: int | None = None,
+        title: str | None = None,
+    ) -> tuple[ExtractResult, Path]:
+        """Extract a PPTX source and write a self-contained HTML preview to ``output_path``."""
+        result = self.extract(source, file_name=file_name, options=options)
+        written = write_deck_preview_html(
+            result,
+            Path(output_path),
+            slide_numbers=slide_numbers,
+            include_linked=include_linked,
+            initial_slide=initial_slide,
+            initial_step=initial_step,
+            title=title,
+        )
+        return result, written
 
     def export(self, request: ExportRequest) -> ExportResult:
         """Validate a ``DeckDocument`` IR and delegate PPTX generation to ``DeckWriter``."""

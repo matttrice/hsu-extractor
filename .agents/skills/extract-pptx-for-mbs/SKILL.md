@@ -36,11 +36,23 @@ Output is written to `extracted/{deck_name}/{deck_name}.json` along with all emb
 
 ## Step 3: Verify the Extracted Output
 
-Inspect the generated JSON (and any IR `diagnostics` via `--format both` or `uv run hsu verify-parity`) before handing off to MBS:
+Inspect the generated JSON (and any IR `diagnostics` via `--format both` or `uv run hsu verify-parity`) and visually verify the 960×540 render with `hsu preview` before handing off to MBS:
+
+```bash
+# Render an interactive self-contained HTML preview and open in the browser
+uv run hsu preview ../hsu-pptx/<deck>.pptx --open
+
+# Focus on a single slide or initial click step, or exclude hidden linked slides
+uv run hsu preview ../hsu-pptx/<deck>.pptx --slide 1 --step 5
+uv run hsu preview ../hsu-pptx/<deck>.pptx --no-linked --output .tmp/previews/<deck>.html
+```
+
+In the browser preview, scrub click steps (`ArrowLeft`/`ArrowRight`), jump across custom-show/slide links (`Back` returns to the exact origin slide and step), and use the `Boxes` (`B`), `Links` (`L`), and `Scripture` (`S`) inspection toggles (or open `?capture=1&slide=N&step=K` for chromeless 960×540 captures).
+
 1. **Top-level counts**: Confirm `total_slides` (visible top-level slides), `total_linked_slides` (hidden drill slides), and `total_custom_shows` match expectations.
 2. **Scaling metadata**: Confirm `target_canvas` is `960 × 540` and `scale_factor` matches the deck dimensions.
 3. **Diagnostics**: Check any `diagnostics` warnings for curved/multi-segment `motion_path` approximations (`MOTION_PATH_APPROXIMATED`), fixed edit modes (`MOTION_PATH_EDIT_MODE`), or unknown `kind: "exit"` preset fallbacks (`UNKNOWN_EXIT_PRESET`).
-4. **Special features**: Note presence of `background`/`transition`, `is_scripture`/`scripture` (`overlay_hint` + `pens`), `motion_path`, `kind: "exit"`, `arc_path`, `shape_type: "table"`, and `shape_type: "picture"` entries.
+4. **Special features**: Note presence of `background`/`transition`, mixed-style `paragraphs`, `is_scripture`/`scripture` (`overlay_hint` + `pens`), `motion_path`, `kind: "exit"` (`shape_id`), `arc_path`, `shape_type: "table"`, and `shape_type: "picture"` entries.
 
 ## Step 4: Stage Images for MBS
 

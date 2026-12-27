@@ -25,7 +25,9 @@ from hsu_extractor.formats.schema import (
 from hsu_extractor.service.engine import DeckService
 from hsu_extractor.service.http import SERVICE_EXTRA_HINT, create_app
 
-_SUBCOMMANDS = frozenset({"extract", "extract-images", "schema", "verify-parity", "serve"})
+_SUBCOMMANDS = frozenset(
+    {"extract", "extract-images", "preview", "schema", "verify-parity", "serve"}
+)
 
 
 class OutputFormat(StrEnum):
@@ -78,7 +80,12 @@ def find_default_pptx_dir(base_dir: Path | None = None) -> Path | None:
     return None
 
 
-def _prompt_for_pptx_file(pptx_files: list[Path], console: Console) -> Path | None:
+def _prompt_for_pptx_file(
+    pptx_files: list[Path],
+    console: Console,
+    *,
+    action: str = "extract",
+) -> Path | None:
     """Display an interactive numbered deck picker and return the chosen path (or None on exit)."""
     table = Table(title="Available PowerPoint Decks", show_lines=False)
     table.add_column("#", justify="right", style="cyan", no_wrap=True)
@@ -88,7 +95,7 @@ def _prompt_for_pptx_file(pptx_files: list[Path], console: Console) -> Path | No
     console.print(table)
 
     while True:
-        raw = typer.prompt("Enter deck number to extract (0 to exit)")
+        raw = typer.prompt(f"Enter deck number to {action} (0 to exit)")
         try:
             choice = int(raw.strip())
         except ValueError:
@@ -168,6 +175,20 @@ def run_parity_check(
         "failed": failed,
         "results": results,
     }
+
+
+def _default_preview_output_path(pptx_path: Path, cwd: Path | None = None) -> Path:
+    """Compute the default HTML preview destination for ``pptx_path``.
+
+    Writes to ``.tmp/previews/<stem>-preview.html`` when running inside the repository,
+    or ``<cwd>/<stem>-preview.html`` outside it.
+    """
+    current_dir = (cwd if cwd is not None else Path.cwd()).resolve()
+    repo_root = Path(__file__).resolve().parents[3].resolve()
+    filename = f"{pptx_path.stem}-preview.html"
+    if current_dir == repo_root or repo_root in current_dir.parents:
+        return current_dir / ".tmp" / "previews" / filename
+    return current_dir / filename
 
 
 def create_cli_app(
@@ -327,6 +348,112 @@ def create_cli_app(
             f"[green]Extracted {len(written)} media file(s)[/green] from "
             f"{input_path.name} -> {target_dir}"
         )
+
+    @cli.command("preview")
+    def preview_command(
+        input_path: Annotated[
+            Path | None,
+            typer.Argument(
+                help="Path to a .pptx presentation file. "
+                "Omit to launch the interactive deck picker.",
+            ),
+        ] = None,
+        output: Annotated[
+            Path | None,
+            typer.Option(
+                "--output",
+                "-o",
+                help="Destination HTML preview file path.",
+            ),
+        ] = None,
+        slide: Annotated[
+            int | None,
+            typer.Option(
+                "--slide",
+                help="Render only this 1-indexed slide number.",
+            ),
+        ] = None,
+        step: Annotated[
+            int | None,
+            typer.Option(
+                "--step",
+                help="Initial animation click step (0..maxStep).",
+            ),
+        ] = None,
+        include_linked: Annotated[
+            bool,
+            typer.Option(
+                "--linked/--no-linked",
+                help="Include hidden linked/drill slides in the preview.",
+            ),
+        ] = True,
+        open_browser: Annotated[
+            bool,
+            typer.Option(
+                "--open",
+                help="Open the generated HTML preview in the default browser.",
+            ),
+        ] = False,
+    ) -> None:
+        """Render a self-contained 960x540 interactive HTML preview from a .pptx deck."""
+        console = Console()
+        if slide is not None and slide < 1:
+            console.print("[red]Error: --slide must be >= 1.[/red]")
+            raise typer.Exit(code=1)
+        if step is not None and step < 0:
+            console.print("[red]Error: --step must be >= 0.[/red]")
+            raise typer.Exit(code=1)
+
+        if input_path is not None:
+            if not input_path.is_file():
+                console.print(f"[red]Error: File not found: {input_path}[/red]")
+                raise typer.Exit(code=1)
+            if input_path.suffix.lower() != ".pptx":
+                console.print(f"[red]Error: File must be a .pptx file: {input_path}[/red]")
+                raise typer.Exit(code=1)
+            target_pptx = input_path
+        else:
+            default_dir = find_default_pptx_dir()
+            if default_dir is None:
+                console.print(
+                    "[red]Error: No PPTX directory found. Pass an INPUT path or set "
+                    "HSU_PPTX_DIR (or place decks in ../hsu-pptx or ../pptx).[/red]"
+                )
+                raise typer.Exit(code=1)
+            discovered = discover_pptx_files(default_dir)
+            if not discovered:
+                console.print(f"[red]Error: No .pptx files found in {default_dir}[/red]")
+                raise typer.Exit(code=1)
+            chosen = _prompt_for_pptx_file(discovered, console, action="preview")
+            if chosen is None:
+                raise typer.Exit(code=0)
+            target_pptx = chosen
+
+        output_path = (
+            output if output is not None else _default_preview_output_path(target_pptx)
+        )
+        service = make_service()
+        try:
+            result, written_path = service.preview_to_file(
+                target_pptx,
+                output_path,
+                slide_numbers=[slide] if slide is not None else None,
+                include_linked=include_linked,
+                initial_slide=slide,
+                initial_step=step,
+            )
+        except ValueError as exc:
+            console.print(f"[red]Error: {escape(str(exc))}[/red]")
+            raise typer.Exit(code=1) from exc
+
+        console.print(
+            f"[green]Rendered preview[/green] {target_pptx.name} -> {written_path} "
+            f"({result.document.total_slides} slides, "
+            f"{result.document.total_linked_slides} linked, "
+            f"{len(result.assets)} assets)"
+        )
+        if open_browser:
+            typer.launch(str(written_path.resolve()))
 
     @cli.command("schema")
     def schema_command(

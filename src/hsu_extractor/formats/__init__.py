@@ -24,6 +24,11 @@ from hsu_extractor.formats.mbs_theme import (
     token_role,
     token_to_hex,
 )
+from hsu_extractor.formats.preview import (
+    render_deck_preview_html,
+    render_mbs_json_preview_html,
+    write_deck_preview_html,
+)
 from hsu_extractor.formats.schema import (
     DECK_DOCUMENT_SCHEMA_ID,
     JSON_SCHEMA_DRAFT_2020_12,
@@ -52,10 +57,13 @@ __all__ = [
     "normalize_hex",
     "normalize_token",
     "parse_theme_css",
+    "render_deck_preview_html",
+    "render_mbs_json_preview_html",
     "serialize_mbs_json",
     "token_role",
     "token_to_hex",
     "validate_deck_document",
     "write_deck_document_schema",
+    "write_deck_preview_html",
     "write_mbs_json",
 ]
