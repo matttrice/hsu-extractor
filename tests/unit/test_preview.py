@@ -416,32 +416,110 @@ def test_render_mbs_json_paragraphs_per_run_and_fallbacks() -> None:
 
     html_out = render_mbs_json_preview_html(mbs_data)
     assert 'id="preview-canvas"' in html_out
-    # First paragraph inherits block align="center" and maps Arial Black -> Archivo Black
-    assert '<div class="para" style="text-align:center;">' in html_out
+    # First paragraph sets explicit font-size to avoid CSS strut inflation and maps Arial Black
+    assert '<div class="para" style="text-align:center;font-size:23.3px;">' in html_out
     assert "font-size:23.3px" in html_out
     assert "'Archivo Black'" in html_out
     assert "Circumcision</span>" in html_out
-    # Second paragraph uses align="left", explicit bold:false -> font-weight:400, italic, underline,
-    # inherits block color #111111, and renders sup/sub tags
-    assert '<div class="para" style="text-align:left;">' in html_out
+    # Second paragraph sets its own smaller 11.7px strut, explicit bold:false -> font-weight:400,
+    # italic, underline, inherits block color #111111, and scales sup/sub runs by 0.65x
+    assert '<div class="para" style="text-align:left;font-size:11.7px;">' in html_out
     assert "font-size:11.7px" in html_out
     assert "font-weight:400" in html_out
     assert "font-style:italic" in html_out
     assert "text-decoration:underline" in html_out
     assert "color:#111111" in html_out
-    assert '<sup class="run"' in html_out
-    assert ">1</sup>" in html_out
-    assert '<sub class="run"' in html_out
-    assert ">a</sub>" in html_out
+    assert (
+        '<sup class="run" style="font-size:9.1px;font-weight:700;color:#111111;">1</sup>'
+        in html_out
+    )
+    assert (
+        '<sub class="run" style="font-size:9.1px;font-weight:700;color:#111111;">a</sub>'
+        in html_out
+    )
     # Empty paragraph emits line break placeholder
     assert '<div class="para" style="text-align:right;"><br></div>' in html_out
-    # Borderless ghost line without color must NOT add an inline border on the text box
+    # Borderless ghost line without color must NOT add an inline border; omitted padding stays 0
     box_match = re.search(
         r'<div class="el el-box"[^>]*data-shape-id="76"[^>]*style="([^"]+)"',
         html_out,
     )
     assert box_match is not None
-    assert "border:" not in box_match.group(1)
+    box_style = box_match.group(1)
+    assert "border:" not in box_style
+    assert "padding:" not in box_style
+    assert "overflow-wrap:normal" in box_style
+    assert "word-wrap:break-word" not in box_style
+
+
+def test_preview_box_defaults_valign_top_explicit_padding_and_word_wrap_false() -> None:
+    """Omitted v_align defaults to top, padding is opt-in, and word_wrap=False keeps nowrap."""
+    mbs_data: dict[str, Any] = {
+        "file_name": "layout-precision.pptx",
+        "slides": [
+            {
+                "slide_number": 1,
+                "static_content": [
+                    {
+                        "shape_id": "2091",
+                        "shape_name": "NoWrap Multiline",
+                        "shape_type": "text_box",
+                        "layout": {"x": 10, "y": 20, "width": 88, "height": 90},
+                        "text": "How do <br>you know<br>which family",
+                        "font": {"font_size": 13.3, "wrap": True, "word_wrap": False},
+                    },
+                    {
+                        "shape_id": "2092",
+                        "shape_name": "Padded Box",
+                        "shape_type": "text_box",
+                        "layout": {"x": 120, "y": 20, "width": 100, "height": 50, "padding": 6},
+                        "text": "Padded",
+                        "font": {"font_size": 14, "wrap": True},
+                    },
+                    {
+                        "shape_id": "2093",
+                        "shape_name": "Sup Only Para",
+                        "shape_type": "text_box",
+                        "layout": {"x": 240, "y": 20, "width": 120, "height": 40},
+                        "text": "Life <sup>(true seed)</sup>",
+                        "font": {"font_size": 16.7, "wrap": True},
+                        "paragraphs": [
+                            {
+                                "align": "left",
+                                "runs": [
+                                    {"text": "(true seed)", "font_size": 16.7, "superscript": True},
+                                ],
+                            }
+                        ],
+                    },
+                ],
+            }
+        ],
+    }
+
+    html_out = render_mbs_json_preview_html(mbs_data)
+    m_nowrap = re.search(
+        r'<div class="el el-box"[^>]*data-shape-id="2091"[^>]*style="([^"]+)"',
+        html_out,
+    )
+    assert m_nowrap is not None
+    style_2091 = m_nowrap.group(1)
+    # Omitted v_align defaults to top (flex-start), word_wrap=False forces nowrap, no padding
+    assert "align-items:flex-start" in style_2091
+    assert "white-space:nowrap" in style_2091
+    assert "white-space:pre-wrap" not in style_2091
+    assert "padding:" not in style_2091
+
+    m_padded = re.search(
+        r'<div class="el el-box"[^>]*data-shape-id="2092"[^>]*style="([^"]+)"',
+        html_out,
+    )
+    assert m_padded is not None
+    assert "padding:6px" in m_padded.group(1)
+
+    # Superscript-only paragraph uses 0.65x scaled font size (10.86px) on both para and sup
+    assert '<div class="para" style="text-align:left;font-size:10.86px;">' in html_out
+    assert '<sup class="run" style="font-size:10.86px;color:#000000;">(true seed)</sup>' in html_out
 
 
 def test_exit_event_matches_by_shape_id_first_and_falls_back_to_shape_name() -> None:

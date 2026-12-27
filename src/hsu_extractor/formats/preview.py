@@ -702,16 +702,29 @@ def _render_paragraphs_html(
             continue
 
         run_parts: list[str] = []
+        para_run_sizes: list[float] = []
+        para_script_sizes: list[float] = []
         for run in runs:
             if not isinstance(run, Mapping):
                 continue
             raw_text = str(run.get("text") or "")
             escaped = html.escape(raw_text, quote=False).replace("\n", "<br>")
 
+            is_sup = run.get("superscript") is True
+            is_sub = run.get("subscript") is True
+            is_script = is_sup or is_sub
+
             run_styles: list[str] = []
             eff_size = run.get("font_size") if run.get("font_size") is not None else block_size
             if eff_size is not None:
-                run_styles.append(f"font-size:{_as_float(eff_size):g}px")
+                size_px = _as_float(eff_size)
+                if is_script:
+                    scaled_px = round(size_px * 0.65, 2)
+                    run_styles.append(f"font-size:{scaled_px:g}px")
+                    para_script_sizes.append(scaled_px)
+                else:
+                    run_styles.append(f"font-size:{size_px:g}px")
+                    para_run_sizes.append(size_px)
 
             eff_font_name = (
                 run.get("font_name") if run.get("font_name") is not None else block_font_name
@@ -749,16 +762,23 @@ def _render_paragraphs_html(
                 run_styles.append(f"color:{eff_color}")
 
             style_attr = f' style="{";".join(run_styles)};"' if run_styles else ""
-            if run.get("superscript") is True:
+            if is_sup:
                 tag = "sup"
-            elif run.get("subscript") is True:
+            elif is_sub:
                 tag = "sub"
             else:
                 tag = "span"
             run_parts.append(f'<{tag} class="run"{style_attr}>{escaped}</{tag}>')
 
+        para_styles = [f"text-align:{para_align}"]
+        if para_run_sizes:
+            para_styles.append(f"font-size:{max(para_run_sizes):g}px")
+        elif para_script_sizes:
+            para_styles.append(f"font-size:{max(para_script_sizes):g}px")
+        elif block_size is not None:
+            para_styles.append(f"font-size:{_as_float(block_size):g}px")
         rendered_paras.append(
-            f'<div class="para" style="text-align:{para_align};">{"".join(run_parts)}</div>'
+            f'<div class="para" style="{";".join(para_styles)};">{"".join(run_parts)}</div>'
         )
     return "".join(rendered_paras)
 
@@ -1242,7 +1262,7 @@ def _render_element_html(
     inner_html, uses_paragraphs = _render_box_text_content(el, font)
 
     h_align = str(font.get("align") or "center")
-    v_align = str(font.get("v_align") or "middle")
+    v_align = str(font.get("v_align") or "top")
     justify_map = {
         "left": "flex-start",
         "center": "center",
@@ -1265,12 +1285,12 @@ def _render_element_html(
     ]
     if uses_paragraphs:
         styles.append("flex-direction:column")
-        styles.append(f"justify-content:{align_map.get(v_align, 'center')}")
+        styles.append(f"justify-content:{align_map.get(v_align, 'flex-start')}")
         styles.append("align-items:stretch")
     else:
         styles.append(f"justify-content:{justify_map.get(h_align, 'center')}")
-        styles.append(f"align-items:{align_map.get(v_align, 'center')}")
-        styles.append(f"align-content:{align_map.get(v_align, 'center')}")
+        styles.append(f"align-items:{align_map.get(v_align, 'flex-start')}")
+        styles.append(f"align-content:{align_map.get(v_align, 'flex-start')}")
 
     if rot:
         styles.append(f"transform:rotate({rot:g}deg)")
@@ -1309,14 +1329,18 @@ def _render_element_html(
         b_style = _css_border_style(line_spec.get("dash"))
         styles.append(f"border:{bw:.2f}px {b_style} {line_color}")
 
-    has_inline_flow = bool(inner_html and _INLINE_FLOW_TAG_RE.search(inner_html))
-    wrap = bool(font.get("wrap")) or uses_paragraphs or has_inline_flow
+    padding = layout.get("padding")
+    if padding is not None:
+        styles.append(f"padding:{_as_float(padding):g}px")
+
+    if font.get("word_wrap") is False:
+        wrap = False
+    else:
+        has_inline_flow = bool(inner_html and _INLINE_FLOW_TAG_RE.search(inner_html))
+        wrap = bool(font.get("wrap")) or uses_paragraphs or has_inline_flow
     if wrap:
         styles.append("white-space:pre-wrap")
-        styles.append("word-wrap:break-word")
-        padding = layout.get("padding")
-        pad_px = _as_float(padding, 4.0) if padding is not None else 4.0
-        styles.append(f"padding:{pad_px:g}px")
+        styles.append("overflow-wrap:normal")
     else:
         styles.append("white-space:nowrap")
 
