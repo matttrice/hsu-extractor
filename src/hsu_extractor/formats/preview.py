@@ -24,6 +24,12 @@ CANVAS_HEIGHT = 540
 
 _DEFAULT_SLIDE_BG = "#F4F4F4"
 _DEFAULT_TEXT_COLOR = "#000000"
+_SCRIPTURE_SCALE_FONT_SIZES: dict[str, float] = {
+    "sm": 16.0,
+    "md": 20.0,
+    "lg": 24.0,
+}
+_DEFAULT_SCRIPTURE_FONT_SIZE = 20.0
 _ALLOWED_INLINE_TAGS = frozenset({"strong", "b", "em", "i", "u", "sup", "sub"})
 _SKIP_CONTENT_TAGS = frozenset({"script", "style"})
 _DEFAULT_SLIDE_FONTS = frozenset({"arial", "helvetica", "+mj-lt", "+mn-lt", "+mj-ea", "+mn-ea"})
@@ -1077,6 +1083,19 @@ def _render_table_element(
     )
 
 
+def _resolve_box_font_size(el: Mapping[str, Any], font: Mapping[str, Any]) -> float | None:
+    """Resolve effective block font size in px, falling back to scripture scale when omitted."""
+    if font.get("font_size") is not None:
+        return _as_float(font["font_size"])
+    scripture_meta = el.get("scripture")
+    if el.get("is_scripture") or isinstance(scripture_meta, Mapping):
+        scale = scripture_meta.get("scale") if isinstance(scripture_meta, Mapping) else None
+        if isinstance(scale, str):
+            return _SCRIPTURE_SCALE_FONT_SIZES.get(scale.lower(), _DEFAULT_SCRIPTURE_FONT_SIZE)
+        return _DEFAULT_SCRIPTURE_FONT_SIZE
+    return None
+
+
 def _render_box_text_content(el: Mapping[str, Any], font: Mapping[str, Any]) -> tuple[str, bool]:
     """Return ``(inner_html, uses_paragraphs)`` for a box or text shape."""
     paragraphs = el.get("paragraphs")
@@ -1259,7 +1278,13 @@ def _render_element_html(
 
     # 8. Rectangles, roundRects, text boxes, and shapes with text
     font = _as_mapping(el.get("font"))
-    inner_html, uses_paragraphs = _render_box_text_content(el, font)
+    resolved_font_size = _resolve_box_font_size(el, font)
+    effective_font = (
+        {**font, "font_size": resolved_font_size}
+        if resolved_font_size is not None and font.get("font_size") is None
+        else font
+    )
+    inner_html, uses_paragraphs = _render_box_text_content(el, effective_font)
 
     h_align = str(font.get("align") or "center")
     v_align = str(font.get("v_align") or "top")
@@ -1344,8 +1369,8 @@ def _render_element_html(
     else:
         styles.append("white-space:nowrap")
 
-    if font.get("font_size") is not None:
-        styles.append(f"font-size:{_as_float(font['font_size']):g}px")
+    if resolved_font_size is not None:
+        styles.append(f"font-size:{resolved_font_size:g}px")
     family_css, single_weight = _resolve_font_family(
         str(font["font_name"]) if font.get("font_name") else None
     )

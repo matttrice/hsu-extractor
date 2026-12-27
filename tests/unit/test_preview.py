@@ -1118,3 +1118,108 @@ def test_preview_end_to_end_on_golden_pptx_fixture(tmp_path: Path) -> None:
     html_text = out_path.read_text(encoding="utf-8")
     assert 'id="preview-canvas"' in html_text
     assert 'id="preview-config"' in html_text
+
+
+def test_scripture_scale_font_size_fallback() -> None:
+    """Scripture blocks without explicit font_size fall back to scripture.scale (sm/md/lg/20px)."""
+    mbs_data: dict[str, Any] = {
+        "file_name": "scripture-scale.pptx",
+        "source_dimensions": {"width": 960, "height": 540},
+        "scale_factor": 1.0,
+        "slides": [
+            {
+                "slide_number": 1,
+                "static_content": [
+                    {
+                        "shape_id": "1",
+                        "shape_name": "Scripture SM",
+                        "shape_type": "text_box",
+                        "static": True,
+                        "layout": {"x": 20, "y": 20, "width": 400, "height": 80, "rotation": 0},
+                        "text": "Small scripture",
+                        "font": {"wrap": True, "color": "#000000"},
+                        "is_scripture": True,
+                        "scripture": {"is_scripture": True, "scale": "sm"},
+                    },
+                    {
+                        "shape_id": "2",
+                        "shape_name": "Scripture MD",
+                        "shape_type": "text_box",
+                        "static": True,
+                        "layout": {"x": 20, "y": 110, "width": 400, "height": 80, "rotation": 0},
+                        "text": "Medium scripture",
+                        "font": {"wrap": True, "color": "#000000"},
+                        "is_scripture": True,
+                        "scripture": {"is_scripture": True, "scale": "md"},
+                    },
+                    {
+                        "shape_id": "3",
+                        "shape_name": "Scripture LG Paragraphs",
+                        "shape_type": "text_box",
+                        "static": True,
+                        "layout": {"x": 20, "y": 200, "width": 400, "height": 80, "rotation": 0},
+                        "text": "27 The boys grew up.",
+                        "font": {"wrap": True, "color": "#000000"},
+                        "scripture": {"is_scripture": True, "scale": "lg"},
+                        "paragraphs": [
+                            {
+                                "align": "left",
+                                "runs": [
+                                    {"text": "27", "superscript": True},
+                                    {"text": " The boys grew up."},
+                                ],
+                            }
+                        ],
+                    },
+                    {
+                        "shape_id": "4",
+                        "shape_name": "Scripture Default",
+                        "shape_type": "text_box",
+                        "static": True,
+                        "layout": {"x": 20, "y": 290, "width": 400, "height": 80, "rotation": 0},
+                        "text": "Default scale scripture",
+                        "font": {"wrap": True, "color": "#000000"},
+                        "is_scripture": True,
+                    },
+                    {
+                        "shape_id": "5",
+                        "shape_name": "Scripture Explicit Size",
+                        "shape_type": "text_box",
+                        "static": True,
+                        "layout": {"x": 20, "y": 380, "width": 400, "height": 60, "rotation": 0},
+                        "text": "Explicit size wins",
+                        "font": {"font_size": 28, "wrap": True, "color": "#000000"},
+                        "is_scripture": True,
+                        "scripture": {"is_scripture": True, "scale": "sm"},
+                    },
+                    {
+                        "shape_id": "6",
+                        "shape_name": "Plain Box",
+                        "shape_type": "text_box",
+                        "static": True,
+                        "layout": {"x": 460, "y": 20, "width": 200, "height": 60, "rotation": 0},
+                        "text": "Plain text",
+                        "font": {"color": "#000000"},
+                    },
+                ],
+            }
+        ],
+    }
+
+    html_out = render_mbs_json_preview_html(mbs_data)
+
+    def _box_style(shape_id: str) -> str:
+        match = re.search(
+            rf'data-shape-id="{shape_id}"[^>]*style="([^"]+)"',
+            html_out,
+        )
+        assert match is not None, f"Box with data-shape-id={shape_id!r} not found"
+        return match.group(1)
+
+    assert "font-size:16px" in _box_style("1")
+    assert "font-size:20px" in _box_style("2")
+    assert "font-size:24px" in _box_style("3")
+    assert "font-size:15.6px" in html_out  # 24 * 0.65 superscript run inherits lg fallback
+    assert "font-size:20px" in _box_style("4")
+    assert "font-size:28px" in _box_style("5")
+    assert "font-size:" not in _box_style("6")
