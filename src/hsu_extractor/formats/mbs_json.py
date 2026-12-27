@@ -262,6 +262,8 @@ def _serialize_font(
         data["theme_color"] = theme_color
     if font.wrap is not None:
         data["wrap"] = font.wrap
+    if include_mbs_extensions and font.word_wrap is False:
+        data["word_wrap"] = False
     if include_mbs_extensions and color_token is not None:
         data["color_token"] = color_token
 

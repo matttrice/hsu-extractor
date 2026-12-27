@@ -73,9 +73,10 @@
               "opacity": null
             },
             "theme_color": null,
-            "align": null,
+            "align": "left",
             "v_align": null,
-            "wrap": true
+            "wrap": true,
+            "word_wrap": null
           },
           "paragraphs": [],
           "fill": null,
@@ -189,7 +190,8 @@
             "theme_color": null,
             "align": "center",
             "v_align": "middle",
-            "wrap": null
+            "wrap": null,
+            "word_wrap": false
           },
           "paragraphs": [],
           "fill": "#00AAFF",
@@ -259,9 +261,10 @@
               "opacity": null
             },
             "theme_color": null,
-            "align": null,
+            "align": "left",
             "v_align": null,
-            "wrap": null
+            "wrap": null,
+            "word_wrap": false
           },
           "paragraphs": [],
           "fill": null,
@@ -308,13 +311,14 @@
             "color": null,
             "color_value": null,
             "theme_color": null,
-            "align": null,
+            "align": "left",
             "v_align": null,
-            "wrap": true
+            "wrap": true,
+            "word_wrap": false
           },
           "paragraphs": [
             {
-              "align": null,
+              "align": "left",
               "runs": [
                 {
                   "text": "Moses",
@@ -330,7 +334,7 @@
               ]
             },
             {
-              "align": null,
+              "align": "left",
               "runs": [
                 {
                   "text": "Leader & Mediator",
@@ -395,9 +399,10 @@
               "opacity": null
             },
             "theme_color": null,
-            "align": null,
+            "align": "left",
             "v_align": null,
-            "wrap": true
+            "wrap": true,
+            "word_wrap": null
           },
           "paragraphs": [],
           "fill": null,
@@ -487,7 +492,8 @@
             "theme_color": null,
             "align": "center",
             "v_align": "middle",
-            "wrap": true
+            "wrap": true,
+            "word_wrap": false
           },
           "paragraphs": [],
           "fill": null,
@@ -539,9 +545,10 @@
               "opacity": null
             },
             "theme_color": null,
-            "align": null,
+            "align": "left",
             "v_align": "middle",
-            "wrap": null
+            "wrap": null,
+            "word_wrap": false
           },
           "paragraphs": [],
           "fill": null,
@@ -595,7 +602,8 @@
             "theme_color": null,
             "align": "center",
             "v_align": null,
-            "wrap": null
+            "wrap": null,
+            "word_wrap": null
           },
           "paragraphs": [],
           "fill": null,
@@ -642,9 +650,10 @@
             "color": null,
             "color_value": null,
             "theme_color": null,
-            "align": null,
+            "align": "left",
             "v_align": "middle",
-            "wrap": null
+            "wrap": null,
+            "word_wrap": null
           },
           "paragraphs": [],
           "fill": "#EEECE1",

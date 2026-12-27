@@ -51,6 +51,7 @@
             "rotation": 0
           },
           "font": {
+            "align": "left",
             "color": "#000000",
             "wrap": true,
             "color_token": "--text-level-0"
@@ -122,6 +123,7 @@
             "font_name": "Arial Black",
             "font_size": 28.0,
             "color": "#FFFFFF",
+            "word_wrap": false,
             "color_token": "--text-ghost"
           }
         },
@@ -141,9 +143,11 @@
             "rotation": 0
           },
           "font": {
+            "align": "left",
             "font_size": 24.0,
             "bold": true,
             "color": "#000000",
+            "word_wrap": false,
             "color_token": "--text-level-0"
           }
         },
@@ -163,11 +167,14 @@
             "rotation": 0
           },
           "font": {
+            "align": "left",
             "font_size": 20.0,
-            "wrap": true
+            "wrap": true,
+            "word_wrap": false
           },
           "paragraphs": [
             {
+              "align": "left",
               "runs": [
                 {
                   "text": "Moses",
@@ -177,6 +184,7 @@
               ]
             },
             {
+              "align": "left",
               "runs": [
                 {
                   "text": "Leader & Mediator",
@@ -203,6 +211,7 @@
             "rotation": 0
           },
           "font": {
+            "align": "left",
             "color": "#000000",
             "wrap": true,
             "color_token": "--text-level-0"
@@ -260,7 +269,8 @@
             "align": "center",
             "font_size": 32.0,
             "bold": true,
-            "wrap": true
+            "wrap": true,
+            "word_wrap": false
           }
         },
         {
@@ -280,9 +290,11 @@
           },
           "font": {
             "v_align": "middle",
+            "align": "left",
             "font_size": 48.0,
             "bold": true,
-            "color": "#0000FF"
+            "color": "#0000FF",
+            "word_wrap": false
           }
         },
         {
@@ -330,6 +342,7 @@
           },
           "font": {
             "v_align": "middle",
+            "align": "left",
             "font_size": 18.0,
             "bold": true
           }

@@ -159,6 +159,7 @@ class SlideXmlContext:
     master_root: XmlElement | None = None
     theme_part_path: str | None = None
     theme_root: XmlElement | None = None
+    presentation_root: XmlElement | None = None
 
     @property
     def xml_text(self) -> str:
@@ -459,6 +460,7 @@ class PptxArchive:
                     master_root=master_root,
                     theme_part_path=theme_part_path,
                     theme_root=theme_root,
+                    presentation_root=presentation_root,
                 )
             )
 

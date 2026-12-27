@@ -991,6 +991,41 @@ def test_ooxml_font_inheritance_cascade_lststyle_layout_and_master() -> None:
     )
     assert f_exp is not None and f_exp.font_size == 15.0 and f_exp.color is None
 
+    # 5. Presentation p:defaultTextStyle supplies fallback align for non-placeholder shapes
+    pres_left = _xml(
+        f"""
+        <p:presentation {NS_HEADER}>
+          <p:defaultTextStyle><a:lvl1pPr algn="l"/></p:defaultTextStyle>
+        </p:presentation>
+        """
+    )
+    pres_ctr = _xml(
+        f"""
+        <p:presentation {NS_HEADER}>
+          <p:defaultTextStyle><a:lvl1pPr algn="ctr"/></p:defaultTextStyle>
+        </p:presentation>
+        """
+    )
+    sp_no_algn = _xml(
+        f"""
+        <p:sp {NS_HEADER}>
+          <p:nvSpPr><p:cNvPr id="16" name="Box"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
+          <p:txBody>
+            <a:bodyPr wrap="none"/><a:lstStyle/>
+            <a:p><a:r><a:rPr sz="2400"/><a:t>Hello</a:t></a:r></a:p>
+          </p:txBody>
+        </p:sp>
+        """
+    )
+    f_left = text.extract_font_from_shape_xml(
+        sp_no_algn, scale_factor=0.625, presentation_root=pres_left
+    )
+    assert f_left is not None and f_left.align == "left" and f_left.word_wrap is False
+    f_ctr = text.extract_font_from_shape_xml(
+        sp_no_algn, scale_factor=0.625, presentation_root=pres_ctr
+    )
+    assert f_ctr is not None and f_ctr.align == "center" and f_ctr.word_wrap is False
+
 
 def test_mixed_paragraphs_and_partial_bold_non_leakage() -> None:
     """Block bold/italic/underline require all non-whitespace runs; mixed runs emit paragraphs."""

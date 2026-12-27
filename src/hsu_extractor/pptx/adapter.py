@@ -368,6 +368,7 @@ class AdaptedShape:
         *,
         layout_root: XmlElement | None = None,
         master_root: XmlElement | None = None,
+        presentation_root: XmlElement | None = None,
     ) -> FontSpec | None:
         """Extract block-level FontSpec with unified 96/72 scaling and ECMA-376 inheritance."""
         if not self.has_text_frame:
@@ -380,6 +381,7 @@ class AdaptedShape:
             theme_colors=theme_dict,
             layout_root=layout_root,
             master_root=master_root,
+            presentation_root=presentation_root,
             infer_wrap_from_text=False,
         )
         if font is None:
@@ -406,6 +408,7 @@ class AdaptedShape:
         *,
         layout_root: XmlElement | None = None,
         master_root: XmlElement | None = None,
+        presentation_root: XmlElement | None = None,
     ) -> tuple[TextParagraph, ...]:
         """Extract mixed-format paragraphs and runs using ECMA-376 style inheritance."""
         if not self.has_text_frame:
@@ -418,6 +421,7 @@ class AdaptedShape:
                 theme_colors=theme_dict,
                 layout_root=layout_root,
                 master_root=master_root,
+                presentation_root=presentation_root,
             )
         )
 
@@ -430,6 +434,7 @@ class AdaptedShape:
         respect_no_fill: bool = True,
         layout_root: XmlElement | None = None,
         master_root: XmlElement | None = None,
+        presentation_root: XmlElement | None = None,
     ) -> ShapeVisualProperties:
         """Extract all typed visual, geometry, line, arc, and font properties for this shape."""
         layout = self.extract_layout(canvas, group_transform=group_transform)
@@ -441,12 +446,14 @@ class AdaptedShape:
             theme_map,
             layout_root=layout_root,
             master_root=master_root,
+            presentation_root=presentation_root,
         )
         paragraphs = self.extract_paragraphs(
             canvas,
             theme_map,
             layout_root=layout_root,
             master_root=master_root,
+            presentation_root=presentation_root,
         )
 
         arrow_ends = extract_arrow_ends(self.element)

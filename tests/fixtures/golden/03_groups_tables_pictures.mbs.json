@@ -49,7 +49,9 @@
             "rotation": 0
           },
           "font": {
-            "font_size": 24.0
+            "align": "left",
+            "font_size": 24.0,
+            "word_wrap": false
           }
         }
       ]

@@ -1008,6 +1008,18 @@
           ],
           "default": null,
           "title": "Wrap"
+        },
+        "word_wrap": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Word Wrap"
         }
       },
       "title": "FontSpec",

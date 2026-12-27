@@ -949,6 +949,7 @@ def _resolve_paragraph_inheritance(
     shape_elem: XmlElement | None = None,
     layout_root: XmlElement | None = None,
     master_root: XmlElement | None = None,
+    presentation_root: XmlElement | None = None,
     theme_colors: Mapping[str, str] | None = None,
 ) -> tuple[RunFormat, TextAlign | None, XmlElement | None]:
     """Resolve inherited base RunFormat, alignment, and optional otherStyle pPr for a paragraph."""
@@ -963,6 +964,15 @@ def _resolve_paragraph_inheritance(
 
     fmt = RunFormat()
     align: TextAlign | None = None
+
+    is_ph, _, _ = _get_placeholder_info(shape_elem)
+    if not is_ph and presentation_root is not None:
+        default_text_style = find(presentation_root, "p:defaultTextStyle")
+        default_lvl = _get_level_ppr(default_text_style, lvl)
+        if default_lvl is not None:
+            default_algn = default_lvl.get("algn")
+            if default_algn in _ALIGN_MAP:
+                align = _ALIGN_MAP[default_algn]
 
     for inherited_ppr in ppr_chain:
         algn = inherited_ppr.get("algn")
@@ -1039,6 +1049,7 @@ def _resolve_txbody_paragraphs(
     shape_elem: XmlElement | None = None,
     layout_root: XmlElement | None = None,
     master_root: XmlElement | None = None,
+    presentation_root: XmlElement | None = None,
     theme_colors: Mapping[str, str] | None = None,
 ) -> list[tuple[TextAlign | None, RunFormat, list[_ResolvedParaRun]]]:
     """Resolve every paragraph's alignment, base format, and per-run inherited formats."""
@@ -1050,6 +1061,7 @@ def _resolve_txbody_paragraphs(
             shape_elem=shape_elem,
             layout_root=layout_root,
             master_root=master_root,
+            presentation_root=presentation_root,
             theme_colors=theme_colors,
         )
         para_runs: list[_ResolvedParaRun] = []
@@ -1089,6 +1101,7 @@ def extract_styled_paragraphs_from_txbody(
     shape_elem: XmlElement | None = None,
     layout_root: XmlElement | None = None,
     master_root: XmlElement | None = None,
+    presentation_root: XmlElement | None = None,
     omit_default_fonts: bool = True,
 ) -> list[TextParagraph]:
     """Extract typed ``TextParagraph``/``TextRun`` list when a shape has mixed formatting.
@@ -1105,6 +1118,7 @@ def extract_styled_paragraphs_from_txbody(
         shape_elem=shape_elem,
         layout_root=layout_root,
         master_root=master_root,
+        presentation_root=presentation_root,
         theme_colors=theme_colors,
     )
     if not resolved_paras:
@@ -1198,6 +1212,7 @@ def extract_styled_paragraphs_from_shape_xml(
     theme_colors: Mapping[str, str] | None = None,
     layout_root: XmlElement | None = None,
     master_root: XmlElement | None = None,
+    presentation_root: XmlElement | None = None,
     omit_default_fonts: bool = True,
 ) -> list[TextParagraph]:
     """Extract typed mixed-format ``TextParagraph`` entries from a ``p:sp`` XML element."""
@@ -1211,6 +1226,7 @@ def extract_styled_paragraphs_from_shape_xml(
         shape_elem=shape_elem,
         layout_root=layout_root,
         master_root=master_root,
+        presentation_root=presentation_root,
         omit_default_fonts=omit_default_fonts,
     )
 
@@ -1227,13 +1243,14 @@ def extract_font_from_txbody(
     shape_elem: XmlElement | None = None,
     layout_root: XmlElement | None = None,
     master_root: XmlElement | None = None,
+    presentation_root: XmlElement | None = None,
     infer_wrap_from_text: bool = True,
 ) -> FontSpec | None:
     """Extract block-level FontSpec from a p:txBody or a:txBody element.
 
-    Walks ECMA-376 run/paragraph/lstStyle/layout/master inheritance and sets block-level
-    ``bold``, ``italic``, and ``underline`` strictly when every non-whitespace run shares
-    that attribute.
+    Walks ECMA-376 run/paragraph/lstStyle/layout/master/presentation inheritance and sets
+    block-level ``bold``, ``italic``, and ``underline`` strictly when every non-whitespace
+    run shares that attribute.
     """
     if tx_body is None:
         return None
@@ -1241,6 +1258,7 @@ def extract_font_from_txbody(
     v_align: VerticalAlign | None = None
     align: TextAlign | None = None
     wrap: bool | None = None
+    word_wrap: bool | None = None
     font_size: float | None = None
     font_name: str | None = None
     bold: bool | None = None
@@ -1251,11 +1269,13 @@ def extract_font_from_txbody(
     theme_color: str | None = None
 
     body_pr = find(tx_body, "a:bodyPr")
+    raw_body_wrap: str | None = None
     if body_pr is not None:
         anchor = body_pr.get("anchor")
         if anchor in _ANCHOR_MAP:
             v_align = _ANCHOR_MAP[anchor]
-        if body_pr.get("wrap") == "square":
+        raw_body_wrap = body_pr.get("wrap")
+        if raw_body_wrap == "square":
             wrap = True
 
     resolved_paras = _resolve_txbody_paragraphs(
@@ -1263,6 +1283,7 @@ def extract_font_from_txbody(
         shape_elem=shape_elem,
         layout_root=layout_root,
         master_root=master_root,
+        presentation_root=presentation_root,
         theme_colors=theme_colors,
     )
     if resolved_paras:
@@ -1280,6 +1301,8 @@ def extract_font_from_txbody(
                 non_ws_runs.append(prun)
 
     effective_runs = non_ws_runs if non_ws_runs else all_runs
+    if raw_body_wrap == "none" and effective_runs:
+        word_wrap = False
     primary_fmt: RunFormat | None = None
     if effective_runs:
         primary_fmt = effective_runs[0].fmt
@@ -1345,6 +1368,7 @@ def extract_font_from_txbody(
         align=align,
         v_align=v_align,
         wrap=wrap,
+        word_wrap=word_wrap,
     )
     if all(value is None for value in spec.model_dump().values()):
         return None
@@ -1361,6 +1385,7 @@ def extract_font_from_shape_xml(
     text_override: str | None = None,
     layout_root: XmlElement | None = None,
     master_root: XmlElement | None = None,
+    presentation_root: XmlElement | None = None,
     infer_wrap_from_text: bool = True,
 ) -> FontSpec | None:
     """Extract block-level FontSpec from a p:sp shape XML element."""
@@ -1378,6 +1403,7 @@ def extract_font_from_shape_xml(
         shape_elem=shape_elem,
         layout_root=layout_root,
         master_root=master_root,
+        presentation_root=presentation_root,
         infer_wrap_from_text=infer_wrap_from_text,
     )
 
@@ -1392,6 +1418,7 @@ def extract_shape_text_and_font(
     has_hyperlink: bool = False,
     layout_root: XmlElement | None = None,
     master_root: XmlElement | None = None,
+    presentation_root: XmlElement | None = None,
 ) -> tuple[str, FontSpec | None, bool]:
     """Extract normalized markup text, FontSpec, and is_scripture from a shape XML element.
 
@@ -1409,6 +1436,7 @@ def extract_shape_text_and_font(
         omit_default_fonts=omit_default_fonts,
         layout_root=layout_root,
         master_root=master_root,
+        presentation_root=presentation_root,
     )
     preserve_bold_for_scripture = is_scripture and not has_hyperlink
     final_text, final_font = postprocess_text_and_font(

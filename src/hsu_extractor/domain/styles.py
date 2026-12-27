@@ -54,6 +54,7 @@ class FontSpec(BaseModel):
     align: TextAlign | None = None
     v_align: VerticalAlign | None = None
     wrap: bool | None = None
+    word_wrap: bool | None = None
 
 
 class CircleMarker(BaseModel):

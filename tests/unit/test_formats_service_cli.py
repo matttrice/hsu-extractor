@@ -136,6 +136,7 @@ def _make_sample_document(
             align="center",
             v_align="middle",
             wrap=True,
+            word_wrap=False,
         ),
         paragraphs=[
             TextParagraph(
@@ -635,6 +636,7 @@ def test_serialize_mbs_json_parity_and_extensions(tmp_path: Path) -> None:
     assert "delay" not in e0
     assert e0["font"]["font_name"] == "Arial Black"
     assert e0["font"]["color_token"] == "--text-level-2"
+    assert e0["font"]["word_wrap"] is False
     assert e0["paragraphs"] == [
         {
             "align": "center",
@@ -721,6 +723,7 @@ def test_serialize_mbs_json_parity_and_extensions(tmp_path: Path) -> None:
     assert "paragraphs" not in b_e0
     assert "fill_token" not in b_e0
     assert "color_token" not in b_e0["font"]
+    assert "word_wrap" not in b_e0["font"]
     assert "entrance_effect" not in b_e0
     assert "keyframes" not in b_e0
     assert "drill_to" not in b_e0["hyperlink"]

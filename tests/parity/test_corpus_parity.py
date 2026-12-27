@@ -72,7 +72,7 @@ _ADDITIVE_ENTRY_KEYS = frozenset(
     }
 )
 _ADDITIVE_SUBKEYS: dict[str, frozenset[str]] = {
-    "font": frozenset({"color_token"}),
+    "font": frozenset({"color_token", "word_wrap"}),
     "line": frozenset({"color_token", "linecap", "linejoin"}),
     "arrow_ends": frozenset({"head_size"}),
     "arc_path": frozenset({"shift", "large_arc", "rx", "ry"}),
@@ -872,14 +872,20 @@ def test_focal_calibration_exodus_and_physical_spiritual(
     heavens = next(e for e in all_ps1 if e.get("text") == "Heavens")
     earth = next(e for e in all_ps1 if e.get("text") == "Earth")
     assert heavens["font"]["font_size"] == 52.5
+    assert heavens["font"]["align"] == "center"
+    assert heavens["font"]["word_wrap"] is False
     assert earth["font"]["font_size"] == 52.5
+    assert earth["font"]["align"] == "center"
     c2 = next(e for e in all_ps1 if e.get("text") == "c<sup>2</sup>")
     assert c2.get("is_scripture") is not True
     assert c2["font"]["font_size"] == 50.0
+    assert c2["font"]["align"] == "center"
+    assert c2["font"]["word_wrap"] is False
     first_law = next(
         e for e in all_ps1 if "First Law of Thermodynamics" in (e.get("text") or "")
     )
     assert first_law["font"].get("bold") is None
+    assert first_law["font"].get("word_wrap") is None
     assert len(first_law.get("paragraphs", [])) == 2
     assert first_law["paragraphs"][0]["runs"][0]["font_size"] == 11.7
     assert first_law["paragraphs"][0]["runs"][0]["bold"] is True
@@ -961,9 +967,21 @@ def test_calibration_birthrights_slide1_polish_fixes(corpus_dir: Path) -> None:
 
     galatians = next(e for e in all_s1 if "Galatians 1:6" in (e.get("text") or ""))
     assert galatians["font"].get("bold") is None
+    assert galatians["font"]["align"] == "left"
+    assert galatians["font"].get("word_wrap") is None
+    assert galatians["paragraphs"][0]["align"] == "left"
     assert galatians["paragraphs"][0]["runs"][0]["font_size"] == 16.7
     assert galatians["paragraphs"][0]["runs"][0]["bold"] is True
     assert galatians["paragraphs"][1]["runs"][0]["font_size"] == 11.7
+
+    # E1 & E2: p:defaultTextStyle align and OOXML wrap="none" preserved via font.word_wrap=False
+    assert illegit["font"]["align"] == "left"
+    assert illegit["font"]["word_wrap"] is False
+    assert adam1["font"]["word_wrap"] is False
+    assert circumcision["font"]["word_wrap"] is False
+    how_know = next(e for e in all_s1 if e.get("shape_id") == "2091")
+    assert how_know["font"]["wrap"] is True
+    assert how_know["font"]["word_wrap"] is False
 
     # Bug #5: ExitEvent emits shape_id (Oval 93 & AutoShape 75) and 0 borderless ghost lines
     exits = [e for e in s1["animation_sequence"] if e.get("kind") == "exit"]

@@ -321,12 +321,18 @@ class SlideExtractor:
         group_id_override: str | None,
     ) -> ShapeElement:
         """Assemble a ShapeElement from a python-pptx AdaptedShape merged with pure-XML text."""
+        pres_root = (
+            slide_ctx.presentation_root
+            if slide_ctx.presentation_root is not None
+            else self.archive.presentation_root
+        )
         visual = adapted_shape.extract_visual_properties(
             self.canvas,
             theme_map=slide_theme_map,
             group_transform=group_transform,
             layout_root=slide_ctx.layout_root,
             master_root=slide_ctx.master_root,
+            presentation_root=pres_root,
         )
         hints = self.options.include_mbs_hints
 
@@ -459,6 +465,11 @@ class SlideExtractor:
         final_font: FontSpec | None = None
         paragraphs = []
         if has_text:
+            pres_root = (
+                slide_ctx.presentation_root
+                if slide_ctx.presentation_root is not None
+                else self.archive.presentation_root
+            )
             raw_font = extract_font_from_shape_xml(
                 elem,
                 scale_factor=self.canvas.scale,
@@ -466,6 +477,7 @@ class SlideExtractor:
                 layout=layout,
                 layout_root=slide_ctx.layout_root,
                 master_root=slide_ctx.master_root,
+                presentation_root=pres_root,
             )
             paragraphs = extract_styled_paragraphs_from_shape_xml(
                 elem,
@@ -473,6 +485,7 @@ class SlideExtractor:
                 theme_colors=slide_theme_dict,
                 layout_root=slide_ctx.layout_root,
                 master_root=slide_ctx.master_root,
+                presentation_root=pres_root,
             )
             processed_text, processed_font = postprocess_text_and_font(
                 record.text,

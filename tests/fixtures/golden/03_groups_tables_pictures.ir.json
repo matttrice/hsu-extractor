@@ -68,9 +68,10 @@
             "color": null,
             "color_value": null,
             "theme_color": null,
-            "align": null,
+            "align": "left",
             "v_align": null,
-            "wrap": null
+            "wrap": null,
+            "word_wrap": false
           },
           "paragraphs": [],
           "fill": null,
@@ -208,7 +209,8 @@
                     "theme_color": null,
                     "align": "center",
                     "v_align": "middle",
-                    "wrap": null
+                    "wrap": null,
+                    "word_wrap": null
                   },
                   "fill": "#E8E8E8",
                   "fill_color": {
@@ -311,7 +313,8 @@
                     "theme_color": null,
                     "align": "left",
                     "v_align": "top",
-                    "wrap": true
+                    "wrap": true,
+                    "word_wrap": null
                   },
                   "fill": null,
                   "fill_color": null,
@@ -357,7 +360,8 @@
                     "theme_color": null,
                     "align": null,
                     "v_align": null,
-                    "wrap": null
+                    "wrap": null,
+                    "word_wrap": null
                   },
                   "fill": null,
                   "fill_color": null,
