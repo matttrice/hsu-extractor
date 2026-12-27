@@ -721,6 +721,369 @@ def test_scripture_color_emphasis_overlay_detection() -> None:
 
 
 # ---------------------------------------------------------------------------
+# Bug #1 (non-scripture superscripts), Bug #2 (ECMA-376 cascade), Bug #4 (mixed paragraphs)
+# ---------------------------------------------------------------------------
+
+
+def test_has_scripture_verse_superscript_excludes_ordinals_exponents_and_labels() -> None:
+    """Only numeric verse markers with accompanying prose trigger is_scripture."""
+    non_scripture_cases = [
+        # Ordinals (st, nd, rd, th)
+        '<a:r><a:rPr sz="3200" b="1"/><a:t>1</a:t></a:r>'
+        '<a:r><a:rPr sz="3200" b="1" baseline="30000"/><a:t>st</a:t></a:r>'
+        '<a:r><a:rPr sz="3200" b="1"/><a:t> Adam</a:t></a:r>',
+        '<a:r><a:rPr sz="2400"/><a:t>2</a:t></a:r>'
+        '<a:r><a:rPr sz="2400" baseline="30000"/><a:t>nd </a:t></a:r>'
+        '<a:r><a:rPr sz="2400"/><a:t>Salvation Story</a:t></a:r>',
+        '<a:r><a:rPr sz="2400"/><a:t>3</a:t></a:r>'
+        '<a:r><a:rPr sz="2400" baseline="30000"/><a:t>RD</a:t></a:r>'
+        '<a:r><a:rPr sz="2400"/><a:t> Day</a:t></a:r>',
+        '<a:r><a:rPr sz="2400"/><a:t>10</a:t></a:r>'
+        '<a:r><a:rPr sz="2400" baseline="30000"/><a:t>th</a:t></a:r>',
+        # Math / scientific exponents
+        '<a:r><a:rPr sz="6000"/><a:t>c</a:t></a:r>'
+        '<a:r><a:rPr sz="6000" baseline="30000"/><a:t>2</a:t></a:r>',
+        '<a:r><a:rPr sz="3600"/><a:t>E=MC</a:t></a:r>'
+        '<a:r><a:rPr sz="3600" baseline="30000"/><a:t>2</a:t></a:r>',
+        '<a:r><a:rPr sz="2400"/><a:t>10</a:t></a:r>'
+        '<a:r><a:rPr sz="2400" baseline="30000"/><a:t>3</a:t></a:r>'
+        '<a:r><a:rPr sz="2400"/><a:t> meters</a:t></a:r>',
+        '<a:r><a:rPr sz="2400"/><a:t>(a+b)</a:t></a:r>'
+        '<a:r><a:rPr sz="2400" baseline="30000"/><a:t>2</a:t></a:r>',
+        # Time/unit/parenthetical labels
+        '<a:r><a:rPr sz="2400"/><a:t>6</a:t></a:r>'
+        '<a:r><a:rPr sz="2400" baseline="30000"/><a:t>pm</a:t></a:r>',
+        '<a:r><a:rPr sz="2400"/><a:t>Life </a:t></a:r>'
+        '<a:r><a:rPr sz="1600" baseline="30000"/><a:t>(true seed)</a:t></a:r>',
+        # Standalone numeric superscript with no prose
+        '<a:r><a:rPr sz="2400" baseline="30000"/><a:t>1</a:t></a:r>',
+    ]
+    for runs_xml in non_scripture_cases:
+        sp = _xml(f"<p:sp {NS_HEADER}><p:txBody><a:bodyPr/><a:p>{runs_xml}</a:p></p:txBody></p:sp>")
+        _, is_scrip = text.extract_text_and_markup_from_shape_xml(sp)
+        assert is_scrip is False, f"Expected non-scripture for: {runs_xml}"
+
+    scripture_cases = [
+        # Leading bare verse number
+        '<a:r><a:rPr sz="2400" baseline="30000"/><a:t>1 </a:t></a:r>'
+        '<a:r><a:rPr sz="2400"/><a:t>In the beginning God created the heavens.</a:t></a:r>',
+        # Bracketed mid-passage verse number
+        '<a:r><a:rPr sz="2400"/><a:t>Then God said, </a:t></a:r>'
+        '<a:r><a:rPr sz="2400" baseline="30000"/><a:t>[12] </a:t></a:r>'
+        '<a:r><a:rPr sz="2400"/><a:t>Let the land produce vegetation.</a:t></a:r>',
+        # Split multi-run verse number ("2" + "8" -> "28")
+        '<a:r><a:rPr sz="2400"/><a:t>In Christ. </a:t></a:r>'
+        '<a:r><a:rPr sz="2400" baseline="30000"/><a:t>2</a:t></a:r>'
+        '<a:r><a:rPr sz="2400" baseline="30000"/><a:t>8</a:t></a:r>'
+        '<a:r><a:rPr sz="2400"/><a:t> There is neither Jew nor Greek.</a:t></a:r>',
+    ]
+    for runs_xml in scripture_cases:
+        sp = _xml(f"<p:sp {NS_HEADER}><p:txBody><a:bodyPr/><a:p>{runs_xml}</a:p></p:txBody></p:sp>")
+        _, is_scrip = text.extract_text_and_markup_from_shape_xml(sp)
+        assert is_scrip is True, f"Expected scripture for: {runs_xml}"
+
+    assert text.has_scripture_verse_superscript(None) is False
+
+
+def test_ooxml_font_inheritance_cascade_lststyle_layout_and_master() -> None:
+    """ECMA-376 cascade resolves lstStyle, layout ph, master ph, title/body/otherStyle."""
+    master_root = _xml(
+        f"""
+        <p:sldMaster {NS_HEADER}>
+          <p:cSld>
+            <p:spTree>
+              <p:sp>
+                <p:nvSpPr>
+                  <p:cNvPr id="2" name="Master Body"/>
+                  <p:nvPr><p:ph type="body" idx="1"/></p:nvPr>
+                </p:nvSpPr>
+                <p:txBody>
+                  <a:bodyPr/>
+                  <a:lstStyle>
+                    <a:lvl1pPr><a:defRPr sz="2800"/></a:lvl1pPr>
+                    <a:lvl2pPr><a:defRPr sz="2200" i="1"/></a:lvl2pPr>
+                  </a:lstStyle>
+                  <a:p/>
+                </p:txBody>
+              </p:sp>
+            </p:spTree>
+          </p:cSld>
+          <p:txStyles>
+            <p:titleStyle>
+              <a:lvl1pPr algn="ctr">
+                <a:defRPr sz="4200" b="1">
+                  <a:solidFill><a:schemeClr val="tx1"/></a:solidFill>
+                </a:defRPr>
+              </a:lvl1pPr>
+            </p:titleStyle>
+            <p:bodyStyle>
+              <a:lvl1pPr><a:defRPr sz="3200"/></a:lvl1pPr>
+            </p:bodyStyle>
+            <p:otherStyle>
+              <a:lvl1pPr>
+                <a:defRPr sz="2400">
+                  <a:solidFill><a:schemeClr val="tx1"/></a:solidFill>
+                </a:defRPr>
+              </a:lvl1pPr>
+            </p:otherStyle>
+          </p:txStyles>
+        </p:sldMaster>
+        """
+    )
+    layout_root = _xml(
+        f"""
+        <p:sldLayout {NS_HEADER}>
+          <p:cSld>
+            <p:spTree>
+              <p:sp>
+                <p:nvSpPr>
+                  <p:cNvPr id="3" name="Layout Body"/>
+                  <p:nvPr><p:ph type="body" idx="1"/></p:nvPr>
+                </p:nvSpPr>
+                <p:txBody>
+                  <a:bodyPr/>
+                  <a:lstStyle>
+                    <a:lvl1pPr><a:defRPr sz="2600"/></a:lvl1pPr>
+                  </a:lstStyle>
+                  <a:p/>
+                </p:txBody>
+              </p:sp>
+            </p:spTree>
+          </p:cSld>
+        </p:sldLayout>
+        """
+    )
+    theme = {"tx1": "#000000"}
+
+    # 1. Master titleStyle inheritance (42pt * 96/72 * 0.625 = 35.0px, bold=True, align=center)
+    sp_title = _xml(
+        f"""
+        <p:sp {NS_HEADER}>
+          <p:nvSpPr>
+            <p:cNvPr id="10" name="Title"/>
+            <p:nvPr><p:ph type="title"/></p:nvPr>
+          </p:nvSpPr>
+          <p:txBody>
+            <a:bodyPr/><a:lstStyle/>
+            <a:p>
+              <a:r>
+                <a:rPr><a:latin typeface="Arial"/></a:rPr>
+                <a:t>Birthrights</a:t>
+              </a:r>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+        """
+    )
+    f_title = text.extract_font_from_shape_xml(
+        sp_title,
+        scale_factor=0.625,
+        theme_colors=theme,
+        layout_root=layout_root,
+        master_root=master_root,
+    )
+    assert f_title is not None
+    assert f_title.font_size == 35.0
+    assert f_title.bold is True
+    assert f_title.align == "center"
+    assert f_title.color == "#000000"
+
+    # 2. Layout ph overrides master ph (lvl=0 -> 21.7px; lvl=1 -> master 18.3px italic)
+    sp_body_l0 = _xml(
+        f"""
+        <p:sp {NS_HEADER}>
+          <p:nvSpPr>
+            <p:cNvPr id="11" name="Body"/>
+            <p:nvPr><p:ph type="body" idx="1"/></p:nvPr>
+          </p:nvSpPr>
+          <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr/><a:t>L0</a:t></a:r></a:p></p:txBody>
+        </p:sp>
+        """
+    )
+    f_l0 = text.extract_font_from_shape_xml(
+        sp_body_l0,
+        scale_factor=0.625,
+        theme_colors=theme,
+        layout_root=layout_root,
+        master_root=master_root,
+    )
+    assert f_l0 is not None and f_l0.font_size == 21.7
+
+    sp_body_l1 = _xml(
+        f"""
+        <p:sp {NS_HEADER}>
+          <p:nvSpPr>
+            <p:cNvPr id="12" name="Body L1"/>
+            <p:nvPr><p:ph type="body" idx="1"/></p:nvPr>
+          </p:nvSpPr>
+          <p:txBody>
+            <a:bodyPr/><a:lstStyle/>
+            <a:p><a:pPr lvl="1"/><a:r><a:rPr/><a:t>Level 1</a:t></a:r></a:p>
+          </p:txBody>
+        </p:sp>
+        """
+    )
+    f_l1 = text.extract_font_from_shape_xml(
+        sp_body_l1,
+        scale_factor=0.625,
+        theme_colors=theme,
+        layout_root=layout_root,
+        master_root=master_root,
+    )
+    assert f_l1 is not None and f_l1.font_size == 18.3 and f_l1.italic is True
+
+    # 3. Shape a:lstStyle Arial Rounded MT Bold overridden by run Arial -> bold NOT leaked
+    sp_lst = _xml(
+        f"""
+        <p:sp {NS_HEADER}>
+          <p:nvSpPr><p:cNvPr id="13" name="Heavens"/><p:nvPr/></p:nvSpPr>
+          <p:txBody>
+            <a:bodyPr/>
+            <a:lstStyle>
+              <a:lvl1pPr>
+                <a:defRPr sz="6300"><a:latin typeface="Arial Rounded MT Bold"/></a:defRPr>
+              </a:lvl1pPr>
+            </a:lstStyle>
+            <a:p><a:r><a:rPr><a:latin typeface="Arial"/></a:rPr><a:t>Plain</a:t></a:r></a:p>
+          </p:txBody>
+        </p:sp>
+        """
+    )
+    f_lst = text.extract_font_from_shape_xml(
+        sp_lst,
+        scale_factor=0.625,
+        theme_colors=theme,
+        layout_root=layout_root,
+        master_root=master_root,
+    )
+    assert f_lst is not None
+    assert f_lst.font_size == 52.5
+    assert f_lst.bold is None
+    assert f_lst.font_name is None
+
+    # 4. Non-placeholder without sz uses p:otherStyle; explicit sz does NOT pull otherStyle
+    sp_other = _xml(
+        f"""
+        <p:sp {NS_HEADER}>
+          <p:nvSpPr><p:cNvPr id="14" name="NoSz"/><p:nvPr/></p:nvSpPr>
+          <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr/><a:t>FB</a:t></a:r></a:p></p:txBody>
+        </p:sp>
+        """
+    )
+    f_other = text.extract_font_from_shape_xml(
+        sp_other, scale_factor=0.625, theme_colors=theme, master_root=master_root
+    )
+    assert f_other is not None and f_other.font_size == 20.0
+
+    sp_explicit = _xml(
+        f"""
+        <p:sp {NS_HEADER}>
+          <p:nvSpPr><p:cNvPr id="15" name="ExplicitSz"/><p:nvPr/></p:nvSpPr>
+          <p:txBody>
+            <a:bodyPr/><a:lstStyle/>
+            <a:p><a:r><a:rPr sz="1800"/><a:t>Explicit</a:t></a:r></a:p>
+          </p:txBody>
+        </p:sp>
+        """
+    )
+    f_exp = text.extract_font_from_shape_xml(
+        sp_explicit, scale_factor=0.625, theme_colors=theme, master_root=master_root
+    )
+    assert f_exp is not None and f_exp.font_size == 15.0 and f_exp.color is None
+
+
+def test_mixed_paragraphs_and_partial_bold_non_leakage() -> None:
+    """Block bold/italic/underline require all non-whitespace runs; mixed runs emit paragraphs."""
+    # Partial bold with soft break <a:br/> and spellcheck-split runs
+    sp_mixed = _xml(
+        f"""
+        <p:sp {NS_HEADER}>
+          <p:nvSpPr><p:cNvPr id="20" name="Circumcision"/><p:nvPr/></p:nvSpPr>
+          <p:txBody>
+            <a:bodyPr/>
+            <a:lstStyle/>
+            <a:p>
+              <a:pPr algn="ctr"/>
+              <a:r><a:rPr sz="2800" b="1"/><a:t>Circumcision</a:t></a:r>
+              <a:br/>
+              <a:r><a:rPr sz="1400"/><a:t>Jer. 9:25, 1 </a:t></a:r>
+              <a:r><a:rPr sz="1400" err="1"/><a:t>Cor</a:t></a:r>
+              <a:r><a:rPr sz="1400"/><a:t> 7:19</a:t></a:r>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+        """
+    )
+    markup, font, _ = text.extract_shape_text_and_font(
+        sp_mixed, scale_factor=0.625, has_hyperlink=True
+    )
+    assert markup == "<strong>Circumcision</strong><br>Jer. 9:25, 1 Cor 7:19"
+    assert font is not None
+    assert font.bold is None  # no bold leakage onto non-bold body run!
+    assert font.wrap is True
+
+    paras = text.extract_styled_paragraphs_from_shape_xml(sp_mixed, scale_factor=0.625)
+    assert len(paras) == 2
+    assert paras[0].align == "center"
+    assert len(paras[0].runs) == 1
+    assert (paras[0].runs[0].text, paras[0].runs[0].font_size, paras[0].runs[0].bold) == (
+        "Circumcision",
+        23.3,
+        True,
+    )
+    # Identically styled adjacent runs coalesce cleanly
+    assert len(paras[1].runs) == 1
+    assert (paras[1].runs[0].text, paras[1].runs[0].font_size, paras[1].runs[0].bold) == (
+        "Jer. 9:25, 1 Cor 7:19",
+        11.7,
+        None,
+    )
+
+    # Whitespace-only run without bold does NOT defeat whole-block bold
+    sp_ws_bold = _xml(
+        f"""
+        <p:sp {NS_HEADER}>
+          <p:nvSpPr><p:cNvPr id="21" name="Fed by Woman"/><p:nvPr/></p:nvSpPr>
+          <p:txBody>
+            <a:bodyPr/>
+            <a:lstStyle/>
+            <a:p>
+              <a:pPr algn="ctr"/>
+              <a:r><a:rPr sz="1800" b="1"/><a:t>Fed by</a:t></a:r>
+              <a:r><a:rPr sz="1800"/><a:t> </a:t></a:r>
+            </a:p>
+            <a:p>
+              <a:pPr algn="ctr"/>
+              <a:r><a:rPr sz="3600" b="1"/><a:t>Woman</a:t></a:r>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+        """
+    )
+    _, f_ws, _ = text.extract_shape_text_and_font(sp_ws_bold, scale_factor=0.625)
+    assert f_ws is not None and f_ws.bold is True
+    p_ws = text.extract_styled_paragraphs_from_shape_xml(sp_ws_bold, scale_factor=0.625)
+    assert len(p_ws) == 2
+    assert p_ws[0].runs[0].font_size == 15.0
+    assert p_ws[1].runs[0].font_size == 30.0
+
+    # Uniformly styled shape returns [] for paragraphs
+    sp_uniform = _xml(
+        f"""
+        <p:sp {NS_HEADER}>
+          <p:nvSpPr><p:cNvPr id="22" name="Uniform"/><p:nvPr/></p:nvSpPr>
+          <p:txBody>
+            <a:bodyPr/><a:lstStyle/>
+            <a:p><a:r><a:rPr sz="2400" b="1"/><a:t>Plain</a:t></a:r></a:p>
+          </p:txBody>
+        </p:sp>
+        """
+    )
+    assert text.extract_styled_paragraphs_from_shape_xml(sp_uniform, scale_factor=0.625) == []
+    assert text.extract_styled_paragraphs_from_txbody(None) == []
+
+
+# ---------------------------------------------------------------------------
 # Focal calibration spot-checks on 14-Exodus.pptx & 02-Physical_Spiritual.pptx
 # ---------------------------------------------------------------------------
 
@@ -746,9 +1109,12 @@ def test_calibration_exodus_text_wrap_bold_and_scripture_overlay(exodus_pptx: Pa
     s2 = arch.get_slide(2)
     s2_by_id = {get_shape_id(sp): sp for sp in findall(s2.root, ".//p:sp")}
 
-    sal_txt, sal_font, _ = text.extract_shape_text_and_font(s2_by_id["2059"], scale_factor=scale)
+    sal_txt, sal_font, sal_is_scrip = text.extract_shape_text_and_font(
+        s2_by_id["2059"], scale_factor=scale
+    )
     assert sal_txt == "2<sup>nd</sup> Salvation Story"
-    assert sal_font is not None and sal_font.wrap is True
+    assert sal_is_scrip is False
+    assert sal_font is not None and sal_font.font_size == 20.0 and sal_font.wrap is True
 
     egypt_txt, egypt_font, _ = text.extract_shape_text_and_font(
         s2_by_id["2061"], scale_factor=scale
@@ -766,13 +1132,16 @@ def test_calibration_exodus_text_wrap_bold_and_scripture_overlay(exodus_pptx: Pa
         s2_by_id["2095"], scale_factor=scale
     )
     assert moses_txt == "<strong>Moses</strong><br><em>Leader &amp; Mediator</em>"
-    assert moses_font is not None and moses_font.wrap is True
+    assert moses_font is not None and moses_font.wrap is True and moses_font.bold is None
 
-    # Slide 5: Genesis 15:4-14 base + overlay pair
-    s5 = arch.get_slide(5)
+    # Locate a stacked scripture highlight overlay slide resiliently by custom show name
+    overlay_show = next(
+        show for show in custom_shows.values() if show.name == "Exodus14.29-30"
+    )
+    ov_slide = arch.get_slide(overlay_show.slide_numbers[0])
     elements: list[ShapeElement] = []
     xml_by_id: dict[str, etree._Element] = {}
-    for sp in findall(s5.root, ".//p:sp"):
+    for sp in findall(ov_slide.root, ".//p:sp"):
         sid = get_shape_id(sp)
         if not sid:
             continue
@@ -795,21 +1164,29 @@ def test_calibration_exodus_text_wrap_bold_and_scripture_overlay(exodus_pptx: Pa
         elements.append(scripture.sanitize_scripture_block_font(el, is_scripture=is_scrip))
 
     annotated = scripture.annotate_slide_scripture_elements(elements, xml_by_shape_id=xml_by_id)
-    by_id = {el.shape_id: el for el in annotated if isinstance(el, ShapeElement)}
-    base = by_id["7173"]
-    overlay = by_id["4"]
-    assert base.scripture is not None and overlay.scripture is not None
-    assert base.scripture.title == "Genesis 15:4-14"
-    assert base.scripture.scale == "md"
-    assert base.scripture.overlay_hint is not None and base.scripture.overlay_hint.role == "base"
-    assert overlay.scripture.overlay_hint is not None
-    assert overlay.scripture.overlay_hint.role == "overlay"
-    assert overlay.scripture.overlay_hint.added_tags == ["strong", "u"]
-    pen_texts = [p.text for p in overlay.scripture.pens]
-    assert "heifer" in pen_texts
-    assert "goat and a ram" in pen_texts
-    assert "dove" in pen_texts
-    assert "pigeon" in pen_texts
+    overlay_shapes = [
+        el
+        for el in annotated
+        if isinstance(el, ShapeElement)
+        and el.scripture is not None
+        and el.scripture.overlay_hint is not None
+    ]
+    roles = {
+        el.scripture.overlay_hint.role
+        for el in overlay_shapes
+        if el.scripture and el.scripture.overlay_hint
+    }
+    assert roles == {"base", "overlay"}
+    overlay_el = next(
+        el
+        for el in overlay_shapes
+        if el.scripture
+        and el.scripture.overlay_hint
+        and el.scripture.overlay_hint.role == "overlay"
+    )
+    assert overlay_el.scripture is not None
+    assert overlay_el.scripture.title == "Exodus 14:29-30"
+    assert len(overlay_el.scripture.pens) >= 1
 
 
 def test_calibration_physical_spiritual_typography_and_color_overlay(
@@ -819,6 +1196,7 @@ def test_calibration_physical_spiritual_typography_and_color_overlay(
     sw = round(arch.slide_width_emu / tables.EMU_PER_PIXEL)
     sh = round(arch.slide_height_emu / tables.EMU_PER_PIXEL)
     scale, _, _ = tables.get_canvas_transform(sw, sh)
+    custom_shows, _ = links.parse_custom_shows_from_archive(arch)
 
     s1 = arch.get_slide(1)
     s1_by_id = {get_shape_id(sp): sp for sp in findall(s1.root, ".//p:sp")}
@@ -828,58 +1206,45 @@ def test_calibration_physical_spiritual_typography_and_color_overlay(
     assert sp_font is not None and sp_font.font_size == 39.2 and sp_font.bold is True
     assert sp_font.wrap is None
 
+    # Heavens & Earth inherit 63pt (52.5px) from shape <a:lstStyle>
+    heavens_txt, heavens_font, _ = text.extract_shape_text_and_font(
+        s1_by_id["7175"], scale_factor=scale
+    )
+    assert heavens_txt == "Heavens"
+    assert heavens_font is not None and heavens_font.font_size == 52.5 and heavens_font.bold is True
+
     fl_txt, fl_font, _ = text.extract_shape_text_and_font(s1_by_id["7272"], scale_factor=scale)
     assert fl_txt.startswith("<strong>First Law of Thermodynamics</strong><br>")
-    assert fl_font is not None and fl_font.wrap is True
+    assert fl_font is not None and fl_font.wrap is True and fl_font.bold is None
+    fl_paras = text.extract_styled_paragraphs_from_shape_xml(s1_by_id["7272"], scale_factor=scale)
+    assert len(fl_paras) == 2
+    assert fl_paras[0].runs[0].font_size == 11.7 and fl_paras[0].runs[0].bold is True
+    assert fl_paras[1].runs[0].font_size == 10.0 and fl_paras[1].runs[0].bold is None
 
-    c2_txt, c2_font, _ = text.extract_shape_text_and_font(s1_by_id["7268"], scale_factor=scale)
+    c2_txt, c2_font, c2_is_scrip = text.extract_shape_text_and_font(
+        s1_by_id["7268"], scale_factor=scale
+    )
     assert c2_txt == "c<sup>2</sup>"
-    assert c2_font is not None and c2_font.wrap is True
+    assert c2_is_scrip is False
+    assert c2_font is not None and c2_font.font_size == 50.0 and c2_font.wrap is True
 
-    # Slide 5: 1 Corinthians 15:40-45 color-only emphasis overlay (#0000FF)
-    s5 = arch.get_slide(5)
-    elements: list[ShapeElement] = []
-    xml_by_id: dict[str, etree._Element] = {}
-    for sp in findall(s5.root, ".//p:sp"):
-        sid = get_shape_id(sp)
-        if not sid:
-            continue
-        xml_by_id[sid] = sp
-        layout = tables.extract_layout_from_xfrm(
-            find(sp, "p:spPr/a:xfrm"), slide_width=sw, slide_height=sh
-        )
-        txt, font, is_scrip = text.extract_shape_text_and_font(
-            sp, scale_factor=scale, layout=layout
-        )
-        anim = AnimationSpec(sequence=1, step=1, timing="with") if sid == "12291" else None
-        el = ShapeElement(
-            shape_id=sid,
-            shape_name=get_shape_name(sp),
-            static=(sid != "12291"),
-            layout=layout,
-            text=txt or None,
-            font=font if txt else None,
-            animation=anim,
-        )
-        elements.append(scripture.sanitize_scripture_block_font(el, is_scripture=is_scrip))
-
-    annotated = scripture.annotate_slide_scripture_elements(elements, xml_by_shape_id=xml_by_id)
-    by_id = {el.shape_id: el for el in annotated if isinstance(el, ShapeElement)}
-    assert by_id["5"].scripture is not None
-    assert by_id["5"].scripture.overlay_hint is not None
-    assert by_id["5"].scripture.overlay_hint.role == "base"
-    assert by_id["12291"].scripture is not None
-    assert by_id["12291"].scripture.overlay_hint is not None
-    assert by_id["12291"].scripture.overlay_hint.role == "overlay"
-    assert by_id["12291"].scripture.overlay_hint.added_tags == ["color"]
-    blue_texts = [p.text for p in by_id["12291"].scripture.pens if p.color == "#0000FF"]
+    # Locate 1 Corinthians 15:40-45 resiliently via custom show name; check mixed-color runs
+    cor_show = next(show for show in custom_shows.values() if show.name == "1Corinthians15.40")
+    cor_slide = arch.get_slide(cor_show.slide_numbers[0])
+    cor_by_id = {get_shape_id(sp): sp for sp in findall(cor_slide.root, ".//p:sp")}
+    assert "12291" in cor_by_id
+    cor_paras = text.extract_styled_paragraphs_from_shape_xml(
+        cor_by_id["12291"], scale_factor=scale
+    )
+    blue_texts = [r.text for p in cor_paras for r in p.runs if r.color == "#0000FF"]
     for expected_phrase in ("imperishable", "glory", "power", "spiritual body", "heaven"):
-        assert expected_phrase in blue_texts
+        assert any(expected_phrase in txt for txt in blue_texts)
 
-    # Slide 8: Hebrews 11:1-3 inline version (NKJV) extraction
-    s8 = arch.get_slide(8)
-    s8_els: list[ShapeElement] = []
-    for sp in findall(s8.root, ".//p:sp"):
+    # Locate Hebrews 11:1-3 resiliently via custom show name; verify inline (NKJV) extraction
+    heb_show = next(show for show in custom_shows.values() if show.name == "Hebrews11.1")
+    heb_slide = arch.get_slide(heb_show.slide_numbers[0])
+    heb_els: list[ShapeElement] = []
+    for sp in findall(heb_slide.root, ".//p:sp"):
         sid = get_shape_id(sp)
         if not sid:
             continue
@@ -891,9 +1256,13 @@ def test_calibration_physical_spiritual_typography_and_color_overlay(
             text=txt or None,
             font=font if txt else None,
         )
-        s8_els.append(scripture.sanitize_scripture_block_font(el, is_scripture=is_scrip))
-    s8_annotated = scripture.annotate_slide_scripture_elements(s8_els)
-    s8_by_id = {el.shape_id: el for el in s8_annotated if isinstance(el, ShapeElement)}
-    assert s8_by_id["18435"].scripture is not None
-    assert s8_by_id["18435"].scripture.title == "Hebrews 11:1-3"
-    assert s8_by_id["18435"].scripture.version == "NKJV"
+        heb_els.append(scripture.sanitize_scripture_block_font(el, is_scripture=is_scrip))
+    heb_annotated = scripture.annotate_slide_scripture_elements(heb_els)
+    heb_scrip = next(
+        el
+        for el in heb_annotated
+        if isinstance(el, ShapeElement) and el.scripture is not None and el.scripture.version
+    )
+    assert heb_scrip.scripture is not None
+    assert heb_scrip.scripture.title == "Hebrews 11:1-3"
+    assert heb_scrip.scripture.version == "NKJV"

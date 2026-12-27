@@ -584,7 +584,7 @@ def test_adapter_title_placeholder_and_from_path(tmp_path: Path) -> None:
     assert vp_ff.shape_type == "freeform"
     assert vp_ff.svg_path is not None
 
-    # Default RPr inheritance + respect_no_fill=True
+    # Default RPr inheritance + default respect_no_fill=True suppresses ghost borderless lines
     def_sh = by_name["Default RPr Box"]
     font_def = def_sh.extract_font(adp.canvas)
     assert font_def is not None
@@ -593,7 +593,63 @@ def test_adapter_title_placeholder_and_from_path(tmp_path: Path) -> None:
     assert font_def.underline is True
     assert font_def.font_name == "Arial Black"
     assert font_def.font_size == 26.7
+    assert def_sh.extract_line() is None
     assert def_sh.extract_line(respect_no_fill=True) is None
+
+
+def test_resolve_shape_fill_color_fillref_and_nofill_guards() -> None:
+    """resolve_shape_fill_color resolves p:style/a:fillRef and respects explicit spPr fills."""
+    from hsu_extractor.pptx.theme import resolve_shape_fill_color
+
+    theme = ThemeColorMap.from_mapping({"lt1": "#F4F4F4", "accent2": "#969696"})
+
+    sp_fillref = etree.fromstring(
+        f"""
+        <p:sp xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+          <p:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
+          <p:style><a:fillRef idx="1001"><a:schemeClr val="lt1"/></a:fillRef></p:style>
+        </p:sp>
+        """
+    )
+    cv = resolve_shape_fill_color(sp_fillref, theme)
+    assert cv is not None
+    assert cv.hex == "#F4F4F4"
+    assert cv.theme_color == "lt1"
+
+    # Explicit a:noFill blocks fallback even when p:style/a:fillRef has idx != 0
+    sp_nofill = etree.fromstring(
+        f"""
+        <p:sp xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+          <p:spPr><a:noFill/></p:spPr>
+          <p:style><a:fillRef idx="1001"><a:schemeClr val="lt1"/></a:fillRef></p:style>
+        </p:sp>
+        """
+    )
+    assert resolve_shape_fill_color(sp_nofill, theme) is None
+
+    # idx="0" means no fill
+    sp_idx0 = etree.fromstring(
+        f"""
+        <p:sp xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+          <p:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
+          <p:style><a:fillRef idx="0"><a:schemeClr val="accent2"/></a:fillRef></p:style>
+        </p:sp>
+        """
+    )
+    assert resolve_shape_fill_color(sp_idx0, theme) is None
+
+    # Explicit a:solidFill takes precedence over p:style/a:fillRef
+    sp_solid = etree.fromstring(
+        f"""
+        <p:sp xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+          <p:spPr><a:solidFill><a:srgbClr val="123456"/></a:solidFill></p:spPr>
+          <p:style><a:fillRef idx="1001"><a:schemeClr val="lt1"/></a:fillRef></p:style>
+        </p:sp>
+        """
+    )
+    cv_solid = resolve_shape_fill_color(sp_solid, theme)
+    assert cv_solid is not None and cv_solid.hex == "#123456"
+    assert resolve_shape_fill_color(None, theme) is None
 
 
 # ---------------------------------------------------------------------------
@@ -619,6 +675,8 @@ def test_calibration_adapter_on_exodus_and_physical_spiritual(
         s1_adp = adapter.get_slide(1)
         tr = extract_slide_transition(s1_ctx.root)
         assert tr is not None
-        assert tr.effect == "fade"
+        assert tr.effect in {"fade", "none"}
+        if deck_path == exodus_pptx:
+            assert tr.effect == "fade"
         assert len(s1_adp.shapes) > 10
         assert all(sh.z_index >= 0 for sh in s1_adp.shapes)

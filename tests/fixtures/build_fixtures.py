@@ -214,7 +214,147 @@ def _build_fixture_01_shapes_typography_scripture() -> bytes:
     prs.save(buf)
 
     def _mutate(parts: dict[str, bytes]) -> None:
+        # Ensure master p:titleStyle carries deterministic sz="4200" b="1" for inheritance tests.
+        master_path = "ppt/slideMasters/slideMaster1.xml"
+        if master_path in parts:
+            master_xml = _parse_xml(parts[master_path])
+            title_lvl1 = master_xml.find(
+                f".//{{{P_NS}}}txStyles/{{{P_NS}}}titleStyle/{{{A_NS}}}lvl1pPr/{{{A_NS}}}defRPr"
+            )
+            if title_lvl1 is not None:
+                title_lvl1.set("sz", "4200")
+                title_lvl1.set("b", "1")
+            parts[master_path] = _dump_xml(master_xml)
+
         slide_xml = _parse_xml(parts["ppt/slides/slide1.xml"])
+        sp_tree = slide_xml.find(f".//{{{P_NS}}}spTree")
+        assert sp_tree is not None
+
+        # 5. Non-scripture ordinal superscript + ghost borderless <a:ln w="9525"><a:noFill/>
+        ordinal_sp = etree.fromstring(f"""
+        <p:sp xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+          <p:nvSpPr>
+            <p:cNvPr id="80" name="Ordinal Label"/>
+            <p:cNvSpPr txBox="1"/>
+            <p:nvPr/>
+          </p:nvSpPr>
+          <p:spPr>
+            <a:xfrm>
+              <a:off x="731520" y="5120640"/>
+              <a:ext cx="2286000" cy="548640"/>
+            </a:xfrm>
+            <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+            <a:noFill/>
+            <a:ln w="9525"><a:noFill/><a:miter lim="800000"/></a:ln>
+          </p:spPr>
+          <p:txBody>
+            <a:bodyPr wrap="none" anchor="ctr"/>
+            <a:lstStyle/>
+            <a:p>
+              <a:pPr algn="ctr"/>
+              <a:r><a:rPr sz="3200" b="1"/><a:t>1</a:t></a:r>
+              <a:r><a:rPr sz="3200" b="1" baseline="30000"/><a:t>st</a:t></a:r>
+              <a:r><a:rPr sz="3200" b="1"/><a:t> Adam</a:t></a:r>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+        """)
+        sp_tree.append(ordinal_sp)
+
+        # 6. Shape inheriting font_size from <a:lstStyle> when run omits sz
+        lst_sp = etree.fromstring(f"""
+        <p:sp xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+          <p:nvSpPr>
+            <p:cNvPr id="81" name="Inherited LstStyle Label"/>
+            <p:cNvSpPr txBox="1"/>
+            <p:nvPr/>
+          </p:nvSpPr>
+          <p:spPr>
+            <a:xfrm>
+              <a:off x="3200400" y="5120640"/>
+              <a:ext cx="2286000" cy="548640"/>
+            </a:xfrm>
+            <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+            <a:noFill/>
+          </p:spPr>
+          <p:txBody>
+            <a:bodyPr wrap="none" anchor="ctr"/>
+            <a:lstStyle>
+              <a:lvl1pPr>
+                <a:defRPr sz="4800"><a:latin typeface="Arial"/></a:defRPr>
+              </a:lvl1pPr>
+            </a:lstStyle>
+            <a:p>
+              <a:r>
+                <a:rPr b="1"><a:solidFill><a:srgbClr val="0000FF"/></a:solidFill></a:rPr>
+                <a:t>Heavens</a:t>
+              </a:r>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+        """)
+        sp_tree.append(lst_sp)
+
+        # 7. Title placeholder inheriting sz + bold from slide master <p:titleStyle>
+        master_title_sp = etree.fromstring(f"""
+        <p:sp xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+          <p:nvSpPr>
+            <p:cNvPr id="82" name="Inherited Master Title"/>
+            <p:cNvSpPr/>
+            <p:nvPr><p:ph type="title"/></p:nvPr>
+          </p:nvSpPr>
+          <p:spPr>
+            <a:xfrm>
+              <a:off x="5760720" y="5120640"/>
+              <a:ext cx="2743200" cy="548640"/>
+            </a:xfrm>
+            <a:noFill/>
+          </p:spPr>
+          <p:txBody>
+            <a:bodyPr/>
+            <a:lstStyle/>
+            <a:p>
+              <a:pPr algn="ctr"/>
+              <a:r>
+                <a:rPr><a:solidFill><a:schemeClr val="tx1"/></a:solidFill></a:rPr>
+                <a:t>Birthrights</a:t>
+              </a:r>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+        """)
+        sp_tree.append(master_title_sp)
+
+        # 8. Styled shape resolving fill from <p:style><a:fillRef idx="1001">
+        fillref_sp = etree.fromstring(f"""
+        <p:sp xmlns:p="{P_NS}" xmlns:a="{A_NS}">
+          <p:nvSpPr>
+            <p:cNvPr id="83" name="Style FillRef Box"/>
+            <p:cNvSpPr/>
+            <p:nvPr/>
+          </p:nvSpPr>
+          <p:spPr>
+            <a:xfrm>
+              <a:off x="8778240" y="5120640"/>
+              <a:ext cx="2743200" cy="548640"/>
+            </a:xfrm>
+            <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+            <a:ln w="12700"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill></a:ln>
+          </p:spPr>
+          <p:style>
+            <a:fillRef idx="1001"><a:schemeClr val="lt2"/></a:fillRef>
+          </p:style>
+          <p:txBody>
+            <a:bodyPr anchor="ctr"/>
+            <a:lstStyle/>
+            <a:p>
+              <a:r><a:rPr sz="1800" b="1"/><a:t>Styled Card</a:t></a:r>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+        """)
+        sp_tree.append(fillref_sp)
+
         # Animate the overlay box on click 1 so overlay detection captures step/sequence.
         timing_xml = f"""
         <p:timing xmlns:p="{P_NS}">

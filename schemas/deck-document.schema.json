@@ -2042,6 +2042,13 @@
           ],
           "default": null
         },
+        "paragraphs": {
+          "items": {
+            "$ref": "#/$defs/TextParagraph"
+          },
+          "title": "Paragraphs",
+          "type": "array"
+        },
         "fill": {
           "anyOf": [
             {
@@ -2886,6 +2893,152 @@
         "table"
       ],
       "title": "TableElement",
+      "type": "object"
+    },
+    "TextParagraph": {
+      "additionalProperties": false,
+      "description": "Paragraph containing ordered styled runs and optional horizontal alignment.",
+      "properties": {
+        "align": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Align"
+        },
+        "runs": {
+          "items": {
+            "$ref": "#/$defs/TextRun"
+          },
+          "title": "Runs",
+          "type": "array"
+        }
+      },
+      "title": "TextParagraph",
+      "type": "object"
+    },
+    "TextRun": {
+      "additionalProperties": false,
+      "description": "Single styled text run within a mixed-format paragraph.",
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "font_size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font Size"
+        },
+        "font_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font Name"
+        },
+        "bold": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bold"
+        },
+        "italic": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Italic"
+        },
+        "underline": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Underline"
+        },
+        "superscript": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Superscript"
+        },
+        "subscript": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subscript"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "TextRun",
       "type": "object"
     },
     "TransitionSpec": {

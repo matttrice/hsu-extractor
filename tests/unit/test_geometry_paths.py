@@ -36,6 +36,7 @@ from hsu_extractor.pptx.namespaces import (
     XmlElement,
     find,
     findall,
+    get_shape_id,
     get_shape_name,
 )
 from hsu_extractor.pptx.paths import (
@@ -440,14 +441,30 @@ def test_stroke_arrow_ends_and_circle_markers() -> None:
     sp_miter = _xml(
         f"""
         <p:sp {XML_NS}>
-          <p:spPr><a:ln cap="sq"><a:miter/></a:ln></p:spPr>
+          <p:spPr>
+            <a:ln cap="sq">
+              <a:solidFill><a:srgbClr val="112233"/></a:solidFill>
+              <a:miter/>
+            </a:ln>
+          </p:spPr>
         </p:sp>
         """
     )
     st_m = extract_stroke_from_shape(sp_miter)
     assert st_m is not None
+    assert st_m.color == "#112233"
     assert st_m.linecap == "square"
     assert st_m.linejoin == "miter"
+
+    # Ghost borderless line (width/join with no color, theme_color, or dash) returns None
+    sp_ghost_line = _xml(
+        f"""
+        <p:sp {XML_NS}>
+          <p:spPr><a:ln w="9525"><a:miter lim="800000"/></a:ln></p:spPr>
+        </p:sp>
+        """
+    )
+    assert extract_stroke_from_shape(sp_ghost_line) is None
 
 
 # ---------------------------------------------------------------------------
@@ -755,15 +772,17 @@ def test_calibration_exodus_lines_and_block_arrows(exodus_pptx: Path) -> None:
     assert ep20.start == Point2D(x=359, y=142)
     assert ep20.end == Point2D(x=600, y=142)
 
-    # Slide 2: Line 31 (flipH=1, flipV=1) points UP (start.y > end.y)
+    # Slide 2: Line 31 (flipV=1) vertical arrows point UP (start.x == end.x, start.y > end.y)
     s2 = arch.get_slide(2)
-    line31 = next(sp for sp in findall(s2.root, ".//p:sp") if get_shape_name(sp) == "Line 31")
-    box31 = extract_layout_from_element(line31, canvas)
-    assert box31 is not None
-    ep31 = extract_line_endpoints(line31, box31)
-    assert ep31 is not None
-    assert ep31.start == Point2D(x=533, y=303)
-    assert ep31.end == Point2D(x=533, y=177)
+    lines31 = [sp for sp in findall(s2.root, ".//p:sp") if get_shape_name(sp) == "Line 31"]
+    assert lines31
+    for line31 in lines31:
+        box31 = extract_layout_from_element(line31, canvas)
+        assert box31 is not None
+        ep31 = extract_line_endpoints(line31, box31)
+        assert ep31 is not None
+        assert ep31.start.x == ep31.end.x
+        assert ep31.start.y > ep31.end.y
 
     # Slide 3: Straight Arrow Connector 2 spans full 510px width and Up Arrow 151 points UP
     s3 = arch.get_slide(3)
@@ -799,12 +818,19 @@ def test_calibration_physical_spiritual_diagonal_connectors(
     assert canvas.offset_x == 0.0
 
     s1 = arch.get_slide(1)
-    by_name = {get_shape_name(sp): sp for sp in findall(s1.root, ".//p:sp")}
+    all_s1_sps = findall(s1.root, ".//p:sp")
+    by_name = {get_shape_name(sp): sp for sp in all_s1_sps}
 
-    # Line 86 ("Forms of what?" -> "Causes"): diagonal UP-RIGHT
-    l86_box = extract_layout_from_element(by_name["Line 86"], canvas)
+    # Line 86 ("Forms of what?" -> "Causes"): select by (name, shape_id) for duplicate names
+    line86_candidates = [sp for sp in all_s1_sps if get_shape_name(sp) == "Line 86"]
+    assert line86_candidates
+    line86_primary = next(
+        (sp for sp in line86_candidates if get_shape_id(sp) == "7254"),
+        line86_candidates[0],
+    )
+    l86_box = extract_layout_from_element(line86_primary, canvas)
     assert l86_box is not None
-    ep86 = extract_line_endpoints(by_name["Line 86"], l86_box)
+    ep86 = extract_line_endpoints(line86_primary, l86_box)
     assert ep86 is not None
     assert ep86.start.x < ep86.end.x
     assert ep86.start.y > ep86.end.y

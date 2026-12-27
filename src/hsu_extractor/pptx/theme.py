@@ -494,13 +494,23 @@ def resolve_color_element(
     )
 
 
+_EXPLICIT_FILL_TAGS: tuple[str, ...] = (
+    "a:solidFill",
+    "a:gradFill",
+    "a:blipFill",
+    "a:pattFill",
+    "a:grpFill",
+    "a:noFill",
+)
+
+
 def resolve_fill_color(
     fill_parent: XmlElement | None,
     theme_map: ThemeColorMap | dict[str, str] | None = None,
     *,
     apply_modifiers: bool = True,
 ) -> ColorValue | None:
-    """Resolve the first color child inside an `a:solidFill`, `a:gs`, or `p:bgRef` node."""
+    """Resolve the first color child inside an `a:solidFill`, `a:gs`, `p:bgRef`, or `a:fillRef`."""
     if fill_parent is None:
         return None
     for child_tag in ("a:srgbClr", "a:schemeClr", "a:prstClr", "a:sysClr"):
@@ -512,6 +522,47 @@ def resolve_fill_color(
                 apply_modifiers=apply_modifiers,
             )
     return None
+
+
+def resolve_shape_fill_color(
+    shape_elem: XmlElement | None,
+    theme_map: ThemeColorMap | dict[str, str] | None = None,
+    *,
+    apply_modifiers: bool = True,
+) -> ColorValue | None:
+    """Resolve a shape's solid fill from `p:spPr/a:solidFill` or `p:style/a:fillRef` fallback.
+
+    Respects explicit `p:spPr/a:noFill` and non-solid fill definitions without falling back to
+    `p:style/a:fillRef`, and ignores `a:fillRef` nodes with `idx="0"`.
+    """
+    if shape_elem is None:
+        return None
+
+    sp_pr = elem_find_child(shape_elem, "p:spPr")
+    if sp_pr is not None:
+        solid_fill = elem_find_child(sp_pr, "a:solidFill")
+        if solid_fill is not None:
+            return resolve_fill_color(
+                solid_fill,
+                theme_map,
+                apply_modifiers=apply_modifiers,
+            )
+        for fill_tag in _EXPLICIT_FILL_TAGS:
+            if elem_find_child(sp_pr, fill_tag) is not None:
+                return None
+
+    fill_ref = find(shape_elem, "p:style/a:fillRef")
+    if fill_ref is None:
+        return None
+    idx = (fill_ref.get("idx") or "0").strip()
+    if not idx or idx == "0":
+        return None
+
+    return resolve_fill_color(
+        fill_ref,
+        theme_map,
+        apply_modifiers=apply_modifiers,
+    )
 
 
 def _extract_bg_from_root(

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from hsu_extractor.domain.assets import AssetRef
 from hsu_extractor.domain.geometry import (
@@ -24,6 +24,7 @@ from hsu_extractor.domain.styles import (
     FontSpec,
     RectStroke,
     StrokeSpec,
+    TextAlign,
     TimingMode,
 )
 
@@ -108,6 +109,31 @@ class TableData(BaseModel):
     cells: list[list[TableCell]] = Field(default_factory=list)
 
 
+class TextRun(BaseModel):
+    """Single styled text run within a mixed-format paragraph."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    text: str
+    font_size: Number | None = None
+    font_name: str | None = None
+    bold: bool | None = None
+    italic: bool | None = None
+    underline: bool | None = None
+    superscript: bool | None = None
+    subscript: bool | None = None
+    color: str | None = None
+
+
+class TextParagraph(BaseModel):
+    """Paragraph containing ordered styled runs and optional horizontal alignment."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    align: TextAlign | None = None
+    runs: list[TextRun] = Field(default_factory=list)
+
+
 class ShapeElement(BaseModel):
     """Text box, rectangle, ellipse, connector, arrow, arc, path, or freeform shape."""
 
@@ -122,6 +148,7 @@ class ShapeElement(BaseModel):
     layout: BoundingBox | None = None
     text: str | None = None
     font: FontSpec | None = None
+    paragraphs: list[TextParagraph] = Field(default_factory=list)
     fill: str | None = None
     fill_color: ColorValue | None = None
     line: StrokeSpec | None = None

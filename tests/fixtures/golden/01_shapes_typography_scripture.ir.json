@@ -36,7 +36,7 @@
   "slides": [
     {
       "slide_number": 1,
-      "title": null,
+      "title": "Birthrights",
       "hidden": false,
       "background": null,
       "transition": null,
@@ -77,6 +77,7 @@
             "v_align": null,
             "wrap": true
           },
+          "paragraphs": [],
           "fill": null,
           "fill_color": null,
           "line": null,
@@ -190,6 +191,7 @@
             "v_align": "middle",
             "wrap": null
           },
+          "paragraphs": [],
           "fill": "#00AAFF",
           "fill_color": {
             "hex": "#00AAFF",
@@ -261,6 +263,7 @@
             "v_align": null,
             "wrap": null
           },
+          "paragraphs": [],
           "fill": null,
           "fill_color": null,
           "line": null,
@@ -299,7 +302,7 @@
           "font": {
             "font_name": null,
             "font_size": 20.0,
-            "bold": true,
+            "bold": null,
             "italic": null,
             "underline": null,
             "color": null,
@@ -309,6 +312,40 @@
             "v_align": null,
             "wrap": true
           },
+          "paragraphs": [
+            {
+              "align": null,
+              "runs": [
+                {
+                  "text": "Moses",
+                  "font_size": 20.0,
+                  "font_name": null,
+                  "bold": true,
+                  "italic": null,
+                  "underline": null,
+                  "superscript": null,
+                  "subscript": null,
+                  "color": null
+                }
+              ]
+            },
+            {
+              "align": null,
+              "runs": [
+                {
+                  "text": "Leader & Mediator",
+                  "font_size": 16.0,
+                  "font_name": null,
+                  "bold": null,
+                  "italic": true,
+                  "underline": null,
+                  "superscript": null,
+                  "subscript": null,
+                  "color": null
+                }
+              ]
+            }
+          ],
           "fill": null,
           "fill_color": null,
           "line": null,
@@ -362,6 +399,7 @@
             "v_align": null,
             "wrap": true
           },
+          "paragraphs": [],
           "fill": null,
           "fill_color": null,
           "line": null,
@@ -418,6 +456,230 @@
               }
             ]
           },
+          "animation": null
+        },
+        {
+          "kind": "shape",
+          "shape_id": "80",
+          "shape_name": "Ordinal Label",
+          "shape_type": "text_box",
+          "preset_geometry": "rect",
+          "static": true,
+          "z_index": 5,
+          "group_id": null,
+          "layout": {
+            "x": 58,
+            "y": 403,
+            "width": 180,
+            "height": 43,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": "1<sup>st</sup> Adam",
+          "font": {
+            "font_name": null,
+            "font_size": 32.0,
+            "bold": true,
+            "italic": null,
+            "underline": null,
+            "color": null,
+            "color_value": null,
+            "theme_color": null,
+            "align": "center",
+            "v_align": "middle",
+            "wrap": true
+          },
+          "paragraphs": [],
+          "fill": null,
+          "fill_color": null,
+          "line": null,
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": null,
+          "line_endpoints": null,
+          "arc_path": null,
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": false,
+          "scripture": null,
+          "animation": null
+        },
+        {
+          "kind": "shape",
+          "shape_id": "81",
+          "shape_name": "Inherited LstStyle Label",
+          "shape_type": "text_box",
+          "preset_geometry": "rect",
+          "static": true,
+          "z_index": 6,
+          "group_id": null,
+          "layout": {
+            "x": 252,
+            "y": 403,
+            "width": 180,
+            "height": 43,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": "Heavens",
+          "font": {
+            "font_name": null,
+            "font_size": 48.0,
+            "bold": true,
+            "italic": null,
+            "underline": null,
+            "color": "#0000FF",
+            "color_value": {
+              "hex": "#0000FF",
+              "theme_color": null,
+              "mbs_token": null,
+              "opacity": null
+            },
+            "theme_color": null,
+            "align": null,
+            "v_align": "middle",
+            "wrap": null
+          },
+          "paragraphs": [],
+          "fill": null,
+          "fill_color": null,
+          "line": null,
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": null,
+          "line_endpoints": null,
+          "arc_path": null,
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": false,
+          "scripture": null,
+          "animation": null
+        },
+        {
+          "kind": "shape",
+          "shape_id": "82",
+          "shape_name": "Inherited Master Title",
+          "shape_type": "placeholder (14)",
+          "preset_geometry": null,
+          "static": true,
+          "z_index": 7,
+          "group_id": null,
+          "layout": {
+            "x": 454,
+            "y": 403,
+            "width": 216,
+            "height": 43,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": "Birthrights",
+          "font": {
+            "font_name": null,
+            "font_size": 42.0,
+            "bold": true,
+            "italic": null,
+            "underline": null,
+            "color": "#000000",
+            "color_value": {
+              "hex": "#000000",
+              "theme_color": "tx1",
+              "mbs_token": "--text-level-0",
+              "opacity": null
+            },
+            "theme_color": null,
+            "align": "center",
+            "v_align": null,
+            "wrap": null
+          },
+          "paragraphs": [],
+          "fill": null,
+          "fill_color": null,
+          "line": null,
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": null,
+          "line_endpoints": null,
+          "arc_path": null,
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": false,
+          "scripture": null,
+          "animation": null
+        },
+        {
+          "kind": "shape",
+          "shape_id": "83",
+          "shape_name": "Style FillRef Box",
+          "shape_type": "rectangle (1)",
+          "preset_geometry": "rect",
+          "static": true,
+          "z_index": 8,
+          "group_id": null,
+          "layout": {
+            "x": 691,
+            "y": 403,
+            "width": 216,
+            "height": 43,
+            "rotation": 0,
+            "padding": null
+          },
+          "text": "Styled Card",
+          "font": {
+            "font_name": null,
+            "font_size": 18.0,
+            "bold": true,
+            "italic": null,
+            "underline": null,
+            "color": null,
+            "color_value": null,
+            "theme_color": null,
+            "align": null,
+            "v_align": "middle",
+            "wrap": null
+          },
+          "paragraphs": [],
+          "fill": "#EEECE1",
+          "fill_color": {
+            "hex": "#EEECE1",
+            "theme_color": "lt2",
+            "mbs_token": null,
+            "opacity": null
+          },
+          "line": {
+            "width": 1,
+            "color": "#000000",
+            "color_value": {
+              "hex": "#000000",
+              "theme_color": "TEXT_1 (13)",
+              "mbs_token": "--stroke-level-0",
+              "opacity": null
+            },
+            "theme_color": "TEXT_1 (13)",
+            "dash": null,
+            "linecap": null,
+            "linejoin": null
+          },
+          "rect_stroke": null,
+          "corner_radius": null,
+          "arrow_ends": null,
+          "line_endpoints": null,
+          "arc_path": null,
+          "start_marker": null,
+          "end_marker": null,
+          "svg_path": null,
+          "polygon_points": null,
+          "hyperlink": null,
+          "is_scripture": false,
+          "scripture": null,
           "animation": null
         }
       ],

@@ -43,6 +43,7 @@
       "animation_sequence": [],
       "static_content": [
         {
+          "shape_id": "2",
           "shape_name": "Drill Page 1",
           "static": true,
           "text": "Drill Slide 1 → Next",
@@ -71,6 +72,7 @@
       "animation_sequence": [],
       "static_content": [
         {
+          "shape_id": "2",
           "shape_name": "Drill Page 2",
           "static": true,
           "text": "Drill Slide 2 → Return",
@@ -112,6 +114,7 @@
       "animation_sequence": [
         {
           "sequence": 1,
+          "shape_id": "2",
           "shape_name": "Drill Trigger",
           "text": "Open Custom Show",
           "timing": "click",
@@ -143,6 +146,7 @@
         },
         {
           "sequence": 2,
+          "shape_id": "91",
           "shape_name": "Group Child A",
           "text": "Child A",
           "timing": "with",
@@ -167,6 +171,7 @@
         },
         {
           "sequence": 2,
+          "shape_id": "92",
           "shape_name": "Group Child B",
           "text": "Child B",
           "timing": "with",
@@ -191,6 +196,7 @@
         },
         {
           "sequence": 3,
+          "shape_id": "3",
           "shape_name": "After Delayed Box",
           "text": "Jump to Slide 3",
           "timing": "after",
@@ -219,6 +225,7 @@
         },
         {
           "sequence": 4,
+          "shape_id": "4",
           "shape_name": "Moving Card",
           "text": "Moves Right",
           "timing": "click",
@@ -254,6 +261,7 @@
         {
           "sequence": 5,
           "kind": "exit",
+          "shape_id": "2",
           "shape_name": "Drill Trigger",
           "timing": "click",
           "exit_effect": "fade",

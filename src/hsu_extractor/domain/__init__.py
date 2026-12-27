@@ -29,6 +29,8 @@ from hsu_extractor.domain.elements import (
     TableCell,
     TableData,
     TableElement,
+    TextParagraph,
+    TextRun,
 )
 from hsu_extractor.domain.geometry import (
     ArcPath,
@@ -111,6 +113,8 @@ __all__ = [
     "TableData",
     "TableElement",
     "TextAlign",
+    "TextParagraph",
+    "TextRun",
     "TimingMode",
     "TransitionSpec",
     "VerticalAlign",

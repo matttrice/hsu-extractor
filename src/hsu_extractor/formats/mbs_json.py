@@ -18,6 +18,8 @@ from hsu_extractor.domain.elements import (
     TableCell,
     TableData,
     TableElement,
+    TextParagraph,
+    TextRun,
 )
 from hsu_extractor.domain.geometry import ArcPath, BoundingBox, KeyframeSpec, LineEndpoints
 from hsu_extractor.domain.styles import (
@@ -166,6 +168,9 @@ def _serialize_stroke(
 
     if stroke.dash is not None:
         data["dash"] = stroke.dash
+
+    if color_hex is None and theme_color is None and stroke.dash is None:
+        return None
 
     if include_mbs_extensions:
         if stroke.linecap is not None:
@@ -507,14 +512,45 @@ def _serialize_table_data(
     }
 
 
+def _serialize_text_run(run: TextRun) -> dict[str, Any]:
+    data: dict[str, Any] = {"text": run.text}
+    if run.font_size is not None:
+        data["font_size"] = run.font_size
+    if run.font_name is not None:
+        data["font_name"] = run.font_name
+    if run.bold is not None:
+        data["bold"] = run.bold
+    if run.italic is not None:
+        data["italic"] = run.italic
+    if run.underline is not None:
+        data["underline"] = run.underline
+    if run.superscript is not None:
+        data["superscript"] = run.superscript
+    if run.subscript is not None:
+        data["subscript"] = run.subscript
+    if run.color is not None:
+        data["color"] = run.color
+    return data
+
+
+def _serialize_text_paragraph(para: TextParagraph) -> dict[str, Any]:
+    data: dict[str, Any] = {}
+    if para.align is not None:
+        data["align"] = para.align
+    data["runs"] = [_serialize_text_run(run) for run in para.runs]
+    return data
+
+
 def _serialize_exit_event(event: ExitEvent) -> dict[str, Any]:
     data: dict[str, Any] = {
         "sequence": event.sequence,
         "kind": "exit",
-        "shape_name": event.shape_name,
-        "timing": event.timing,
-        "exit_effect": event.exit_effect,
     }
+    if event.shape_id is not None:
+        data["shape_id"] = event.shape_id
+    data["shape_name"] = event.shape_name
+    data["timing"] = event.timing
+    data["exit_effect"] = event.exit_effect
     if event.delay > 0:
         data["delay"] = event.delay
     if event.exit_preset_id is not None:
@@ -534,6 +570,8 @@ def _serialize_shape_element(
     if not is_static and elem.animation is not None and elem.animation.sequence is not None:
         entry["sequence"] = elem.animation.sequence
 
+    if include_mbs_extensions and elem.shape_id is not None:
+        entry["shape_id"] = elem.shape_id
     entry["shape_name"] = elem.shape_name
 
     if is_static:
@@ -598,6 +636,9 @@ def _serialize_shape_element(
         if serialized_font:
             entry["font"] = serialized_font
 
+    if include_mbs_extensions and has_text and elem.paragraphs:
+        entry["paragraphs"] = [_serialize_text_paragraph(p) for p in elem.paragraphs]
+
     if elem.line_endpoints is not None:
         entry["line_endpoints"] = _serialize_line_endpoints(elem.line_endpoints)
 
@@ -660,6 +701,8 @@ def _serialize_picture_element(
     if not is_static and elem.animation is not None and elem.animation.sequence is not None:
         entry["sequence"] = elem.animation.sequence
 
+    if include_mbs_extensions and elem.shape_id is not None:
+        entry["shape_id"] = elem.shape_id
     entry["shape_name"] = elem.shape_name
     entry["shape_type"] = "picture"
     entry["image"] = elem.image
@@ -715,6 +758,8 @@ def _serialize_table_element(
     if not is_static and elem.animation is not None and elem.animation.sequence is not None:
         entry["sequence"] = elem.animation.sequence
 
+    if include_mbs_extensions and elem.shape_id is not None:
+        entry["shape_id"] = elem.shape_id
     entry["shape_name"] = elem.shape_name
     entry["shape_type"] = "table"
 

@@ -80,6 +80,7 @@ from hsu_extractor.pptx.scripture import (
 from hsu_extractor.pptx.tables import parse_tables_from_slide
 from hsu_extractor.pptx.text import (
     extract_font_from_shape_xml,
+    extract_styled_paragraphs_from_shape_xml,
     extract_text_and_markup_from_shape_xml,
     get_plain_text_from_shape_xml,
     postprocess_text_and_font,
@@ -90,7 +91,7 @@ from hsu_extractor.pptx.theme import (
     extract_slide_transition,
     extract_theme_colors_from_archive,
     parse_theme_colors,
-    resolve_fill_color,
+    resolve_shape_fill_color,
 )
 from hsu_extractor.service.ports import (
     ExtractOptions,
@@ -312,6 +313,7 @@ class SlideExtractor:
         record: _XmlShapeRecord,
         adapted_shape: AdaptedShape,
         *,
+        slide_ctx: SlideXmlContext,
         slide_theme_map: ThemeColorMap,
         group_transform: GroupTransform | None,
         is_static: bool,
@@ -323,6 +325,8 @@ class SlideExtractor:
             self.canvas,
             theme_map=slide_theme_map,
             group_transform=group_transform,
+            layout_root=slide_ctx.layout_root,
+            master_root=slide_ctx.master_root,
         )
         hints = self.options.include_mbs_hints
 
@@ -363,6 +367,7 @@ class SlideExtractor:
             layout=visual.layout,
             text=final_text,
             font=final_font,
+            paragraphs=list(visual.paragraphs) if has_text else [],
             fill=visual.fill,
             fill_color=_enrich_color(base_fill_cv, role="bg", enabled=hints),
             line=_enrich_stroke(visual.line, enabled=hints),
@@ -381,6 +386,7 @@ class SlideExtractor:
         self,
         record: _XmlShapeRecord,
         *,
+        slide_ctx: SlideXmlContext,
         slide_theme_map: ThemeColorMap,
         slide_theme_dict: Mapping[str, str],
         group_transform: GroupTransform | None,
@@ -396,7 +402,7 @@ class SlideExtractor:
         shape_type = _infer_xml_shape_type(elem, is_connector=record.is_connector, preset=preset)
         layout = extract_layout_from_element(elem, self.canvas, group_transform=group_transform)
 
-        fill_cv = resolve_fill_color(find(elem, "p:spPr/a:solidFill"), slide_theme_map)
+        fill_cv = resolve_shape_fill_color(elem, slide_theme_map)
         fill_hex = fill_cv.hex if fill_cv is not None else None
         line = extract_stroke_from_shape(elem, slide_theme_map, ignore_no_fill=True)
         arrow_ends: ArrowEnds | None = extract_arrow_ends(elem)
@@ -451,12 +457,22 @@ class SlideExtractor:
 
         final_text: str | None = None
         final_font: FontSpec | None = None
+        paragraphs = []
         if has_text:
             raw_font = extract_font_from_shape_xml(
                 elem,
                 scale_factor=self.canvas.scale,
                 theme_colors=slide_theme_dict,
                 layout=layout,
+                layout_root=slide_ctx.layout_root,
+                master_root=slide_ctx.master_root,
+            )
+            paragraphs = extract_styled_paragraphs_from_shape_xml(
+                elem,
+                scale_factor=self.canvas.scale,
+                theme_colors=slide_theme_dict,
+                layout_root=slide_ctx.layout_root,
+                master_root=slide_ctx.master_root,
             )
             processed_text, processed_font = postprocess_text_and_font(
                 record.text,
@@ -484,6 +500,7 @@ class SlideExtractor:
             layout=layout,
             text=final_text,
             font=final_font,
+            paragraphs=paragraphs,
             fill=fill_hex,
             fill_color=_enrich_color(fill_cv, role="bg", enabled=hints),
             line=_enrich_stroke(line, enabled=hints),
@@ -503,6 +520,7 @@ class SlideExtractor:
         record: _XmlShapeRecord,
         adapted_slide: AdaptedSlide,
         *,
+        slide_ctx: SlideXmlContext,
         slide_theme_map: ThemeColorMap,
         slide_theme_dict: Mapping[str, str],
         group_transforms: Mapping[str, GroupTransform],
@@ -518,6 +536,7 @@ class SlideExtractor:
             return self._build_shape_from_adapted(
                 record,
                 adapted_shape,
+                slide_ctx=slide_ctx,
                 slide_theme_map=slide_theme_map,
                 group_transform=gt,
                 is_static=is_static,
@@ -526,6 +545,7 @@ class SlideExtractor:
             )
         return self._build_shape_from_xml_fallback(
             record,
+            slide_ctx=slide_ctx,
             slide_theme_map=slide_theme_map,
             slide_theme_dict=slide_theme_dict,
             group_transform=gt,
@@ -656,6 +676,7 @@ class SlideExtractor:
                             self._build_shape_element(
                                 shape_records[child_id],
                                 adapted_slide,
+                                slide_ctx=slide_ctx,
                                 slide_theme_map=slide_theme_map,
                                 slide_theme_dict=slide_theme_dict,
                                 group_transforms=group_transforms,
@@ -671,6 +692,7 @@ class SlideExtractor:
                     self._build_shape_element(
                         shape_records[shape_id],
                         adapted_slide,
+                        slide_ctx=slide_ctx,
                         slide_theme_map=slide_theme_map,
                         slide_theme_dict=slide_theme_dict,
                         group_transforms=group_transforms,
@@ -705,6 +727,7 @@ class SlideExtractor:
                     self._build_shape_element(
                         record,
                         adapted_slide,
+                        slide_ctx=slide_ctx,
                         slide_theme_map=slide_theme_map,
                         slide_theme_dict=slide_theme_dict,
                         group_transforms=group_transforms,

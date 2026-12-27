@@ -49,6 +49,8 @@ _ADDITIVE_TOP_KEYS = frozenset({"theme_colors"})
 _ADDITIVE_SLIDE_KEYS = frozenset({"title", "background", "transition"})
 _ADDITIVE_ENTRY_KEYS = frozenset(
     {
+        "shape_id",
+        "paragraphs",
         "preset_geometry",
         "fill_token",
         "rect_stroke",
@@ -815,6 +817,8 @@ def test_focal_calibration_exodus_and_physical_spiritual(
     salvation = next(
         e for e in s2["animation_sequence"] if e.get("text") == "2<sup>nd</sup> Salvation Story"
     )
+    assert salvation.get("is_scripture") is not True
+    assert salvation["font"]["font_size"] == 20.0
     assert salvation["font"]["wrap"] is True
 
     s3 = exodus_mbs["slides"][2]
@@ -828,39 +832,154 @@ def test_focal_calibration_exodus_and_physical_spiritual(
         assert arrow["line_endpoints"]["from"]["y"] > arrow["line_endpoints"]["to"]["y"]
         assert arrow["arrow_ends"]["tailEnd"] == "triangle"
 
-    s5 = exodus_mbs["slides"][4]
-    s5_overlays = [
-        e
-        for e in s5["animation_sequence"] + s5.get("static_content", [])
-        if e.get("scripture", {}).get("overlay_hint")
+    # Locate stacked scripture highlight overlays resiliently across the deck
+    exodus_overlay_slides = [
+        sl
+        for sl in list(exodus_mbs["slides"]) + list(exodus_mbs["linked_slides"].values())
+        if sum(
+            1
+            for e in sl.get("animation_sequence", []) + sl.get("static_content", [])
+            if e.get("scripture", {}).get("overlay_hint")
+        )
+        >= 2
     ]
-    assert len(s5_overlays) >= 2
+    assert len(exodus_overlay_slides) >= 1
 
     # 02-Physical_Spiritual.pptx
     ps_doc = service.extract(physical_spiritual_pptx).document
     ps_mbs = serialize_mbs_json(ps_doc, include_mbs_extensions=True)
+    ps_slides_by_num = {
+        sl["slide_number"]: sl
+        for sl in list(ps_mbs["slides"]) + list(ps_mbs["linked_slides"].values())
+    }
+    ps_shows_by_name = {show["name"]: show for show in ps_mbs["custom_shows"].values()}
+
     ps1 = ps_mbs["slides"][0]
+    all_ps1 = ps1["animation_sequence"] + ps1.get("static_content", [])
     line11 = next(e for e in ps1["animation_sequence"] if e["shape_name"] == "Line 11")
     assert line11["line_endpoints"] == {"from": {"x": 192, "y": 54}, "to": {"x": 750, "y": 54}}
-    line86 = next(e for e in ps1["animation_sequence"] if e["shape_name"] == "Line 86")
+    line86 = next(
+        e
+        for e in ps1["animation_sequence"]
+        if e["shape_name"] == "Line 86" and e.get("shape_id") == "7254"
+    )
     assert line86["line_endpoints"]["from"]["x"] < line86["line_endpoints"]["to"]["x"]
     assert line86["line_endpoints"]["from"]["y"] > line86["line_endpoints"]["to"]["y"]
     rect157 = next(e for e in ps1["animation_sequence"] if e["shape_name"] == "Rectangle 157")
     assert rect157["entrance_effect"] == "wipe-down"
 
-    ps5 = ps_mbs["slides"][4]
-    ps5_scripture = next(
-        e for e in ps5["animation_sequence"] if e.get("is_scripture")
+    # Updated 02-Physical_Spiritual Slide 1 polish checks
+    heavens = next(e for e in all_ps1 if e.get("text") == "Heavens")
+    earth = next(e for e in all_ps1 if e.get("text") == "Earth")
+    assert heavens["font"]["font_size"] == 52.5
+    assert earth["font"]["font_size"] == 52.5
+    c2 = next(e for e in all_ps1 if e.get("text") == "c<sup>2</sup>")
+    assert c2.get("is_scripture") is not True
+    assert c2["font"]["font_size"] == 50.0
+    first_law = next(
+        e for e in all_ps1 if "First Law of Thermodynamics" in (e.get("text") or "")
     )
-    assert ps5_scripture["scripture"]["title"] == "1 Corinthians 15:40-45"
+    assert first_law["font"].get("bold") is None
+    assert len(first_law.get("paragraphs", [])) == 2
+    assert first_law["paragraphs"][0]["runs"][0]["font_size"] == 11.7
+    assert first_law["paragraphs"][0]["runs"][0]["bold"] is True
+    assert first_law["paragraphs"][1]["runs"][0]["font_size"] == 10.0
+    assert not [e for e in all_ps1 if e.get("preset_geometry") in {"ellipse", "oval"}]
 
-    ps8 = ps_mbs["slides"][7]
-    ps8_scripture = next(
+    # Locate 1 Corinthians 15:40-45 & Hebrews 11:1-3 resiliently via custom_shows
+    cor_slide = ps_slides_by_num[ps_shows_by_name["1Corinthians15.40"]["slide_numbers"][0]]
+    cor_all = cor_slide["animation_sequence"] + cor_slide.get("static_content", [])
+    assert any(e.get("text") == "1 Corinthians 15:40-45" for e in cor_all)
+    cor_exit = next(e for e in cor_slide["animation_sequence"] if e.get("kind") == "exit")
+    assert cor_exit["shape_id"] == "5"
+    assert cor_exit["exit_effect"] == "fade"
+
+    heb_slide = ps_slides_by_num[ps_shows_by_name["Hebrews11.1"]["slide_numbers"][0]]
+    heb_scripture = next(
         e
-        for e in ps8["animation_sequence"] + ps8.get("static_content", [])
+        for e in heb_slide["animation_sequence"] + heb_slide.get("static_content", [])
         if e.get("is_scripture")
     )
-    assert ps8_scripture["scripture"]["version"] == "NKJV"
+    assert heb_scripture["scripture"]["version"] == "NKJV"
+
+
+@pytest.mark.parity
+def test_calibration_birthrights_slide1_polish_fixes(corpus_dir: Path) -> None:
+    """Verify all 5 polish fixes on 11-Birthrights.pptx Slide 1."""
+    birthrights_pptx = corpus_dir / "11-Birthrights.pptx"
+    if not birthrights_pptx.is_file():
+        pytest.skip(f"Calibration deck not found: {birthrights_pptx}")
+
+    service = DeckService()
+    doc = service.extract(birthrights_pptx).document
+    mbs = serialize_mbs_json(doc, include_mbs_extensions=True)
+    s1 = mbs["slides"][0]
+    all_s1 = s1["animation_sequence"] + s1.get("static_content", [])
+
+    # Bug #2: Birthrights title inherits 35.0px bold from master p:titleStyle
+    title_el = next(e for e in all_s1 if e.get("text") == "Birthrights")
+    assert title_el["font"]["font_size"] == 35.0
+    assert title_el["font"]["bold"] is True
+
+    # Bug #1: 1st Adam & 2nd Adam are non-scripture and keep 26.7px bold
+    adam1 = next(e for e in all_s1 if "1<sup>st</sup>" in (e.get("text") or ""))
+    adam2 = next(e for e in all_s1 if "2<sup>nd" in (e.get("text") or ""))
+    for adam in (adam1, adam2):
+        assert adam.get("is_scripture") is not True
+        assert adam["font"]["font_size"] == 26.7
+        assert adam["font"]["bold"] is True
+
+    # Bug #3: Illegitimate Children resolves #F4F4F4 fill via p:style/a:fillRef
+    illegit = next(
+        e for e in all_s1 if "Illegitimate Children" in (e.get("text") or "")
+    )
+    assert illegit["fill"] == "#F4F4F4"
+
+    # Bug #4: Mixed-size paragraphs + partial-bold non-leakage
+    circumcision = next(
+        e
+        for e in all_s1
+        if "Circumcision" in (e.get("text") or "") and "Jer." in (e.get("text") or "")
+    )
+    assert circumcision["font"].get("bold") is None
+    assert circumcision["paragraphs"][0]["runs"][0]["font_size"] == 23.3
+    assert circumcision["paragraphs"][0]["runs"][0]["bold"] is True
+    assert circumcision["paragraphs"][1]["runs"][0]["font_size"] == 11.7
+    assert circumcision["paragraphs"][1]["runs"][0].get("bold") is None
+
+    fed_woman = next(
+        e for e in all_s1 if "Fed by" in (e.get("text") or "") and "Woman" in (e.get("text") or "")
+    )
+    assert fed_woman["paragraphs"][0]["runs"][0]["font_size"] == 15.0
+    assert fed_woman["paragraphs"][1]["runs"][0]["font_size"] == 30.0
+
+    fed_church = next(
+        e for e in all_s1 if "Fed by" in (e.get("text") or "") and "Church" in (e.get("text") or "")
+    )
+    assert fed_church["paragraphs"][0]["runs"][0]["font_size"] == 15.0
+    assert fed_church["paragraphs"][1]["runs"][0]["font_size"] == 26.7
+
+    galatians = next(e for e in all_s1 if "Galatians 1:6" in (e.get("text") or ""))
+    assert galatians["font"].get("bold") is None
+    assert galatians["paragraphs"][0]["runs"][0]["font_size"] == 16.7
+    assert galatians["paragraphs"][0]["runs"][0]["bold"] is True
+    assert galatians["paragraphs"][1]["runs"][0]["font_size"] == 11.7
+
+    # Bug #5: ExitEvent emits shape_id (Oval 93 & AutoShape 75) and 0 borderless ghost lines
+    exits = [e for e in s1["animation_sequence"] if e.get("kind") == "exit"]
+    assert len(exits) == 2
+    assert any(e["shape_name"] == "Oval 93" and e.get("shape_id") == "2141" for e in exits)
+    assert any(e["shape_name"] == "AutoShape 75" and e.get("shape_id") == "2123" for e in exits)
+
+    ghost_lines = [
+        e
+        for e in all_s1
+        if e.get("line")
+        and not (
+            e["line"].get("color") or e["line"].get("theme_color") or e["line"].get("dash")
+        )
+    ]
+    assert ghost_lines == []
 
 
 # ---------------------------------------------------------------------------

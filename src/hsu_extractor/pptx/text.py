@@ -8,9 +8,10 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
+from hsu_extractor.domain.elements import TextParagraph, TextRun
 from hsu_extractor.domain.geometry import BoundingBox
 from hsu_extractor.domain.styles import ColorValue, FontSpec, TextAlign, VerticalAlign
-from hsu_extractor.pptx.namespaces import XmlElement, find, findall, local_name
+from hsu_extractor.pptx.namespaces import XmlElement, elem_find_child, find, findall, local_name
 
 # Standard 96 DPI CSS pixel conversion from PowerPoint points (1/72 inch).
 PT_TO_CSS_PX = 96.0 / 72.0
@@ -21,7 +22,9 @@ WRAP_AVG_CHAR_WIDTH_EM = 0.52
 WRAP_FALLBACK_FONT_SIZE_PX = 20
 
 # Default sans-serif fonts represented by bundled Arimo in MBS.
-DEFAULT_OMITTED_FONTS: frozenset[str] = frozenset({"arial", "helvetica"})
+DEFAULT_OMITTED_FONTS: frozenset[str] = frozenset(
+    {"arial", "arial bold", "helvetica", "helvetica neue"}
+)
 
 # PowerPoint theme font placeholder prefixes (+mj-lt, +mn-lt, +mj-ea, +mn-ea, +mj-cs, +mn-cs).
 _THEME_FONT_PREFIXES = ("+mj-", "+mn-")
@@ -78,6 +81,11 @@ _HTML_TOKEN_RE = re.compile(r"(<[^>]+>)")
 _EMPTY_WRAPPER_RE = re.compile(r"<(strong|em|u|s)\s*>\s*</\1>")
 _BR_TAG_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 _TRIPLE_BR_RE = re.compile(r"(?:<br\s*/?>\s*){3,}", re.IGNORECASE)
+_VERSE_MARKER_SUP_RE = re.compile(r"^\s*\[?\d{1,3}\]?\s*$")
+_ALPHA_WORD_RE = re.compile(r"[A-Za-z]{2,}")
+
+_TITLE_PLACEHOLDER_TYPES: frozenset[str] = frozenset({"title", "ctrTitle"})
+_BODY_PLACEHOLDER_TYPES: frozenset[str] = frozenset({"body", "subTitle", "obj"})
 
 _ANCHOR_MAP: dict[str, VerticalAlign] = {
     "t": "top",
@@ -103,6 +111,7 @@ class RunFormat:
     superscript: bool = False
     subscript: bool = False
     color: str | None = None
+    color_value: ColorValue | None = None
     theme_color: str | None = None
     font_name: str | None = None
     font_size_pt: float | None = None
@@ -426,6 +435,7 @@ def extract_run_format_from_rpr(
     superscript = base_format.superscript if base_format else False
     subscript = base_format.subscript if base_format else False
     color = base_format.color if base_format else None
+    color_value = base_format.color_value if base_format else None
     theme_color = base_format.theme_color if base_format else None
     font_name = base_format.font_name if base_format else None
     font_size_pt = base_format.font_size_pt if base_format else None
@@ -439,6 +449,7 @@ def extract_run_format_from_rpr(
             superscript=superscript,
             subscript=subscript,
             color=color,
+            color_value=color_value,
             theme_color=theme_color,
             font_name=font_name,
             font_size_pt=font_size_pt,
@@ -499,9 +510,12 @@ def extract_run_format_from_rpr(
     if solid_fill is not None:
         clr_val = extract_color_from_solid_fill(solid_fill, theme_colors)
         if clr_val is not None:
+            color_value = clr_val
             if clr_val.hex is not None:
                 color = clr_val.hex
-            if clr_val.theme_color is not None:
+                theme_color = None
+            elif clr_val.theme_color is not None:
+                color = None
                 theme_color = clr_val.theme_color
 
     return RunFormat(
@@ -512,6 +526,7 @@ def extract_run_format_from_rpr(
         superscript=superscript,
         subscript=subscript,
         color=color,
+        color_value=color_value,
         theme_color=theme_color,
         font_name=font_name,
         font_size_pt=font_size_pt,
@@ -660,6 +675,71 @@ def has_superscript_run_in_txbody(tx_body: XmlElement | None) -> bool:
     return False
 
 
+def has_scripture_verse_superscript(tx_body: XmlElement | None) -> bool:
+    """Return True if tx_body contains a genuine scripture verse-number superscript run.
+
+    Matches numeric verse markers (e.g. ``1``, ``21``, ``[12]``) accompanied by passage text
+    while excluding ordinal suffixes (``st``, ``nd``, ``rd``, ``th``), time/unit labels,
+    parenthetical notes, and math/scientific exponents (``c^2``, ``E=MC^2``, ``10^2``).
+    """
+    if tx_body is None:
+        return False
+
+    paragraphs = extract_runs_from_txbody(tx_body)
+    plain_non_sup_words = _ALPHA_WORD_RE.findall(
+        " ".join(
+            run.text
+            for para in paragraphs
+            for run in para
+            if not run.is_break and not run.fmt.superscript
+        )
+    )
+    if not plain_non_sup_words:
+        return False
+
+    for p_idx, para in enumerate(paragraphs):
+        idx = 0
+        prev_non_sup_char: str | None = None
+        n = len(para)
+        while idx < n:
+            run = para[idx]
+            if run.is_break:
+                prev_non_sup_char = "\n"
+                idx += 1
+                continue
+            if run.fmt.superscript:
+                sup_parts: list[str] = []
+                while idx < n and not para[idx].is_break and para[idx].fmt.superscript:
+                    sup_parts.append(para[idx].text)
+                    idx += 1
+                sup_text = "".join(sup_parts)
+                if not _VERSE_MARKER_SUP_RE.match(sup_text):
+                    continue
+                if prev_non_sup_char is not None and (
+                    prev_non_sup_char.isalnum() or prev_non_sup_char == ")"
+                ):
+                    continue
+                after_in_para = "".join(
+                    r.text for r in para[idx:] if not r.is_break and not r.fmt.superscript
+                )
+                after_later = "".join(
+                    r.text
+                    for later_para in paragraphs[p_idx + 1 :]
+                    for r in later_para
+                    if not r.is_break and not r.fmt.superscript
+                )
+                if _ALPHA_WORD_RE.search(after_in_para) or (
+                    len(plain_non_sup_words) >= 2 and _ALPHA_WORD_RE.search(after_later)
+                ):
+                    return True
+            else:
+                if run.text:
+                    prev_non_sup_char = run.text[-1]
+                idx += 1
+
+    return False
+
+
 def extract_text_and_markup_from_txbody(
     tx_body: XmlElement | None,
     *,
@@ -668,7 +748,8 @@ def extract_text_and_markup_from_txbody(
     """Extract inline HTML markup and detected scripture flag from a txBody element.
 
     When ``scripture_mode`` is None, scripture detection checks both leading scripture
-    reference patterns and superscript runs. Passing an explicit bool overrides detection.
+    reference patterns and scripture verse-number superscripts. Passing an explicit bool
+    overrides detection.
     """
     if tx_body is None:
         return "", False
@@ -677,7 +758,7 @@ def extract_text_and_markup_from_txbody(
         raw_text = get_plain_text_from_txbody(tx_body)
         detected_scripture = looks_like_scripture_reference_with_text(
             raw_text
-        ) or has_superscript_run_in_txbody(tx_body)
+        ) or has_scripture_verse_superscript(tx_body)
     else:
         detected_scripture = scripture_mode
 
@@ -712,13 +793,426 @@ def extract_text_and_markup_from_shape_xml(
     return extract_text_and_markup_from_txbody(tx_body, scripture_mode=scripture_mode)
 
 
-def _is_title_placeholder_xml(shape_elem: XmlElement) -> bool:
-    """Return True if a p:sp element carries a title or center-title placeholder marker."""
+def _get_placeholder_info(shape_elem: XmlElement | None) -> tuple[bool, str | None, str | None]:
+    """Return ``(is_placeholder, ph_type, ph_idx)`` for a shape element."""
+    if shape_elem is None:
+        return False, None, None
     ph = find(shape_elem, "p:nvSpPr/p:nvPr/p:ph")
     if ph is None:
-        return False
-    ph_type = ph.get("type", "")
-    return ph_type in ("title", "ctrTitle")
+        return False, None, None
+    return True, ph.get("type"), ph.get("idx")
+
+
+def _is_title_placeholder_xml(shape_elem: XmlElement | None) -> bool:
+    """Return True if a p:sp element carries a title or center-title placeholder marker."""
+    is_ph, ph_type, _ = _get_placeholder_info(shape_elem)
+    return is_ph and ph_type in _TITLE_PLACEHOLDER_TYPES
+
+
+def _find_matching_placeholder(
+    root: XmlElement | None,
+    ph_type: str | None,
+    ph_idx: str | None,
+) -> XmlElement | None:
+    """Find the matching placeholder ``p:sp`` on a slide layout or slide master root."""
+    if root is None:
+        return None
+
+    candidates: list[tuple[XmlElement, str | None, str | None]] = []
+    for sp in findall(root, ".//p:sp"):
+        ph = find(sp, "p:nvSpPr/p:nvPr/p:ph")
+        if ph is not None:
+            candidates.append((sp, ph.get("type"), ph.get("idx")))
+
+    if not candidates:
+        return None
+
+    if ph_idx is not None:
+        if ph_type is not None:
+            for sp, c_type, c_idx in candidates:
+                if c_idx == ph_idx and c_type == ph_type:
+                    return sp
+        for sp, c_type, c_idx in candidates:
+            if c_idx == ph_idx and (ph_type is None or c_type is None or c_type == ph_type):
+                return sp
+
+    if ph_type is not None:
+        for sp, c_type, _ in candidates:
+            if c_type == ph_type:
+                return sp
+        alias_types: tuple[str, ...] = ()
+        if ph_type == "ctrTitle":
+            alias_types = ("title",)
+        elif ph_type in ("subTitle", "obj"):
+            alias_types = ("body",)
+        for sp, c_type, _ in candidates:
+            if c_type in alias_types:
+                return sp
+        return None
+
+    for sp, c_type, _ in candidates:
+        if c_type in (None, "body", "obj"):
+            return sp
+    return None
+
+
+def _get_level_ppr(style_container: XmlElement | None, lvl: int) -> XmlElement | None:
+    """Return ``a:lvl{lvl+1}pPr`` (or ``a:defPPr`` fallback) from a list/text style element."""
+    if style_container is None:
+        return None
+    level_num = max(0, min(8, lvl)) + 1
+    lvl_ppr = elem_find_child(style_container, f"a:lvl{level_num}pPr")
+    if lvl_ppr is not None:
+        return lvl_ppr
+    return elem_find_child(style_container, "a:defPPr")
+
+
+def _get_paragraph_level(para_elem: XmlElement | None) -> int:
+    """Read the 0-based DrawingML paragraph outline level (`a:pPr@lvl`), defaulting to 0."""
+    if para_elem is None:
+        return 0
+    ppr = elem_find_child(para_elem, "a:pPr")
+    if ppr is None:
+        return 0
+    raw_lvl = ppr.get("lvl")
+    if not raw_lvl:
+        return 0
+    try:
+        return max(0, min(8, int(raw_lvl)))
+    except ValueError:
+        return 0
+
+
+def _collect_inherited_ppr_chain(
+    tx_body: XmlElement | None,
+    *,
+    shape_elem: XmlElement | None = None,
+    lvl: int = 0,
+    layout_root: XmlElement | None = None,
+    master_root: XmlElement | None = None,
+) -> tuple[list[XmlElement], XmlElement | None]:
+    """Build ECMA-376 inherited paragraph-style chain from outermost master to shape lstStyle.
+
+    Returns ``(ordered_ppr_chain, non_placeholder_other_style_ppr)`` where ``ordered_ppr_chain``
+    runs from lowest priority (master ``txStyles``) to highest priority (shape ``a:lstStyle``).
+    For non-placeholder shapes, ``p:otherStyle`` is returned separately so callers apply it only
+    when no higher-priority level specifies ``sz``.
+    """
+    chain: list[XmlElement] = []
+    other_style_ppr: XmlElement | None = None
+    is_ph, ph_type, ph_idx = _get_placeholder_info(shape_elem)
+
+    if is_ph:
+        if master_root is not None:
+            if ph_type in _TITLE_PLACEHOLDER_TYPES:
+                style_tag = "p:txStyles/p:titleStyle"
+            elif ph_type is None or ph_type in _BODY_PLACEHOLDER_TYPES:
+                style_tag = "p:txStyles/p:bodyStyle"
+            else:
+                style_tag = "p:txStyles/p:otherStyle"
+            master_tx_style = find(master_root, style_tag)
+            master_lvl = _get_level_ppr(master_tx_style, lvl)
+            if master_lvl is not None:
+                chain.append(master_lvl)
+
+            master_ph = _find_matching_placeholder(master_root, ph_type, ph_idx)
+            if master_ph is not None:
+                master_ph_lst = find(master_ph, "p:txBody/a:lstStyle")
+                master_ph_lvl = _get_level_ppr(master_ph_lst, lvl)
+                if master_ph_lvl is not None:
+                    chain.append(master_ph_lvl)
+
+        if layout_root is not None:
+            layout_ph = _find_matching_placeholder(layout_root, ph_type, ph_idx)
+            if layout_ph is not None:
+                layout_ph_lst = find(layout_ph, "p:txBody/a:lstStyle")
+                layout_ph_lvl = _get_level_ppr(layout_ph_lst, lvl)
+                if layout_ph_lvl is not None:
+                    chain.append(layout_ph_lvl)
+    elif master_root is not None:
+        other_style = find(master_root, "p:txStyles/p:otherStyle")
+        other_style_ppr = _get_level_ppr(other_style, lvl)
+
+    if tx_body is not None:
+        shape_lst = elem_find_child(tx_body, "a:lstStyle")
+        shape_lvl = _get_level_ppr(shape_lst, lvl)
+        if shape_lvl is not None:
+            chain.append(shape_lvl)
+
+    return chain, other_style_ppr
+
+
+def _resolve_paragraph_inheritance(
+    tx_body: XmlElement,
+    para_elem: XmlElement,
+    *,
+    shape_elem: XmlElement | None = None,
+    layout_root: XmlElement | None = None,
+    master_root: XmlElement | None = None,
+    theme_colors: Mapping[str, str] | None = None,
+) -> tuple[RunFormat, TextAlign | None, XmlElement | None]:
+    """Resolve inherited base RunFormat, alignment, and optional otherStyle pPr for a paragraph."""
+    lvl = _get_paragraph_level(para_elem)
+    ppr_chain, other_style_ppr = _collect_inherited_ppr_chain(
+        tx_body,
+        shape_elem=shape_elem,
+        lvl=lvl,
+        layout_root=layout_root,
+        master_root=master_root,
+    )
+
+    fmt = RunFormat()
+    align: TextAlign | None = None
+
+    for inherited_ppr in ppr_chain:
+        algn = inherited_ppr.get("algn")
+        if algn in _ALIGN_MAP:
+            align = _ALIGN_MAP[algn]
+        def_rpr = elem_find_child(inherited_ppr, "a:defRPr")
+        if def_rpr is not None:
+            fmt = extract_run_format_from_rpr(def_rpr, fmt, theme_colors=theme_colors)
+
+    para_ppr = elem_find_child(para_elem, "a:pPr")
+    if para_ppr is not None:
+        algn = para_ppr.get("algn")
+        if algn in _ALIGN_MAP:
+            align = _ALIGN_MAP[algn]
+        para_def_rpr = elem_find_child(para_ppr, "a:defRPr")
+        if para_def_rpr is not None:
+            fmt = extract_run_format_from_rpr(para_def_rpr, fmt, theme_colors=theme_colors)
+
+    return fmt, align, other_style_ppr
+
+
+def _apply_other_style_fallback(
+    run_fmt: RunFormat,
+    other_style_ppr: XmlElement | None,
+    *,
+    theme_colors: Mapping[str, str] | None = None,
+) -> RunFormat:
+    """Apply master ``p:otherStyle`` defaults only when no earlier level specified ``sz``."""
+    if run_fmt.font_size_pt is not None or other_style_ppr is None:
+        return run_fmt
+    other_def_rpr = elem_find_child(other_style_ppr, "a:defRPr")
+    if other_def_rpr is None:
+        return run_fmt
+    other_fmt = extract_run_format_from_rpr(other_def_rpr, theme_colors=theme_colors)
+    if other_fmt.font_size_pt is None:
+        return run_fmt
+    has_color = run_fmt.color is not None or run_fmt.theme_color is not None
+    return RunFormat(
+        bold=run_fmt.bold if run_fmt.bold is not None else other_fmt.bold,
+        italic=run_fmt.italic if run_fmt.italic is not None else other_fmt.italic,
+        underline=run_fmt.underline if run_fmt.underline is not None else other_fmt.underline,
+        strike=run_fmt.strike if run_fmt.strike is not None else other_fmt.strike,
+        superscript=run_fmt.superscript,
+        subscript=run_fmt.subscript,
+        color=run_fmt.color if has_color else other_fmt.color,
+        color_value=run_fmt.color_value if has_color else other_fmt.color_value,
+        theme_color=run_fmt.theme_color if has_color else other_fmt.theme_color,
+        font_name=run_fmt.font_name if run_fmt.font_name is not None else other_fmt.font_name,
+        font_size_pt=other_fmt.font_size_pt,
+    )
+
+
+def _effective_run_bold(fmt: RunFormat) -> bool | None:
+    """Resolve effective bold flag including bold-named typefaces when ``b`` is not explicit."""
+    if fmt.bold is not None:
+        return fmt.bold
+    if fmt.font_name and "bold" in fmt.font_name.lower():
+        return True
+    return None
+
+
+@dataclass(frozen=True)
+class _ResolvedParaRun:
+    """Resolved run text and inherited RunFormat inside a paragraph."""
+
+    text: str
+    fmt: RunFormat
+    is_break: bool = False
+
+
+def _resolve_txbody_paragraphs(
+    tx_body: XmlElement,
+    *,
+    shape_elem: XmlElement | None = None,
+    layout_root: XmlElement | None = None,
+    master_root: XmlElement | None = None,
+    theme_colors: Mapping[str, str] | None = None,
+) -> list[tuple[TextAlign | None, RunFormat, list[_ResolvedParaRun]]]:
+    """Resolve every paragraph's alignment, base format, and per-run inherited formats."""
+    resolved: list[tuple[TextAlign | None, RunFormat, list[_ResolvedParaRun]]] = []
+    for para in findall(tx_body, "a:p"):
+        para_base, para_align, other_ppr = _resolve_paragraph_inheritance(
+            tx_body,
+            para,
+            shape_elem=shape_elem,
+            layout_root=layout_root,
+            master_root=master_root,
+            theme_colors=theme_colors,
+        )
+        para_runs: list[_ResolvedParaRun] = []
+        for node in para:
+            tag = local_name(node)
+            if tag in ("r", "fld"):
+                text_node = find(node, "a:t")
+                raw_text = text_node.text if text_node is not None and text_node.text else ""
+                rpr = find(node, "a:rPr")
+                run_fmt = extract_run_format_from_rpr(
+                    rpr,
+                    para_base,
+                    theme_colors=theme_colors,
+                )
+                run_fmt = _apply_other_style_fallback(
+                    run_fmt,
+                    other_ppr,
+                    theme_colors=theme_colors,
+                )
+                para_runs.append(
+                    _ResolvedParaRun(
+                        text=normalize_unicode_text(raw_text),
+                        fmt=run_fmt,
+                    )
+                )
+            elif tag == "br":
+                para_runs.append(_ResolvedParaRun(text="\n", fmt=para_base, is_break=True))
+        resolved.append((para_align, para_base, para_runs))
+    return resolved
+
+
+def extract_styled_paragraphs_from_txbody(
+    tx_body: XmlElement | None,
+    *,
+    scale_factor: float = 1.0,
+    theme_colors: Mapping[str, str] | None = None,
+    shape_elem: XmlElement | None = None,
+    layout_root: XmlElement | None = None,
+    master_root: XmlElement | None = None,
+    omit_default_fonts: bool = True,
+) -> list[TextParagraph]:
+    """Extract typed ``TextParagraph``/``TextRun`` list when a shape has mixed formatting.
+
+    Returns a non-empty list when non-whitespace runs/paragraphs exhibit distinct font sizes,
+    distinct colors, distinct explicit font families, or distinct paragraph alignments; returns
+    an empty list for uniformly styled shapes.
+    """
+    if tx_body is None:
+        return []
+
+    resolved_paras = _resolve_txbody_paragraphs(
+        tx_body,
+        shape_elem=shape_elem,
+        layout_root=layout_root,
+        master_root=master_root,
+        theme_colors=theme_colors,
+    )
+    if not resolved_paras:
+        return []
+
+    out_paragraphs: list[TextParagraph] = []
+    for para_align, _para_base, para_runs in resolved_paras:
+        # Split DrawingML soft breaks (<a:br/>) into distinct paragraph lines with the same align.
+        line_groups: list[list[TextRun]] = [[]]
+        for prun in para_runs:
+            if prun.is_break:
+                line_groups.append([])
+                continue
+            if not prun.text:
+                continue
+            eff_bold = _effective_run_bold(prun.fmt)
+            size_px = (
+                scale_font_size_pt(prun.fmt.font_size_pt, scale_factor)
+                if prun.fmt.font_size_pt is not None
+                else None
+            )
+            norm_font = normalize_font_name(
+                prun.fmt.font_name,
+                omit_defaults=omit_default_fonts,
+            )
+            text_run = TextRun(
+                text=prun.text,
+                font_size=size_px,
+                font_name=norm_font,
+                bold=True if eff_bold is True else None,
+                italic=True if prun.fmt.italic is True else None,
+                underline=True if prun.fmt.underline is True else None,
+                superscript=True if prun.fmt.superscript else None,
+                subscript=True if prun.fmt.subscript else None,
+                color=prun.fmt.color,
+            )
+            current_line = line_groups[-1]
+            if current_line and (
+                current_line[-1].font_size == text_run.font_size
+                and current_line[-1].font_name == text_run.font_name
+                and current_line[-1].bold == text_run.bold
+                and current_line[-1].italic == text_run.italic
+                and current_line[-1].underline == text_run.underline
+                and current_line[-1].superscript == text_run.superscript
+                and current_line[-1].subscript == text_run.subscript
+                and current_line[-1].color == text_run.color
+            ):
+                prev = current_line[-1]
+                current_line[-1] = prev.model_copy(update={"text": prev.text + text_run.text})
+            else:
+                current_line.append(text_run)
+
+        for runs_in_line in line_groups:
+            out_paragraphs.append(TextParagraph(align=para_align, runs=runs_in_line))
+
+    # Strip leading and trailing empty spacer paragraphs while keeping interior breaks.
+    while out_paragraphs and not any(r.text.strip() for r in out_paragraphs[0].runs):
+        out_paragraphs.pop(0)
+    while out_paragraphs and not any(r.text.strip() for r in out_paragraphs[-1].runs):
+        out_paragraphs.pop()
+
+    if not out_paragraphs:
+        return []
+
+    non_ws_runs = [r for p in out_paragraphs for r in p.runs if r.text.strip()]
+    if not non_ws_runs:
+        return []
+
+    distinct_sizes = {r.font_size for r in non_ws_runs if r.font_size is not None}
+    distinct_colors = {r.color.upper() for r in non_ws_runs if r.color is not None}
+    distinct_fonts = {r.font_name for r in non_ws_runs}
+    distinct_aligns = {
+        p.align for p in out_paragraphs if any(r.text.strip() for r in p.runs)
+    }
+
+    has_mixed_formatting = (
+        len(distinct_sizes) > 1
+        or len(distinct_colors) > 1
+        or len(distinct_fonts) > 1
+        or len(distinct_aligns) > 1
+    )
+    if not has_mixed_formatting:
+        return []
+    return out_paragraphs
+
+
+def extract_styled_paragraphs_from_shape_xml(
+    shape_elem: XmlElement,
+    *,
+    scale_factor: float = 1.0,
+    theme_colors: Mapping[str, str] | None = None,
+    layout_root: XmlElement | None = None,
+    master_root: XmlElement | None = None,
+    omit_default_fonts: bool = True,
+) -> list[TextParagraph]:
+    """Extract typed mixed-format ``TextParagraph`` entries from a ``p:sp`` XML element."""
+    tx_body = find(shape_elem, ".//p:txBody")
+    if tx_body is None:
+        tx_body = find(shape_elem, ".//a:txBody")
+    return extract_styled_paragraphs_from_txbody(
+        tx_body,
+        scale_factor=scale_factor,
+        theme_colors=theme_colors,
+        shape_elem=shape_elem,
+        layout_root=layout_root,
+        master_root=master_root,
+        omit_default_fonts=omit_default_fonts,
+    )
 
 
 def extract_font_from_txbody(
@@ -730,8 +1224,17 @@ def extract_font_from_txbody(
     omit_default_fonts: bool = True,
     is_title_placeholder: bool = False,
     text_override: str | None = None,
+    shape_elem: XmlElement | None = None,
+    layout_root: XmlElement | None = None,
+    master_root: XmlElement | None = None,
+    infer_wrap_from_text: bool = True,
 ) -> FontSpec | None:
-    """Extract block-level FontSpec from a p:txBody or a:txBody element."""
+    """Extract block-level FontSpec from a p:txBody or a:txBody element.
+
+    Walks ECMA-376 run/paragraph/lstStyle/layout/master inheritance and sets block-level
+    ``bold``, ``italic``, and ``underline`` strictly when every non-whitespace run shares
+    that attribute.
+    """
     if tx_body is None:
         return None
 
@@ -755,133 +1258,75 @@ def extract_font_from_txbody(
         if body_pr.get("wrap") == "square":
             wrap = True
 
-    paragraphs = findall(tx_body, "a:p")
-    first_para = paragraphs[0] if paragraphs else None
-    if first_para is not None:
-        first_ppr = find(first_para, "a:pPr")
-        if first_ppr is not None:
-            algn = first_ppr.get("algn")
-            if algn in _ALIGN_MAP:
-                align = _ALIGN_MAP[algn]
+    resolved_paras = _resolve_txbody_paragraphs(
+        tx_body,
+        shape_elem=shape_elem,
+        layout_root=layout_root,
+        master_root=master_root,
+        theme_colors=theme_colors,
+    )
+    if resolved_paras:
+        align = resolved_paras[0][0]
 
-    # Locate the first non-whitespace run across paragraphs (falling back to first run).
-    target_para: XmlElement | None = None
-    target_run: XmlElement | None = None
-    fallback_para: XmlElement | None = None
-    fallback_run: XmlElement | None = None
+    # Collect non-whitespace runs across all paragraphs, falling back to all runs if empty.
+    non_ws_runs: list[_ResolvedParaRun] = []
+    all_runs: list[_ResolvedParaRun] = []
+    for _p_align, _p_base, p_runs in resolved_paras:
+        for prun in p_runs:
+            if prun.is_break:
+                continue
+            all_runs.append(prun)
+            if prun.text.strip():
+                non_ws_runs.append(prun)
 
-    for para in paragraphs:
-        for node in para:
-            if local_name(node) in ("r", "fld"):
-                if fallback_run is None:
-                    fallback_para = para
-                    fallback_run = node
-                text_node = find(node, "a:t")
-                if text_node is not None and text_node.text and text_node.text.strip():
-                    target_para = para
-                    target_run = node
-                    break
-        if target_run is not None:
-            break
+    effective_runs = non_ws_runs if non_ws_runs else all_runs
+    primary_fmt: RunFormat | None = None
+    if effective_runs:
+        primary_fmt = effective_runs[0].fmt
+    elif resolved_paras:
+        primary_fmt = resolved_paras[0][1]
 
-    if target_run is None:
-        target_para = fallback_para
-        target_run = fallback_run
+    if primary_fmt is not None:
+        if primary_fmt.font_size_pt is not None:
+            font_size = scale_font_size_pt(primary_fmt.font_size_pt, scale_factor)
+        font_name = normalize_font_name(
+            primary_fmt.font_name,
+            omit_defaults=omit_default_fonts,
+        )
+        if primary_fmt.color_value is not None:
+            color_value = primary_fmt.color_value
+        if primary_fmt.color is not None:
+            color = primary_fmt.color
+            theme_color = None
+        elif primary_fmt.theme_color is not None:
+            theme_color = primary_fmt.theme_color
 
-    # Read paragraph default run properties (defRPr) on target paragraph (or first paragraph).
-    def_para = target_para if target_para is not None else first_para
-    def_rpr: XmlElement | None = None
-    if def_para is not None:
-        def_ppr = find(def_para, "a:pPr")
-        if def_ppr is not None:
-            def_rpr = find(def_ppr, "a:defRPr")
-
-    if def_rpr is not None:
-        def_sz = def_rpr.get("sz")
-        if def_sz:
-            font_size = scale_ooxml_font_size(def_sz, scale_factor)
-        if def_rpr.get("b") == "1":
+    # Set block-level bold/italic/underline strictly when ALL non-empty runs share the flag.
+    if effective_runs:
+        bold_states = [_effective_run_bold(r.fmt) for r in effective_runs]
+        if all(state is True for state in bold_states) or (
+            is_title_placeholder
+            and all(state is not False for state in bold_states)
+            and any(state is None for state in bold_states)
+        ):
             bold = True
-        if def_rpr.get("i") == "1":
+
+        if all(r.fmt.italic is True for r in effective_runs):
             italic = True
-        def_u = def_rpr.get("u")
-        if def_u and def_u != "none":
+        if all(r.fmt.underline is True for r in effective_runs):
             underline = True
-        def_latin = find(def_rpr, "a:latin")
-        if def_latin is not None:
-            raw_tf = def_latin.get("typeface")
-            if raw_tf:
-                if "bold" in raw_tf.lower():
-                    bold = True
-                font_name = normalize_font_name(raw_tf, omit_defaults=omit_default_fonts)
-        def_fill = find(def_rpr, "a:solidFill")
-        if def_fill is not None:
-            clr_val = extract_color_from_solid_fill(def_fill, theme_colors)
-            if clr_val is not None:
-                color_value = clr_val
-                if clr_val.hex:
-                    color = clr_val.hex
-                elif clr_val.theme_color:
-                    theme_color = clr_val.theme_color
-
-    # Apply first-run overrides from a:rPr.
-    run_bold_explicit: bool | None = None
-    if target_run is not None:
-        rpr = find(target_run, "a:rPr")
-        if rpr is not None:
-            sz = rpr.get("sz")
-            if sz:
-                font_size = scale_ooxml_font_size(sz, scale_factor)
-
-            latin = find(rpr, "a:latin")
-            if latin is not None:
-                raw_tf = latin.get("typeface")
-                if raw_tf:
-                    if "bold" in raw_tf.lower():
-                        bold = True
-                    normalized_tf = normalize_font_name(
-                        raw_tf,
-                        omit_defaults=omit_default_fonts,
-                    )
-                    font_name = normalized_tf
-
-            b_attr = rpr.get("b")
-            if b_attr == "1":
-                bold = True
-                run_bold_explicit = True
-            elif b_attr == "0":
-                bold = None
-                run_bold_explicit = False
-
-            i_attr = rpr.get("i")
-            if i_attr == "1":
-                italic = True
-            elif i_attr == "0":
-                italic = None
-
-            u_attr = rpr.get("u")
-            if u_attr and u_attr != "none":
-                underline = True
-            elif u_attr == "none":
-                underline = None
-
-            solid_fill = find(rpr, "a:solidFill")
-            if solid_fill is not None:
-                clr_val = extract_color_from_solid_fill(solid_fill, theme_colors)
-                if clr_val is not None:
-                    color_value = clr_val
-                    if clr_val.hex:
-                        color = clr_val.hex
-                        theme_color = None
-                    elif clr_val.theme_color:
-                        theme_color = clr_val.theme_color
-
-    if run_bold_explicit is None and is_title_placeholder and bold is None:
-        bold = True
+    elif primary_fmt is not None:
+        eff_b = _effective_run_bold(primary_fmt)
+        if eff_b is True or (eff_b is None and is_title_placeholder):
+            bold = True
+        if primary_fmt.italic is True:
+            italic = True
+        if primary_fmt.underline is True:
+            underline = True
 
     # Fallback wrap inference from plain-text line breaks or line-length overflow.
     # Inline-markup wrap enforcement runs after whole-block <strong> deduplication.
-    if wrap is None:
+    if wrap is None and infer_wrap_from_text:
         plain_text = (
             text_override if text_override is not None else get_plain_text_from_txbody(tx_body)
         )
@@ -914,6 +1359,9 @@ def extract_font_from_shape_xml(
     layout: BoundingBox | Mapping[str, Any] | None = None,
     omit_default_fonts: bool = True,
     text_override: str | None = None,
+    layout_root: XmlElement | None = None,
+    master_root: XmlElement | None = None,
+    infer_wrap_from_text: bool = True,
 ) -> FontSpec | None:
     """Extract block-level FontSpec from a p:sp shape XML element."""
     tx_body = find(shape_elem, ".//p:txBody")
@@ -927,6 +1375,10 @@ def extract_font_from_shape_xml(
         omit_default_fonts=omit_default_fonts,
         is_title_placeholder=_is_title_placeholder_xml(shape_elem),
         text_override=text_override,
+        shape_elem=shape_elem,
+        layout_root=layout_root,
+        master_root=master_root,
+        infer_wrap_from_text=infer_wrap_from_text,
     )
 
 
@@ -938,6 +1390,8 @@ def extract_shape_text_and_font(
     layout: BoundingBox | Mapping[str, Any] | None = None,
     omit_default_fonts: bool = True,
     has_hyperlink: bool = False,
+    layout_root: XmlElement | None = None,
+    master_root: XmlElement | None = None,
 ) -> tuple[str, FontSpec | None, bool]:
     """Extract normalized markup text, FontSpec, and is_scripture from a shape XML element.
 
@@ -953,6 +1407,8 @@ def extract_shape_text_and_font(
         theme_colors=theme_colors,
         layout=layout,
         omit_default_fonts=omit_default_fonts,
+        layout_root=layout_root,
+        master_root=master_root,
     )
     preserve_bold_for_scripture = is_scripture and not has_hyperlink
     final_text, final_font = postprocess_text_and_font(

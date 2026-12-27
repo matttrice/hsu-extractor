@@ -773,12 +773,16 @@ class TestCorpusSpotChecks:
         assert s1_by_id["7290"].entrance_effect == "scale"
         assert s1_by_id["7290"].duration == 500
 
-        slide5_plan = extract_slide_animations(
-            arch.get_slide(5),
+        # Locate 1Corinthians15.40 slide resiliently by custom show name rather than slide index
+        cor_show = next(
+            show for show in arch.custom_shows.values() if show.name == "1Corinthians15.40"
+        )
+        cor_plan = extract_slide_animations(
+            arch.get_slide(cor_show.slide_numbers[0]),
             slide_width_emu=arch.slide_width_emu,
             slide_height_emu=arch.slide_height_emu,
         )
-        exits = [e for e in slide5_plan.entries if e.kind == "exit"]
+        exits = [e for e in cor_plan.entries if e.kind == "exit"]
         assert len(exits) == 1
         assert (exits[0].shape_id, exits[0].exit_effect, exits[0].exit_preset_id) == (
             "5",

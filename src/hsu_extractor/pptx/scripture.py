@@ -22,6 +22,7 @@ from hsu_extractor.pptx.text import (
     SCRIPTURE_REFERENCE_PLUS_TEXT_RE,
     ExtractedRun,
     extract_runs_from_txbody,
+    has_scripture_verse_superscript,
     has_superscript_run_in_txbody,
     looks_like_scripture_reference_with_text,
 )
@@ -1050,6 +1051,7 @@ __all__ = [
     "extract_inline_title",
     "extract_inline_version",
     "extract_standalone_version",
+    "has_scripture_verse_superscript",
     "has_superscript_run_in_txbody",
     "is_scripture_title",
     "is_title_placeholder_or_label",

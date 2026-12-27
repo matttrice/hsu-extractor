@@ -35,6 +35,7 @@
       "animation_sequence": [],
       "static_content": [
         {
+          "shape_id": "2",
           "shape_name": "Up Arrow 1",
           "static": true,
           "z_index": 0,
@@ -64,6 +65,7 @@
           }
         },
         {
+          "shape_id": "3",
           "shape_name": "Curved Up Arrow 1",
           "static": true,
           "z_index": 1,
@@ -94,6 +96,7 @@
           }
         },
         {
+          "shape_id": "52",
           "shape_name": "Bezier Arc 1",
           "static": true,
           "z_index": 4,
@@ -127,6 +130,7 @@
           "svg_path": "M 0,108 C 54,0 162,0 216,108"
         },
         {
+          "shape_id": "53",
           "shape_name": "Preset Arc Large",
           "static": true,
           "z_index": 5,
@@ -163,6 +167,7 @@
           }
         },
         {
+          "shape_id": "50",
           "shape_name": "Diagonal Connector FlipH",
           "static": true,
           "z_index": 2,
@@ -196,6 +201,7 @@
           }
         },
         {
+          "shape_id": "51",
           "shape_name": "Rotated Connector Markers",
           "static": true,
           "z_index": 3,

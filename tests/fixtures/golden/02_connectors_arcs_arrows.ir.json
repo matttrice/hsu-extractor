@@ -61,6 +61,7 @@
           },
           "text": null,
           "font": null,
+          "paragraphs": [],
           "fill": "#0000CC",
           "fill_color": {
             "hex": "#0000CC",
@@ -115,6 +116,7 @@
           },
           "text": null,
           "font": null,
+          "paragraphs": [],
           "fill": "#B01A1A",
           "fill_color": {
             "hex": "#B01A1A",
@@ -174,6 +176,7 @@
           },
           "text": null,
           "font": null,
+          "paragraphs": [],
           "fill": null,
           "fill_color": null,
           "line": {
@@ -241,6 +244,7 @@
           },
           "text": null,
           "font": null,
+          "paragraphs": [],
           "fill": null,
           "fill_color": null,
           "line": {
@@ -308,6 +312,7 @@
           },
           "text": null,
           "font": null,
+          "paragraphs": [],
           "fill": null,
           "fill_color": null,
           "line": {
@@ -370,6 +375,7 @@
           },
           "text": null,
           "font": null,
+          "paragraphs": [],
           "fill": null,
           "fill_color": null,
           "line": {

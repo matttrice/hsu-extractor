@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import contextlib
 import io
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -12,8 +11,8 @@ from typing import Any, cast
 from pptx import Presentation
 from pptx.enum.dml import MSO_LINE_DASH_STYLE
 from pptx.enum.shapes import MSO_SHAPE_TYPE, PP_PLACEHOLDER
-from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 
+from hsu_extractor.domain.elements import TextParagraph
 from hsu_extractor.domain.geometry import ArcPath, BoundingBox, LineEndpoints, Number
 from hsu_extractor.domain.styles import (
     ArrowEnds,
@@ -21,18 +20,14 @@ from hsu_extractor.domain.styles import (
     ColorValue,
     FontSpec,
     StrokeSpec,
-    TextAlign,
-    VerticalAlign,
 )
 from hsu_extractor.pptx.archive import PptxArchive
 from hsu_extractor.pptx.geometry import (
     CanvasTransform,
     GroupTransform,
-    centipt_to_scaled_px,
     compute_canvas_transform,
     emu_to_px,
     normalize_degrees,
-    pt_to_scaled_px,
 )
 from hsu_extractor.pptx.namespaces import XmlElement, elem_find_child, find
 from hsu_extractor.pptx.paths import (
@@ -48,7 +43,12 @@ from hsu_extractor.pptx.paths import (
     extract_svg_path_from_cust_geom,
     get_preset_geometry,
 )
-from hsu_extractor.pptx.theme import ThemeColorMap
+from hsu_extractor.pptx.text import (
+    _SCHEME_COLOR_TO_MSO_KEY,
+    extract_font_from_shape_xml,
+    extract_styled_paragraphs_from_shape_xml,
+)
+from hsu_extractor.pptx.theme import ThemeColorMap, resolve_shape_fill_color
 
 # MBS default fonts (rendered via bundled Arimo); omitted unless an explicit display font.
 DEFAULT_SLIDE_FONT_NAMES: frozenset[str] = frozenset(
@@ -75,18 +75,6 @@ _DASH_STYLE_MAP: dict[Any, str | None] = {
     MSO_LINE_DASH_STYLE.LONG_DASH_DOT: "lgDashDot",
     MSO_LINE_DASH_STYLE.ROUND_DOT: "dot",
     MSO_LINE_DASH_STYLE.SQUARE_DOT: "sysDash",
-}
-
-_V_ALIGN_MAP: dict[Any, VerticalAlign] = {
-    MSO_ANCHOR.TOP: "top",
-    MSO_ANCHOR.MIDDLE: "middle",
-    MSO_ANCHOR.BOTTOM: "bottom",
-}
-
-_H_ALIGN_MAP: dict[Any, TextAlign] = {
-    PP_ALIGN.LEFT: "left",
-    PP_ALIGN.CENTER: "center",
-    PP_ALIGN.RIGHT: "right",
 }
 
 
@@ -178,46 +166,6 @@ def _get_shape_type_name(shape: Any) -> str:
 
 
 @dataclass(frozen=True)
-class AdaptedRun:
-    """Typed snapshot of a single python-pptx text run."""
-
-    text: str
-    raw_font_name: str | None
-    font_name: str | None
-    font_size_pt: float | None
-    font_size_px: float | None
-    bold: bool | None
-    italic: bool | None
-    underline: bool | None
-    color_value: ColorValue | None
-
-
-@dataclass(frozen=True)
-class AdaptedParagraph:
-    """Typed snapshot of a python-pptx paragraph with alignment and runs."""
-
-    text: str
-    align: TextAlign | None
-    default_bold: bool
-    default_italic: bool
-    default_underline: bool
-    runs: tuple[AdaptedRun, ...]
-    default_font_name: str | None = None
-    default_raw_font_name: str | None = None
-    default_font_size_px: float | None = None
-
-
-@dataclass(frozen=True)
-class AdaptedTextFrame:
-    """Typed snapshot of a python-pptx text frame."""
-
-    text: str
-    v_align: VerticalAlign | None
-    word_wrap: bool | None
-    paragraphs: tuple[AdaptedParagraph, ...]
-
-
-@dataclass(frozen=True)
 class ShapeVisualProperties:
     """Aggregated geometry, stroke, fill, typography, and path properties for a slide shape."""
 
@@ -232,6 +180,7 @@ class ShapeVisualProperties:
     fill_color: ColorValue | None = None
     line: StrokeSpec | None = None
     font: FontSpec | None = None
+    paragraphs: tuple[TextParagraph, ...] = ()
     arrow_ends: ArrowEnds | None = None
     line_endpoints: LineEndpoints | None = None
     arc_path: ArcPath | None = None
@@ -345,22 +294,23 @@ class AdaptedShape:
         self,
         theme_map: ThemeColorMap | None = None,
     ) -> ColorValue | None:
-        """Extract solid fill ColorValue (RGB or resolved theme color)."""
+        """Extract solid fill ColorValue (RGB, resolved theme color, or p:style/a:fillRef)."""
         try:
-            if not hasattr(self._shape, "fill"):
-                return None
-            fill = self._shape.fill
-            if fill.type is None:
-                return None
-            return _resolve_color_format(fill.fore_color, theme_map)
+            if hasattr(self._shape, "fill"):
+                fill = self._shape.fill
+                if fill.type is not None:
+                    resolved = _resolve_color_format(fill.fore_color, theme_map)
+                    if resolved is not None:
+                        return resolved
         except Exception:
-            return None
+            pass
+        return resolve_shape_fill_color(self.element, theme_map)
 
     def extract_line(
         self,
         theme_map: ThemeColorMap | None = None,
         *,
-        respect_no_fill: bool = False,
+        respect_no_fill: bool = True,
     ) -> StrokeSpec | None:
         """Extract StrokeSpec from python-pptx line properties plus OOXML cap/join metadata."""
         xml_stroke = extract_stroke_from_shape(
@@ -396,7 +346,7 @@ class AdaptedShape:
             linecap = xml_stroke.linecap if xml_stroke is not None else None
             linejoin = xml_stroke.linejoin if xml_stroke is not None else None
 
-            if width_px is None and color_hex is None and theme_color is None and dash is None:
+            if color_hex is None and theme_color is None and dash is None:
                 return None
 
             return StrokeSpec(
@@ -411,207 +361,64 @@ class AdaptedShape:
         except Exception:
             return xml_stroke
 
-    def read_text_frame(
-        self,
-        canvas: CanvasTransform,
-        theme_map: ThemeColorMap | None = None,
-    ) -> AdaptedTextFrame | None:
-        """Read structured paragraphs and runs with unified 96/72 scaled font sizes."""
-        if not self.has_text_frame:
-            return None
-        try:
-            tf = self._shape.text_frame
-        except Exception:
-            return None
-        if not tf.paragraphs:
-            return None
-
-        v_align: VerticalAlign | None = None
-        with contextlib.suppress(Exception):
-            v_align = _V_ALIGN_MAP.get(tf.vertical_anchor)
-
-        word_wrap: bool | None = None
-        try:
-            raw_wrap = tf.word_wrap
-            if isinstance(raw_wrap, bool):
-                word_wrap = raw_wrap
-        except Exception:
-            pass
-
-        paragraphs: list[AdaptedParagraph] = []
-        for para in tf.paragraphs:
-            align = _H_ALIGN_MAP.get(para.alignment) if para.alignment else None
-            def_bold = False
-            def_italic = False
-            def_underline = False
-            def_raw_font_name: str | None = None
-            def_font_name: str | None = None
-            def_font_size_px: float | None = None
-            with contextlib.suppress(Exception):
-                para_xml = cast(XmlElement, para._element)
-                p_pr = elem_find_child(para_xml, "a:pPr")
-                def_rpr = elem_find_child(p_pr, "a:defRPr") if p_pr is not None else None
-                if def_rpr is not None:
-                    def_bold = def_rpr.get("b") == "1"
-                    def_italic = def_rpr.get("i") == "1"
-                    u_attr = def_rpr.get("u")
-                    def_underline = bool(u_attr and u_attr != "none")
-                    sz_attr = def_rpr.get("sz")
-                    if sz_attr:
-                        def_font_size_px = centipt_to_scaled_px(int(sz_attr), canvas.scale)
-                    latin = elem_find_child(def_rpr, "a:latin")
-                    if latin is not None:
-                        def_raw_font_name = latin.get("typeface")
-                        def_font_name = normalize_font_name(def_raw_font_name)
-
-            runs: list[AdaptedRun] = []
-            for run in para.runs:
-                font = run.font
-                raw_name = font.name
-                norm_name = normalize_font_name(raw_name)
-                size_pt: float | None = None
-                size_px: float | None = None
-                if font.size is not None:
-                    size_pt = float(font.size.pt)
-                    size_px = pt_to_scaled_px(size_pt, canvas.scale)
-                color_val = _resolve_color_format(font.color, theme_map)
-                runs.append(
-                    AdaptedRun(
-                        text=str(run.text or ""),
-                        raw_font_name=raw_name,
-                        font_name=norm_name,
-                        font_size_pt=size_pt,
-                        font_size_px=size_px,
-                        bold=font.bold,
-                        italic=font.italic,
-                        underline=bool(font.underline)
-                        if isinstance(font.underline, bool)
-                        else None,
-                        color_value=color_val,
-                    )
-                )
-
-            paragraphs.append(
-                AdaptedParagraph(
-                    text=str(para.text or ""),
-                    align=align,
-                    default_bold=def_bold,
-                    default_italic=def_italic,
-                    default_underline=def_underline,
-                    runs=tuple(runs),
-                    default_font_name=def_font_name,
-                    default_raw_font_name=def_raw_font_name,
-                    default_font_size_px=def_font_size_px,
-                )
-            )
-
-        return AdaptedTextFrame(
-            text=str(tf.text or ""),
-            v_align=v_align,
-            word_wrap=word_wrap,
-            paragraphs=tuple(paragraphs),
-        )
-
     def extract_font(
         self,
         canvas: CanvasTransform,
         theme_map: ThemeColorMap | None = None,
+        *,
+        layout_root: XmlElement | None = None,
+        master_root: XmlElement | None = None,
     ) -> FontSpec | None:
-        """Extract block-level FontSpec with unified 96/72 scaling and explicit font_name."""
-        tf = self.read_text_frame(canvas, theme_map)
-        if tf is None or not tf.paragraphs:
+        """Extract block-level FontSpec with unified 96/72 scaling and ECMA-376 inheritance."""
+        if not self.has_text_frame:
             return None
 
-        first_para = tf.paragraphs[0]
-        font_name: str | None = first_para.default_font_name
-        font_size: float | None = first_para.default_font_size_px
-        bold: bool | None = (
-            True
-            if (
-                first_para.default_bold
-                or (
-                    first_para.default_raw_font_name
-                    and "bold" in first_para.default_raw_font_name.lower()
-                )
-            )
-            else None
+        theme_dict = theme_map.to_mso_dict() if theme_map is not None else None
+        font = extract_font_from_shape_xml(
+            self.element,
+            scale_factor=canvas.scale,
+            theme_colors=theme_dict,
+            layout_root=layout_root,
+            master_root=master_root,
+            infer_wrap_from_text=False,
         )
-        italic: bool | None = True if first_para.default_italic else None
-        underline: bool | None = True if first_para.default_underline else None
-        color: str | None = None
-        color_value: ColorValue | None = None
-        theme_color: str | None = None
-        wrap: bool | None = True if tf.word_wrap else None
-
-        is_title = self.is_title_placeholder
-
-        found_run: AdaptedRun | None = None
-        for para in tf.paragraphs:
-            for run in para.runs:
-                if run.text.strip():
-                    found_run = run
-                    break
-            if found_run is not None:
-                break
-
-        if found_run is not None:
-            if found_run.raw_font_name is not None:
-                if "bold" in found_run.raw_font_name.lower():
-                    bold = True
-                font_name = found_run.font_name
-            if found_run.font_size_px is not None:
-                font_size = found_run.font_size_px
-
-            if found_run.bold is True:
-                bold = True
-            elif found_run.bold is False:
-                bold = None
-            elif found_run.bold is None and is_title and bold is None:
-                bold = True
-
-            if found_run.italic is True:
-                italic = True
-            elif found_run.italic is False:
-                italic = None
-
-            if found_run.underline is True:
-                underline = True
-            elif found_run.underline is False:
-                underline = None
-
-            if found_run.color_value is not None:
-                color_value = found_run.color_value
-                if found_run.color_value.hex is not None:
-                    color = found_run.color_value.hex
-                elif found_run.color_value.theme_color is not None:
-                    theme_color = found_run.color_value.theme_color
-
-        if (
-            font_name is None
-            and font_size is None
-            and bold is None
-            and italic is None
-            and underline is None
-            and color is None
-            and theme_color is None
-            and first_para.align is None
-            and tf.v_align is None
-            and wrap is None
-        ):
+        if font is None:
             return None
 
-        return FontSpec(
-            font_name=font_name,
-            font_size=font_size,
-            bold=bold,
-            italic=italic,
-            underline=underline,
-            color=color,
-            color_value=color_value,
-            theme_color=theme_color,
-            align=first_para.align,
-            v_align=tf.v_align,
-            wrap=wrap,
+        # Normalize unresolved scheme color keys to MSO theme labels when no theme_map is given.
+        if theme_map is None and font.theme_color is not None:
+            mso_key = _SCHEME_COLOR_TO_MSO_KEY.get(font.theme_color.lower())
+            if mso_key is not None:
+                updated_cv = (
+                    font.color_value.model_copy(update={"theme_color": mso_key})
+                    if font.color_value is not None
+                    else ColorValue(theme_color=mso_key)
+                )
+                font = font.model_copy(
+                    update={"theme_color": mso_key, "color_value": updated_cv}
+                )
+        return font
+
+    def extract_paragraphs(
+        self,
+        canvas: CanvasTransform,
+        theme_map: ThemeColorMap | None = None,
+        *,
+        layout_root: XmlElement | None = None,
+        master_root: XmlElement | None = None,
+    ) -> tuple[TextParagraph, ...]:
+        """Extract mixed-format paragraphs and runs using ECMA-376 style inheritance."""
+        if not self.has_text_frame:
+            return ()
+        theme_dict = theme_map.to_mso_dict() if theme_map is not None else None
+        return tuple(
+            extract_styled_paragraphs_from_shape_xml(
+                self.element,
+                scale_factor=canvas.scale,
+                theme_colors=theme_dict,
+                layout_root=layout_root,
+                master_root=master_root,
+            )
         )
 
     def extract_visual_properties(
@@ -620,14 +427,27 @@ class AdaptedShape:
         *,
         theme_map: ThemeColorMap | None = None,
         group_transform: GroupTransform | None = None,
-        respect_no_fill: bool = False,
+        respect_no_fill: bool = True,
+        layout_root: XmlElement | None = None,
+        master_root: XmlElement | None = None,
     ) -> ShapeVisualProperties:
         """Extract all typed visual, geometry, line, arc, and font properties for this shape."""
         layout = self.extract_layout(canvas, group_transform=group_transform)
         fill_color = self.extract_fill(theme_map)
         fill_hex = fill_color.hex if fill_color is not None else None
         line = self.extract_line(theme_map, respect_no_fill=respect_no_fill)
-        font = self.extract_font(canvas, theme_map)
+        font = self.extract_font(
+            canvas,
+            theme_map,
+            layout_root=layout_root,
+            master_root=master_root,
+        )
+        paragraphs = self.extract_paragraphs(
+            canvas,
+            theme_map,
+            layout_root=layout_root,
+            master_root=master_root,
+        )
 
         arrow_ends = extract_arrow_ends(self.element)
         start_marker, end_marker = extract_endpoint_markers(self.element, stroke=line)
@@ -687,6 +507,7 @@ class AdaptedShape:
             fill_color=fill_color,
             line=line,
             font=font,
+            paragraphs=paragraphs,
             arrow_ends=arrow_ends,
             line_endpoints=line_endpoints,
             arc_path=arc_path,

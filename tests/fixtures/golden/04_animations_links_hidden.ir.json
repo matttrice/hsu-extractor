@@ -81,6 +81,7 @@
             "v_align": null,
             "wrap": null
           },
+          "paragraphs": [],
           "fill": null,
           "fill_color": null,
           "line": null,
@@ -152,6 +153,7 @@
             "v_align": null,
             "wrap": null
           },
+          "paragraphs": [],
           "fill": null,
           "fill_color": null,
           "line": null,
@@ -244,6 +246,7 @@
             "v_align": null,
             "wrap": null
           },
+          "paragraphs": [],
           "fill": null,
           "fill_color": null,
           "line": null,
@@ -321,6 +324,7 @@
             "v_align": null,
             "wrap": null
           },
+          "paragraphs": [],
           "fill": null,
           "fill_color": null,
           "line": null,
@@ -386,6 +390,7 @@
             "v_align": null,
             "wrap": null
           },
+          "paragraphs": [],
           "fill": null,
           "fill_color": null,
           "line": null,
@@ -451,6 +456,7 @@
             "v_align": null,
             "wrap": null
           },
+          "paragraphs": [],
           "fill": null,
           "fill_color": null,
           "line": null,
@@ -528,6 +534,7 @@
             "v_align": "middle",
             "wrap": null
           },
+          "paragraphs": [],
           "fill": "#00AAFF",
           "fill_color": {
             "hex": "#00AAFF",

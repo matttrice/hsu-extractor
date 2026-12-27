@@ -62,6 +62,8 @@ from hsu_extractor.domain import (
     TableCell,
     TableData,
     TableElement,
+    TextParagraph,
+    TextRun,
     TransitionSpec,
 )
 from hsu_extractor.formats import (
@@ -135,6 +137,15 @@ def _make_sample_document(
             v_align="middle",
             wrap=True,
         ),
+        paragraphs=[
+            TextParagraph(
+                align="center",
+                runs=[
+                    TextRun(text="Exodus", font_size=32, bold=True, color="#00AAFF"),
+                    TextRun(text=" Title", font_size=18, color="#000000"),
+                ],
+            )
+        ],
         fill="#FFFFFF",
         fill_color=ColorValue(hex="#ffffff"),
         line=StrokeSpec(width=2, color="#FD8017", dash="sysDash", linecap="round"),
@@ -619,10 +630,20 @@ def test_serialize_mbs_json_parity_and_extensions(tmp_path: Path) -> None:
     # Entry 0: animated text box with additive fields
     e0 = anim[0]
     assert e0["sequence"] == 1
+    assert e0["shape_id"] == "10"
     assert e0["timing"] == "click"
     assert "delay" not in e0
     assert e0["font"]["font_name"] == "Arial Black"
     assert e0["font"]["color_token"] == "--text-level-2"
+    assert e0["paragraphs"] == [
+        {
+            "align": "center",
+            "runs": [
+                {"text": "Exodus", "font_size": 32, "bold": True, "color": "#00AAFF"},
+                {"text": " Title", "font_size": 18, "color": "#000000"},
+            ],
+        }
+    ]
     assert e0["fill"] == "#FFFFFF"
     assert e0["fill_token"] == "--bg-ghost"
     assert e0["line"]["color_token"] == "--stroke-cmd-law"
@@ -636,6 +657,7 @@ def test_serialize_mbs_json_parity_and_extensions(tmp_path: Path) -> None:
 
     # Entry 1: textless connector omits font and never emits dead unscaled `path`
     e1 = anim[1]
+    assert e1["shape_id"] == "11"
     assert "font" not in e1
     assert "path" not in e1
     assert e1["delay"] == 500
@@ -655,11 +677,12 @@ def test_serialize_mbs_json_parity_and_extensions(tmp_path: Path) -> None:
         "ry": 60,
     }
 
-    # Entry 3: exit event
+    # Entry 3: exit event emits shape_id for unambiguous duplicate-name targeting
     e3 = anim[3]
     assert e3 == {
         "sequence": 4,
         "kind": "exit",
+        "shape_id": "10",
         "shape_name": "Title Box",
         "timing": "after",
         "delay": 500,
@@ -694,6 +717,8 @@ def test_serialize_mbs_json_parity_and_extensions(tmp_path: Path) -> None:
     assert "background" not in b_slide1
     assert "transition" not in b_slide1
     b_e0 = b_slide1["animation_sequence"][0]
+    assert "shape_id" not in b_e0
+    assert "paragraphs" not in b_e0
     assert "fill_token" not in b_e0
     assert "color_token" not in b_e0["font"]
     assert "entrance_effect" not in b_e0
@@ -786,6 +811,8 @@ def test_serialize_animated_picture_table_and_extended_fields() -> None:
         shape_type="freeform",
         text="Label",
         font=FontSpec(color_value=ColorValue(theme_color="tx1")),
+        # Borderless ghost line (no color, theme_color, or dash) must be suppressed.
+        line=StrokeSpec(width=1, linejoin="miter"),
         end_marker=CircleMarker(radius=3),
         svg_path="M0 0 L10 10",
         polygon_points=[Point2D(x=0, y=0), Point2D(x=10, y=10)],

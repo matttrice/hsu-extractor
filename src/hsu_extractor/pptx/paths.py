@@ -256,6 +256,9 @@ def extract_stroke_from_ln(
     elif elem_find_child(ln_elem, "a:miter") is not None:
         linejoin = "miter"
 
+    if ignore_no_fill and color_hex is None and theme_color is None and dash is None:
+        return None
+
     if (
         width_px is None
         and color_hex is None
