@@ -13,6 +13,9 @@ from hsu_extractor.domain.document import DeckDocument
 
 PptxSource = Path | str | bytes | BinaryIO
 
+DEFAULT_EXPORT_SLIDE_WIDTH_EMU = 12_192_000  # 13.333... in (16:9 widescreen)
+DEFAULT_EXPORT_SLIDE_HEIGHT_EMU = 6_858_000  # 7.5 in
+
 
 class ExtractOptions(BaseModel):
     """Configuration flags governing a single PPTX extraction job."""
@@ -42,6 +45,9 @@ class ExtractResult(BaseModel):
 class ExportOptions(BaseModel):
     """Configuration flags governing PPTX generation from an evaluated DeckDocument."""
 
+    slide_width_emu: int = Field(default=DEFAULT_EXPORT_SLIDE_WIDTH_EMU, gt=0)
+    slide_height_emu: int = Field(default=DEFAULT_EXPORT_SLIDE_HEIGHT_EMU, gt=0)
+    embed_media: bool = True
     preserve_theme: bool = True
     embed_notes: bool = False
 

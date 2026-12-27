@@ -9,7 +9,7 @@ description: Structure reference for hsu-extractor MBS JSON and DeckDocument IR 
 `hsu-extractor` emits two structured JSON representations:
 
 1. **MBS Extractor JSON (`{deck}.json`)**: Compact presentation payload serialized by `formats/mbs_json.py` for direct consumption when authoring MBS Svelte lessons.
-2. **DeckDocument IR JSON (`{deck}.ir.json`)**: Strongly typed, language-agnostic intermediate representation validated against the standalone Draft 2020-12 JSON Schema at `schemas/deck-document.schema.json`.
+2. **DeckDocument IR JSON (`{deck}.ir.json`)**: Strongly typed, language-agnostic intermediate representation validated against the standalone Draft 2020-12 JSON Schema at `schemas/deck-document.schema.json`. It serves as both the extraction output (`hsu extract --format ir|both`) and the authoritative input contract for PPTX export (`hsu export`, `export_pptx()`, `PptxDeckWriter`, `POST /v1/export`, and `POST /v1/export/bundle`).
 
 ## Top-Level MBS JSON Object
 
@@ -98,3 +98,11 @@ Include `image` (filename in `extracted/{images_folder}/`), optional `descriptio
 ## Table Entries (`shape_type: "table"`)
 
 Include `layout`, optional `group_id`, and `table: { rows, cols, col_widths, row_heights, cells }`. Each `cells[r][c]` may contain `text`, `font`, `fill`, `fill_token`, `borders` (`{ left?, right?, top?, bottom? }`), `col_span`/`row_span`, and `h_merge`/`v_merge`.
+
+## DeckDocument IR Export Contract (`DeckDocument` JSON → `.pptx`)
+
+`PptxDeckWriter`, `DeckService.export_to_file()`, `hsu export`, `POST /v1/export`, and `POST /v1/export/bundle` accept any `DeckDocument` IR JSON conforming to `schemas/deck-document.schema.json`:
+
+- **Canvas & Slide Dimensions**: Elements live in 960×540 canvas coordinates and export by default to standard 16:9 widescreen slides (`12_192_000 × 6_858_000` EMU, `13.333...″ × 7.5″`, configurable via `ExportOptions` or `--width-in` / `--height-in`).
+- **Slide Partition & Custom Shows**: Visible `slides[]` emit as normal slides; hidden `linked_slides{}` emit with `show="0"` and are referenced by `custom_shows{}` (`p:custShowLst`).
+- **Separate Binary Media**: `DeckDocument` stores only serializable `AssetRef` metadata (`assets[]`) and filename references (`PictureElement.image`, `SlideBackground.image`). Binary image payloads travel separately as `MediaBlob` items loaded from `--assets-dir` (or auto-discovered sibling `assets/` / `<images_folder>/`) or uploaded as multipart `assets` files to `POST /v1/export/bundle`.

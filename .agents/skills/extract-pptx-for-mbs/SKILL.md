@@ -65,3 +65,17 @@ If the JSON contains `"shape_type": "picture"` or `background.image` entries:
 Proceed to the `mbs` workspace and invoke its `create-lesson` skill (or `refactor-scripture-routes` for scripture drill updates) with:
 - The path to `extracted/{deck_name}/{deck_name}.json`
 - The target MBS route name (e.g. `promises`, `tabernacle`)
+
+## Reverse Pipeline: Export MBS `DeckDocument` IR JSON to `.pptx`
+
+When exporting an evaluated MBS lesson back to PowerPoint:
+
+```bash
+# Convert a validated DeckDocument .ir.json and sibling assets/ folder to 16:9 widescreen .pptx
+uv run hsu export <lesson-id>.ir.json --assets-dir ./assets --output <lesson-id>.pptx
+
+# Round-trip a .pptx deck through DeckDocument IR and render an HTML verification preview
+uv run hsu roundtrip ../hsu-pptx/<deck>.pptx --output <deck>-roundtrip.pptx --preview-output .tmp/previews/<deck>-rt.html
+```
+
+For service-based workflows, submit the `DeckDocument` JSON directly to `POST /v1/export` (text/vector decks) or upload multipart `document` + `assets` files to `POST /v1/export/bundle` to receive a `.pptx` binary with `X-HSU-Diagnostics-Count` response metadata.

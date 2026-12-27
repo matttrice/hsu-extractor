@@ -6,12 +6,14 @@ import importlib
 import json
 import os
 import sys
+import zipfile
 from collections.abc import Callable
 from enum import StrEnum
 from pathlib import Path
 from typing import Annotated, Any
 
 import typer
+from pydantic import ValidationError
 from rich.console import Console
 from rich.markup import escape
 from rich.table import Table
@@ -22,11 +24,31 @@ from hsu_extractor.formats.schema import (
     validate_deck_document,
     write_deck_document_schema,
 )
-from hsu_extractor.service.engine import DeckService
+from hsu_extractor.service.engine import (
+    DeckService,
+    discover_assets_dir,
+    load_media_blobs_from_dir,
+)
 from hsu_extractor.service.http import SERVICE_EXTRA_HINT, create_app
+from hsu_extractor.service.ports import (
+    DEFAULT_EXPORT_SLIDE_HEIGHT_EMU,
+    DEFAULT_EXPORT_SLIDE_WIDTH_EMU,
+    ExportOptions,
+)
+
+_EMU_PER_INCH = 914_400
 
 _SUBCOMMANDS = frozenset(
-    {"extract", "extract-images", "preview", "schema", "verify-parity", "serve"}
+    {
+        "extract",
+        "extract-images",
+        "export",
+        "roundtrip",
+        "preview",
+        "schema",
+        "verify-parity",
+        "serve",
+    }
 )
 
 
@@ -191,6 +213,31 @@ def _default_preview_output_path(pptx_path: Path, cwd: Path | None = None) -> Pa
     return current_dir / filename
 
 
+def _default_export_output_path(input_path: Path) -> Path:
+    """Compute the default ``.pptx`` output path next to an IR JSON file.
+
+    Strips a trailing ``.ir`` suffix before replacing the extension so
+    ``birthrights.ir.json`` maps to ``birthrights.pptx``.
+    """
+    stem = input_path.stem
+    if stem.lower().endswith(".ir") and len(stem) > 3:
+        stem = stem[:-3]
+    return input_path.with_name(f"{stem}.pptx")
+
+
+def _format_validation_error(exc: ValidationError, *, max_items: int = 5) -> str:
+    """Format a Pydantic ``ValidationError`` into a concise human-readable summary."""
+    errors = exc.errors(include_url=False)
+    lines: list[str] = []
+    for err in errors[:max_items]:
+        loc = ".".join(str(part) for part in err.get("loc", ())) or "<root>"
+        msg = err.get("msg", "validation error")
+        lines.append(f"  - {loc}: {msg}")
+    if len(errors) > max_items:
+        lines.append(f"  ... and {len(errors) - max_items} more error(s)")
+    return "\n".join(lines)
+
+
 def create_cli_app(
     service_factory: Callable[[], DeckService] | None = None,
     *,
@@ -348,6 +395,198 @@ def create_cli_app(
             f"[green]Extracted {len(written)} media file(s)[/green] from "
             f"{input_path.name} -> {target_dir}"
         )
+
+    @cli.command("export")
+    def export_command(
+        input_path: Annotated[
+            Path,
+            typer.Argument(
+                help="Path to a validated DeckDocument IR JSON file (e.g. deck.ir.json).",
+            ),
+        ],
+        output: Annotated[
+            Path | None,
+            typer.Option(
+                "--output",
+                "-o",
+                help="Destination .pptx path (defaults to <stem>.pptx next to INPUT).",
+            ),
+        ] = None,
+        assets_dir: Annotated[
+            Path | None,
+            typer.Option(
+                "--assets-dir",
+                help="Directory containing referenced media files "
+                "(auto-discovers sibling assets/ or <images_folder>/ when omitted).",
+            ),
+        ] = None,
+        width_in: Annotated[
+            float | None,
+            typer.Option(
+                "--width-in",
+                help="Slide width in inches (defaults to 13.333... in / 12192000 EMU).",
+            ),
+        ] = None,
+        height_in: Annotated[
+            float | None,
+            typer.Option(
+                "--height-in",
+                help="Slide height in inches (defaults to 7.5 in / 6858000 EMU).",
+            ),
+        ] = None,
+    ) -> None:
+        """Export an evaluated DeckDocument IR JSON file (and media assets) to a .pptx deck."""
+        console = Console()
+        if not input_path.is_file():
+            console.print(f"[red]Error: File not found: {escape(str(input_path))}[/red]")
+            raise typer.Exit(code=1)
+        if assets_dir is not None and not assets_dir.is_dir():
+            console.print(
+                f"[red]Error: Assets directory not found: {escape(str(assets_dir))}[/red]"
+            )
+            raise typer.Exit(code=1)
+        if width_in is not None and width_in <= 0:
+            console.print("[red]Error: --width-in must be greater than 0.[/red]")
+            raise typer.Exit(code=1)
+        if height_in is not None and height_in <= 0:
+            console.print("[red]Error: --height-in must be greater than 0.[/red]")
+            raise typer.Exit(code=1)
+
+        try:
+            raw_json = input_path.read_text(encoding="utf-8")
+            doc = validate_deck_document(raw_json)
+        except ValidationError as exc:
+            console.print(
+                f"[red]Error: Invalid DeckDocument JSON in {escape(str(input_path))}:[/red]\n"
+                f"{escape(_format_validation_error(exc))}"
+            )
+            raise typer.Exit(code=1) from exc
+        except (OSError, UnicodeDecodeError) as exc:
+            console.print(
+                f"[red]Error: Unable to read {escape(str(input_path))}: {escape(str(exc))}[/red]"
+            )
+            raise typer.Exit(code=1) from exc
+
+        resolved_assets_dir = (
+            assets_dir if assets_dir is not None else discover_assets_dir(doc, input_path)
+        )
+        blobs = (
+            load_media_blobs_from_dir(doc, resolved_assets_dir)
+            if resolved_assets_dir is not None
+            else []
+        )
+
+        slide_width_emu = (
+            round(width_in * _EMU_PER_INCH)
+            if width_in is not None
+            else DEFAULT_EXPORT_SLIDE_WIDTH_EMU
+        )
+        slide_height_emu = (
+            round(height_in * _EMU_PER_INCH)
+            if height_in is not None
+            else DEFAULT_EXPORT_SLIDE_HEIGHT_EMU
+        )
+        options = ExportOptions(
+            slide_width_emu=slide_width_emu,
+            slide_height_emu=slide_height_emu,
+        )
+
+        target_output = output if output is not None else _default_export_output_path(input_path)
+        service = make_service()
+        try:
+            export_result, written_path = service.export_to_file(
+                doc,
+                target_output,
+                assets=blobs,
+                options=options,
+            )
+        except (NotImplementedError, ValueError) as exc:
+            console.print(f"[red]Error: {escape(str(exc))}[/red]")
+            raise typer.Exit(code=1) from exc
+
+        console.print(
+            f"[green]Exported[/green] {escape(input_path.name)} -> {escape(str(written_path))} "
+            f"({doc.total_slides} slides, "
+            f"{doc.total_linked_slides} linked, "
+            f"{doc.total_custom_shows} custom shows, "
+            f"{len(blobs)} assets, "
+            f"{len(export_result.diagnostics)} diagnostics, "
+            f"{len(export_result.pptx_bytes):,} bytes)"
+        )
+
+    @cli.command("roundtrip")
+    def roundtrip_command(
+        input_path: Annotated[
+            Path,
+            typer.Argument(help="Path to a source .pptx presentation file."),
+        ],
+        output: Annotated[
+            Path | None,
+            typer.Option(
+                "--output",
+                "-o",
+                help="Destination .pptx path (defaults to <stem>-roundtrip.pptx next to INPUT).",
+            ),
+        ] = None,
+        preview_output: Annotated[
+            Path | None,
+            typer.Option(
+                "--preview-output",
+                help="Optional path to write a re-extracted 960x540 HTML preview.",
+            ),
+        ] = None,
+    ) -> None:
+        """Extract a .pptx deck to DeckDocument IR and export it back to .pptx."""
+        console = Console()
+        if not input_path.is_file():
+            console.print(f"[red]Error: File not found: {escape(str(input_path))}[/red]")
+            raise typer.Exit(code=1)
+        if input_path.suffix.lower() != ".pptx":
+            console.print(
+                f"[red]Error: File must be a .pptx file: {escape(str(input_path))}[/red]"
+            )
+            raise typer.Exit(code=1)
+
+        target_output = (
+            output
+            if output is not None
+            else input_path.with_name(f"{input_path.stem}-roundtrip.pptx")
+        )
+        service = make_service()
+        try:
+            extract_result, export_result = service.roundtrip(input_path)
+        except (NotImplementedError, ValueError, zipfile.BadZipFile) as exc:
+            console.print(f"[red]Error: {escape(str(exc))}[/red]")
+            raise typer.Exit(code=1) from exc
+
+        target_output.parent.mkdir(parents=True, exist_ok=True)
+        target_output.write_bytes(export_result.pptx_bytes)
+
+        doc = extract_result.document
+        console.print(
+            f"[green]Round-tripped[/green] {escape(input_path.name)} -> "
+            f"{escape(str(target_output))} "
+            f"({doc.total_slides} slides, "
+            f"{doc.total_linked_slides} linked, "
+            f"{doc.total_custom_shows} custom shows, "
+            f"{len(extract_result.assets)} assets, "
+            f"{len(export_result.diagnostics)} diagnostics, "
+            f"{len(export_result.pptx_bytes):,} bytes)"
+        )
+
+        if preview_output is not None:
+            try:
+                _, written_preview = service.preview_to_file(
+                    export_result.pptx_bytes,
+                    preview_output,
+                    file_name=target_output.name,
+                )
+            except (ValueError, zipfile.BadZipFile) as exc:
+                console.print(f"[red]Error rendering preview: {escape(str(exc))}[/red]")
+                raise typer.Exit(code=1) from exc
+            console.print(
+                f"[green]Rendered roundtrip preview[/green] -> {escape(str(written_preview))}"
+            )
 
     @cli.command("preview")
     def preview_command(

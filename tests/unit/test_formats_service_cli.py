@@ -449,6 +449,13 @@ class MockDeckWriter:
         )
 
 
+class StubNotImplementedWriter:
+    """DeckWriter double that raises NotImplementedError to test 501 handling."""
+
+    def write(self, request: ExportRequest) -> ExportResult:
+        raise NotImplementedError("PPTX export writer is disabled in this stub.")
+
+
 # ---------------------------------------------------------------------------
 # 1. Architecture Boundaries (Zero python-pptx imports & lazy reader import)
 # ---------------------------------------------------------------------------
@@ -1043,13 +1050,14 @@ def test_deck_service_extract_images_archive_and_mock(tmp_path: Path) -> None:
 def test_deck_service_export_and_lazy_reader_boundary(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Default export raises NotImplementedError; custom writer works; lazy reader is deferred."""
+    """Stub writer raises NotImplementedError; custom writer works; lazy reader is deferred."""
     doc = _make_sample_document()
     default_service = DeckService()
     assert default_service.get_schema()["$schema"] == JSON_SCHEMA_DRAFT_2020_12
 
+    stub_service = DeckService(writer=StubNotImplementedWriter())
     with pytest.raises(NotImplementedError):
-        default_service.export(ExportRequest(document=doc))
+        stub_service.export(ExportRequest(document=doc))
 
     with pytest.raises(zipfile.BadZipFile):
         default_service.extract(b"abc")
@@ -1080,7 +1088,9 @@ def test_deck_service_export_and_lazy_reader_boundary(
 def test_http_endpoints_with_testclient() -> None:
     """FastAPI app serves healthz, schema, extract (mbs_json & ir), and export (501 & 422)."""
     reader = MockDeckReader()
-    fastapi_app = create_app(service=DeckService(reader=reader))
+    fastapi_app = create_app(
+        service=DeckService(reader=reader, writer=StubNotImplementedWriter())
+    )
     client = TestClient(fastapi_app)
 
     # GET /healthz
@@ -1394,3 +1404,61 @@ def test_cli_serve_invokes_uvicorn(monkeypatch: pytest.MonkeyPatch) -> None:
     assert captured["host"] == "0.0.0.0"
     assert captured["port"] == 9001
     assert captured["app"].title == "hsu-extractor"
+
+
+def test_http_and_cli_preview_smoke(tmp_path: Path) -> None:
+    """POST /v1/preview and hsu preview render HTML and validate bad inputs."""
+    reader = MockDeckReader()
+    client = TestClient(create_app(service=DeckService(reader=reader)))
+
+    ok_resp = client.post(
+        "/v1/preview?slide=1&step=0",
+        files={"file": ("14-Exodus.pptx", b"PK\x03\x04payload", "application/octet-stream")},
+    )
+    assert ok_resp.status_code == 200
+    assert "<!doctype html>" in ok_resp.text.lower()
+
+    assert (
+        client.post(
+            "/v1/preview",
+            files={"file": ("notes.txt", b"hello", "text/plain")},
+        ).status_code
+        == 400
+    )
+    assert (
+        client.post(
+            "/v1/preview",
+            files={"file": ("empty.pptx", b"", "application/octet-stream")},
+        ).status_code
+        == 400
+    )
+
+    bad_client = TestClient(
+        create_app(service=DeckService(reader=MockDeckReader(error=ValueError("bad slide"))))
+    )
+    assert (
+        bad_client.post(
+            "/v1/preview",
+            files={"file": ("bad.pptx", b"PK", "application/octet-stream")},
+        ).status_code
+        == 400
+    )
+
+    src_pptx = tmp_path / "14-Exodus.pptx"
+    src_pptx.write_bytes(b"PK\x03\x04payload")
+    out_html = tmp_path / "preview.html"
+    cli = create_cli_app(service_factory=lambda: DeckService(reader=MockDeckReader()))
+    runner = CliRunner()
+
+    res_ok = runner.invoke(
+        cli,
+        ["preview", str(src_pptx), "--slide", "1", "--step", "0", "--output", str(out_html)],
+    )
+    assert res_ok.exit_code == 0, res_ok.output
+    assert out_html.is_file()
+    assert runner.invoke(cli, ["preview", str(src_pptx), "--slide", "0"]).exit_code == 1
+    assert runner.invoke(cli, ["preview", str(src_pptx), "--step", "-1"]).exit_code == 1
+    assert runner.invoke(cli, ["preview", str(tmp_path / "missing.pptx")]).exit_code == 1
+    bad_txt = tmp_path / "notes.txt"
+    bad_txt.write_text("hi", encoding="utf-8")
+    assert runner.invoke(cli, ["preview", str(bad_txt)]).exit_code == 1
