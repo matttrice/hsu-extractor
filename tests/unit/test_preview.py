@@ -465,7 +465,7 @@ def test_preview_box_defaults_valign_top_explicit_padding_and_word_wrap_false() 
                         "shape_name": "NoWrap Multiline",
                         "shape_type": "text_box",
                         "layout": {"x": 10, "y": 20, "width": 88, "height": 90},
-                        "text": "How do <br>you know<br>which family",
+                        "text": "How do <br><strong>you</strong> know<br>1<sup>st</sup> Adam",
                         "font": {"font_size": 13.3, "wrap": True, "word_wrap": False},
                     },
                     {
@@ -504,11 +504,16 @@ def test_preview_box_defaults_valign_top_explicit_padding_and_word_wrap_false() 
     )
     assert m_nowrap is not None
     style_2091 = m_nowrap.group(1)
-    # Omitted v_align defaults to top (flex-start), word_wrap=False forces nowrap, no padding
+    # Omitted v_align defaults to top (flex-start), word_wrap=False forces nowrap, no padding,
+    # and inline flow HTML (<br>/<strong>/<sup>) stays inside <span class="wrap-content">.
     assert "align-items:flex-start" in style_2091
     assert "white-space:nowrap" in style_2091
     assert "white-space:pre-wrap" not in style_2091
     assert "padding:" not in style_2091
+    assert (
+        '<span class="wrap-content">How do <br><strong>you</strong> know<br>'
+        "1<sup>st</sup> Adam</span>" in html_out
+    )
 
     m_padded = re.search(
         r'<div class="el el-box"[^>]*data-shape-id="2092"[^>]*style="([^"]+)"',

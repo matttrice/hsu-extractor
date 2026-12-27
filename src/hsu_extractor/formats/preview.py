@@ -1333,10 +1333,10 @@ def _render_element_html(
     if padding is not None:
         styles.append(f"padding:{_as_float(padding):g}px")
 
+    has_inline_flow = bool(inner_html and _INLINE_FLOW_TAG_RE.search(inner_html))
     if font.get("word_wrap") is False:
         wrap = False
     else:
-        has_inline_flow = bool(inner_html and _INLINE_FLOW_TAG_RE.search(inner_html))
         wrap = bool(font.get("wrap")) or uses_paragraphs or has_inline_flow
     if wrap:
         styles.append("white-space:pre-wrap")
@@ -1371,7 +1371,7 @@ def _render_element_html(
 
     if uses_paragraphs:
         content_html = inner_html
-    elif wrap and inner_html:
+    elif inner_html and (wrap or has_inline_flow):
         content_html = f'<span class="wrap-content">{inner_html}</span>'
     else:
         content_html = inner_html
